@@ -151,3 +151,67 @@ describe('useSpellTower', () => {
         });
     });
 });
+
+describe('useSpellTower across games', () => {
+    afterEach(() => {
+        jest.clearAllMocks();
+    });
+
+    const shownWords = (words: string[][] | null) => (words ?? []).map(([correct]) => correct);
+
+    /** Answers every word of the running game, so it ends. */
+    const playThrough = async (result: { current: ReturnType<typeof useSpellTower> }) => {
+        act(() => { result.current.handleGameStartClick(); });
+        const total = result.current.words?.length ?? 0;
+        for (let i = 0; i < total; i++) {
+            await waitFor(() => expect(result.current.currentWordIndex).toBe(i));
+            await waitFor(() => expect(result.current.randomizedVariations.length).toBeGreaterThan(0));
+            act(() => { result.current.handleWordClick(0); });
+        }
+        await waitFor(() => expect(result.current.gameStarted).toBe(false));
+    };
+
+    test('the second game plays a new batch of words, none from the first game', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        mockGetSessionWords
+            .mockResolvedValueOnce(['gato', 'perro'])
+            .mockResolvedValue(['mesa', 'silla']);
+
+        const { result } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        await playThrough(result);
+
+        await waitFor(() => expect(mockGetSessionWords).toHaveBeenCalledTimes(2));
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        act(() => { result.current.handleGameStartClick(); });
+
+        expect(shownWords(result.current.words)).toEqual(['mesa', 'silla']);
+    });
+
+    test('a level change during a game ends it and the next game holds only the new level words', async () => {
+        const context = makeContext({ gameLevel: 'beginner' });
+        mockUseWordsContext.mockImplementation(() => context);
+        mockGetSessionWords.mockImplementation((_key, _size, query: { level: string }) =>
+            Promise.resolve(query.level === 'intermediate' ? ['ventana', 'camino'] : ['gato', 'perro']),
+        );
+
+        const { result, rerender } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        act(() => { result.current.handleGameStartClick(); });
+
+        context.gameLevel = 'intermediate';
+        rerender();
+
+        await waitFor(() => expect(result.current.gameStarted).toBe(false));
+        expect(mockGetSessionWords).toHaveBeenLastCalledWith(
+            StorageService.WORDS_TOWER,
+            15,
+            { locale: 'es', level: 'intermediate', count: 120, minLen: 4 },
+            expect.any(Function),
+            30,
+        );
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        act(() => { result.current.handleGameStartClick(); });
+        expect(shownWords(result.current.words)).toEqual(['ventana', 'camino']);
+    });
+});

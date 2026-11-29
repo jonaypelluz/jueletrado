@@ -117,10 +117,15 @@ implicit minimum; `exclude` rejects records whose flag is 1; `minSyllables` need
 - `getWords(query, setError?)` → `string[]` — uniform sample without replacement of `min(count, matches)`
   words. Populates the level first when IndexedDB does not hold its last served position
   (`checkIfPopulated`, see "Populated check"). Missing or invalid level → `setError(Error('Invalid level specified'))` and `[]`.
-  `getWords({ locale, level, count: 150, minLen: 4 }, setError)`
 - `getSessionWords(key, sessionSize, query, setError, refetchThreshold?)` → `string[]` — draws N words
   from a persistent localStorage pool and refetches in the background with the same query (spellTower,
-  wordFinder, accentFixer, letterMatcher, syllableSplitter). Requires a `StorageKey`.
+  wordsRain, wordFinder, accentFixer, letterMatcher, syllableSplitter). Takes the base `StorageKey`; the pool
+  lives under `<BASE>:<locale>:<level>` built from the query (e.g. `WORDS_FINDER:en:beginner`), so another
+  locale's or level's pool reads as empty. Before drawing it drops the stored words outside the query's
+  `minLen`/`maxLen` (`word.length`, as `matchesQuery`; only length is checked); it fetches synchronously
+  only when the filtered pool is empty, and saves back only in-window words.
+  Spell tower, words rain and word finder draw a new batch at each game end and on a level or locale change
+  (which also ends a running game); words rain shuffles each batch (`utils/Shuffle.ts`).
   `getSessionWords(StorageService.WORDS_FINDER, 10, { locale, level, count: 60, minLen: 3, maxLen: 4 }, setError, 20)`
 - `getWordRecords(words, locale)` → `WordRecord[]` in input order, unknown words dropped — for filters on
   record fields after a draw (syllableSplitter re-applies `SYLLABLE_QUERY` + `isPlayable`).
@@ -144,8 +149,10 @@ implicit minimum; `exclude` rejects records whose flag is 1; `minSyllables` need
 
 Static game queries live in the game's `config.ts` as `WordFilter` objects (`WORD_LENGTH_BY_LEVEL`,
 `LEVEL_FETCH_OPTIONS`, `SYLLABLE_WINDOW` / `SYLLABLE_QUERY`, `SEED_QUERY`), and `WORD_GROUP_FETCH_CONFIG`
-(`config/WordGroupConfig.ts`) holds `{ key, count, query }` per prefetched group (`fetchConfig(key)`
-returns one). `words:level-counts` builds every pool from these same objects, so a change shows up there.
+(`config/WordGroupConfig.ts`) holds `{ key, count, query }` per group, `query` per level
+(`Record<level, WordFilter>`, read from the games' own config objects: wordFinder `WORD_LENGTH_BY_LEVEL`,
+accentFixer / letterMatcher `LEVEL_FETCH_OPTIONS`, syllableSplitter `SYLLABLE_WINDOW`; `minLen: 4` at every
+level for tower, rain and daily). `fetchConfig(key)` returns one group; prefetch uses `group.query[level]`. `words:level-counts` builds every pool from these same objects, so a change shows up there.
 
 ### Served data and IndexedDB
 
@@ -199,7 +206,7 @@ From `@store/WordsContext` (via `useWordsContext()`): `{ locale, gameLevel, erro
 
 ### Other rules
 
-New storage keys: add to the `StorageKey` union AND the static map in `store/StorageService.ts`. If the game's word pool should be prefetched on level selection, also append to `WORD_GROUP_FETCH_CONFIG` (`config/WordGroupConfig.ts`) and `WORD_GROUP_KEYS` in `WordsService.ts`. Keys in `WORD_GROUP_KEYS` are wiped by `clearWordGroupCaches()` — never put data that must persist (e.g. best scores) there.
+New storage keys: add to the `StorageKey` union AND the static map in `store/StorageService.ts`. If the game's word pool should be prefetched on level selection, also append to `WORD_GROUP_FETCH_CONFIG` and `WORD_GROUP_KEYS` (both in `config/WordGroupConfig.ts`). `WORDS_DAILY` is the exception: it stays in `WORD_GROUP_FETCH_CONFIG` only for the word-of-the-day query (`loadDailyWordForLocale` draws one beginner word with it and stores it under `SELECTED_DAY_WORD:<locale>`, 24h), and is not in `WORD_GROUP_KEYS`, so it is neither prefetched nor checked by `areWordGroupsCached(locale, level)`. Pools are stored under scoped keys (`StorageService.scopedKey(key, locale, level)`); `clearWordGroupCaches()` wipes every `WORD_GROUP_KEYS` key plus `WORDS_DAILY` with `StorageService.removeScoped` (the global key and every `<key>:…`), for every locale and level — never put data that must persist (e.g. best scores) there.
 
 Word-processing utils:
 - `utils/WordGameProcessor.ts` — `processWord(word)` (misspelled variants via `config/ChangeRules.ts`), `processWordWithAccent(word)` (accent variants), `filterWordsByLetters(letters, allWords)`. Constructor: `new WordGameProcessor(locale, wordSet)` — `wordSet` used to reject variants that are real words.

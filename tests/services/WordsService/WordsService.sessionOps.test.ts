@@ -1,9 +1,14 @@
 import 'core-js/stable/structured-clone';
 import { waitFor } from '@testing-library/react';
-import { WORD_GROUP_FETCH_CONFIG } from '@config/WordGroupConfig';
+import { LEVEL_FETCH_OPTIONS as ACCENT_WINDOWS } from '@games/accentFixer/config';
+import { LEVEL_FETCH_OPTIONS as MATCHER_WINDOWS } from '@games/letterMatcher/config';
+import { SYLLABLE_WINDOW } from '@games/syllableSplitter/config';
+import { WORD_LENGTH_BY_LEVEL } from '@games/wordFinder/config';
+import { WordFilter } from '@models/types';
 import { dbService } from '@services/DBService';
 import Logger from '@services/Logger';
 import {
+    areWordGroupsCached,
     clearWordGroupCaches,
     getSessionWords,
     isLevelPopulated,
@@ -11,7 +16,7 @@ import {
     prefetchWordGroups,
 } from '@services/WordsService';
 import StorageService from '@store/StorageService';
-import { resetLevelRows } from '../../fixtures/levelConfigMock';
+import { resetLevelRows, setLevelRows } from '../../fixtures/levelConfigMock';
 import { storeLevel } from '../../fixtures/storeLevel';
 import { plainRecord } from '../../fixtures/wordRecords';
 
@@ -21,13 +26,44 @@ jest.mock('@config/LevelConfig', () => require('../../fixtures/levelConfigMock')
 
 const FINDER_QUERY = { locale: 'es', level: 'beginner', count: 60, minLen: 4, maxLen: 9 };
 const inFinderWindow = (word: string) => word.length >= 4 && word.length <= 9;
+const inWindow = (word: string, { minLen, maxLen }: WordFilter) =>
+    (minLen === undefined || word.length >= minLen) && (maxLen === undefined || word.length <= maxLen);
 
-/** Beginner records of 3 to 10 letters, marked as a populated level. */
-const SEEDED = ['sol', 'casa', 'perro', 'camino', 'ventana', 'caramelo', 'mariposa', 'chocolate', 'computador'];
-const seedBeginner = async () => {
-    await storeLevel('es', 'beginner', SEEDED.map((word) => plainRecord(word)));
-    StorageService.setItem(StorageService.LEVELS_POPULATED, { es: { beginner: true } });
+// Pools live under `<BASE>:<locale>:<level>` and the day word under `SELECTED_DAY_WORD:<locale>`;
+// written and read here in StorageService's stored-item format.
+const FINDER_ES_BEGINNER = 'WORDS_FINDER:es:beginner';
+const putStored = (key: string, value: unknown, expireIn?: number) =>
+    localStorage.setItem(key, JSON.stringify({ value, timestamp: Date.now(), expireIn }));
+const readStored = <T>(key: string): T | null => {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as { value: T }).value : null;
 };
+
+/** Records of 3 to 10 letters, marked as a populated level. */
+const SEEDED = ['sol', 'casa', 'perro', 'camino', 'ventana', 'caramelo', 'mariposa', 'chocolate', 'computador'];
+const EN_SEEDED = ['house', 'table', 'chair'];
+const seedLevels = async (levels: { locale: string; level: 'beginner' | 'intermediate'; words: string[] }[]) => {
+    const populated: Record<string, Record<string, boolean>> = {};
+    for (const { locale, level, words } of levels) {
+        await storeLevel(locale, level, words.map((word) => plainRecord(word)));
+        populated[locale] = { ...populated[locale], [level]: true };
+    }
+    StorageService.setItem(StorageService.LEVELS_POPULATED, populated);
+};
+const seedBeginner = () => seedLevels([{ locale: 'es', level: 'beginner', words: SEEDED }]);
+
+/** A served v2 beginner chunk holding the given words. */
+const chunkResponse = (locale: string, words: string[]) => ({
+    ok: true,
+    json: () =>
+        Promise.resolve({
+            version: 2,
+            locale,
+            level: 'beginner',
+            fields: ['word', 'freqRank', 'levels', 'flags', 'syllables', 'stressedSyllable', 'pos', 'senseCount', 'source'],
+            rows: words.map((word) => [word, null, 1]),
+        }),
+});
 
 describe('WordsService session operations tests', () => {
     beforeEach(async () => {
@@ -46,39 +82,27 @@ describe('WordsService session operations tests', () => {
     // clearWordGroupCaches
     // ─────────────────────────────────────────────────────────
     describe('clearWordGroupCaches', () => {
-        test('removes word group keys but leaves locale and levels-populated intact', () => {
-            // Populate several keys in real localStorage via StorageService
-            StorageService.setItem(StorageService.WORDS_DAILY, ['wordA']);
-            StorageService.setItem(StorageService.WORDS_FINDER, ['wordB']);
-            StorageService.setItem(StorageService.WORDS_TOWER, ['wordC']);
-            StorageService.setItem(StorageService.WORDS_RAIN, ['wordD']);
-            StorageService.setItem(StorageService.WORDS_SYLLABLE, ['wordE']);
+        test('removes the pools of every locale and level and the legacy global keys, keeping settings and best scores', () => {
+            putStored(FINDER_ES_BEGINNER, ['casa']);
+            putStored('WORDS_TOWER:en:intermediate', ['house']);
+            putStored('WORDS_SYLLABLE:es:advanced', ['caramelo']);
+            putStored('SELECTED_DAY_WORD:es', 'hola');
+            StorageService.setItem(StorageService.WORDS_FINDER, ['legacy']);
+            StorageService.setItem(StorageService.WORDS_DAILY, ['legacy']);
             StorageService.setItem(StorageService.LOCALE, 'es');
             StorageService.setItem(StorageService.LEVELS_POPULATED, { es: { beginner: true } });
+            StorageService.setItem(StorageService.WORD_CHAIN_BEST, { es: { beginner: 7 } });
 
             clearWordGroupCaches();
 
-            expect(StorageService.getItem(StorageService.WORDS_DAILY)).toBeNull();
+            expect(readStored(FINDER_ES_BEGINNER)).toBeNull();
+            expect(readStored('WORDS_TOWER:en:intermediate')).toBeNull();
+            expect(readStored('WORDS_SYLLABLE:es:advanced')).toBeNull();
             expect(StorageService.getItem(StorageService.WORDS_FINDER)).toBeNull();
-            expect(StorageService.getItem(StorageService.WORDS_TOWER)).toBeNull();
-            expect(StorageService.getItem(StorageService.WORDS_RAIN)).toBeNull();
-            expect(StorageService.getItem(StorageService.WORDS_SYLLABLE)).toBeNull();
-            // These should still have values
+            expect(StorageService.getItem(StorageService.WORDS_DAILY)).toBeNull();
             expect(StorageService.getItem(StorageService.LOCALE)).toBe('es');
-            expect(StorageService.getItem(StorageService.LEVELS_POPULATED)).toEqual({
-                es: { beginner: true },
-            });
-        });
-
-        test('keeps the wordChain best scores', () => {
-            const bestKey = StorageService.WORD_CHAIN_BEST;
-            StorageService.setItem(bestKey, { es: { beginner: 7 } });
-            StorageService.setItem(StorageService.WORDS_TOWER, ['wordC']);
-
-            clearWordGroupCaches();
-
-            expect(StorageService.getItem(bestKey)).toEqual({ es: { beginner: 7 } });
-            expect(StorageService.getItem(StorageService.WORDS_TOWER)).toBeNull();
+            expect(StorageService.getItem(StorageService.LEVELS_POPULATED)).toEqual({ es: { beginner: true } });
+            expect(StorageService.getItem(StorageService.WORD_CHAIN_BEST)).toEqual({ es: { beginner: 7 } });
         });
     });
 
@@ -104,13 +128,13 @@ describe('WordsService session operations tests', () => {
     describe('getSessionWords', () => {
         test('draws the session from a full pool and saves the remainder without querying the database', async () => {
             const pool = Array.from({ length: 50 }, (_, i) => `word${i}`);
-            StorageService.setItem(StorageService.WORDS_FINDER, pool);
+            putStored(FINDER_ES_BEGINNER, pool);
             const initDB = jest.spyOn(dbService, 'initDB');
 
             const result = await getSessionWords(StorageService.WORDS_FINDER, 10, FINDER_QUERY, jest.fn(), 20);
 
             expect(result).toEqual(pool.slice(0, 10));
-            expect(StorageService.getItem(StorageService.WORDS_FINDER)).toEqual(pool.slice(10));
+            expect(readStored(FINDER_ES_BEGINNER)).toEqual(pool.slice(10));
             expect(initDB).not.toHaveBeenCalled();
         });
 
@@ -125,48 +149,77 @@ describe('WordsService session operations tests', () => {
 
         test('a pool below the threshold is topped up in the background with words matching the query', async () => {
             await seedBeginner();
-            StorageService.setItem(StorageService.WORDS_FINDER, ['uno1', 'dos2', 'tres', 'cuat', 'cinc']);
+            putStored(FINDER_ES_BEGINNER, ['uno1', 'dos2', 'tres', 'cuat', 'cinc']);
 
             const result = await getSessionWords(StorageService.WORDS_FINDER, 2, FINDER_QUERY, jest.fn(), 20);
 
             expect(result).toEqual(['uno1', 'dos2']);
             const matches = SEEDED.filter(inFinderWindow);
-            await waitFor(() => expect(StorageService.getItem<string[]>(StorageService.WORDS_FINDER)).toHaveLength(3 + matches.length));
-            const refetched = StorageService.getItem<string[]>(StorageService.WORDS_FINDER)!.slice(3);
+            await waitFor(() => expect(readStored<string[]>(FINDER_ES_BEGINNER)).toHaveLength(3 + matches.length));
+            const refetched = readStored<string[]>(FINDER_ES_BEGINNER)!.slice(3);
             expect([...refetched].sort()).toEqual([...matches].sort());
+        });
+
+        test('drops stored words outside the query length window before drawing, and saves only in-window words', async () => {
+            putStored(FINDER_ES_BEGINNER, ['sol', 'casa', 'computador', 'perro', 'ab', 'ventana']);
+
+            const result = await getSessionWords(StorageService.WORDS_FINDER, 2, FINDER_QUERY, jest.fn(), 0);
+
+            expect(result).toEqual(['casa', 'perro']);
+            expect(readStored(FINDER_ES_BEGINNER)).toEqual(['ventana']);
+        });
+
+        test('a pool drawn for es is not returned for the en locale', async () => {
+            await seedLevels([
+                { locale: 'es', level: 'beginner', words: SEEDED },
+                { locale: 'en', level: 'beginner', words: EN_SEEDED },
+            ]);
+            await getSessionWords(StorageService.WORDS_FINDER, 1, FINDER_QUERY, jest.fn(), 0);
+
+            const result = await getSessionWords(StorageService.WORDS_FINDER, 2, { ...FINDER_QUERY, locale: 'en' }, jest.fn(), 0);
+
+            expect(result).toHaveLength(2);
+            result.forEach((word) => expect(EN_SEEDED).toContain(word));
         });
     });
 
     // ─────────────────────────────────────────────────────────
-    // prefetchWordGroups
+    // prefetchWordGroups / areWordGroupsCached
     // ─────────────────────────────────────────────────────────
     describe('prefetchWordGroups', () => {
-        test('WORD_GROUP_FETCH_CONFIG keeps the per-group counts and length windows as queries', () => {
-            expect(WORD_GROUP_FETCH_CONFIG).toEqual([
-                { key: StorageService.WORDS_DAILY, count: 7, query: { minLen: 4 } },
-                { key: StorageService.WORDS_FINDER, count: 60, query: { minLen: 4, maxLen: 9 } },
-                { key: StorageService.WORDS_TOWER, count: 120, query: { minLen: 4 } },
-                { key: StorageService.WORDS_RAIN, count: 150, query: { minLen: 4 } },
-                { key: StorageService.WORDS_ACCENT, count: 80, query: { minLen: 4 } },
-                { key: StorageService.WORDS_MATCHER, count: 80, query: { minLen: 4 } },
-                { key: StorageService.WORDS_SYLLABLE, count: 60, query: { minLen: 4 } },
-            ]);
+        const GAME_WINDOWS = [
+            { key: StorageService.WORDS_FINDER, windows: WORD_LENGTH_BY_LEVEL },
+            { key: StorageService.WORDS_ACCENT, windows: ACCENT_WINDOWS },
+            { key: StorageService.WORDS_MATCHER, windows: MATCHER_WINDOWS },
+            { key: StorageService.WORDS_SYLLABLE, windows: SYLLABLE_WINDOW },
+        ];
+        const ROWS = (['beginner', 'intermediate'] as const).flatMap((level) =>
+            GAME_WINDOWS.map(({ key, windows }) => ({ level, key, window: windows[level] as WordFilter })),
+        );
+
+        test.each(ROWS)('$level $key holds only words inside the game window for that level, and its first session too', async ({ level, key, window }) => {
+            // Records are keyed by word: the same records serve both levels.
+            const records = SEEDED.map((word) => plainRecord(word, { levels: ['beginner', 'intermediate'] }));
+            await storeLevel('es', 'beginner', records);
+            await storeLevel('es', 'intermediate', records);
+            StorageService.setItem(StorageService.LEVELS_POPULATED, { es: { beginner: true, intermediate: true } });
+
+            await expect(prefetchWordGroups(level, 'es', jest.fn())).resolves.toBe(true);
+
+            const pool = readStored<string[]>(`${key}:es:${level}`) ?? [];
+            expect(pool.length).toBeGreaterThan(0);
+            pool.forEach((word) => expect(inWindow(word, window)).toBe(true));
+            const session = await getSessionWords(key, 3, { locale: 'es', level, count: 60, ...window }, jest.fn(), 0);
+            expect(session.length).toBeGreaterThan(0);
+            session.forEach((word) => expect(inWindow(word, window)).toBe(true));
         });
 
-        test('fills every group of the level with the words its window allows', async () => {
+        test('areWordGroupsCached reports the prefetched locale and level as cached, and another locale as not cached', async () => {
             await seedBeginner();
+            await prefetchWordGroups('beginner', 'es', jest.fn());
 
-            await expect(prefetchWordGroups('beginner', 'es', jest.fn())).resolves.toBe(true);
-
-            // 9 seeded words, every group asks for more: each group gets all its matches (7 or fewer).
-            const minLen4 = SEEDED.filter((word) => word.length >= 4).sort();
-            const stored = (key: Parameters<typeof StorageService.getItem>[0]) => [...(StorageService.getItem<string[]>(key) ?? [])].sort();
-            expect(stored(StorageService.WORDS_FINDER)).toEqual(SEEDED.filter(inFinderWindow).sort());
-            expect(stored(StorageService.WORDS_DAILY)).toHaveLength(7);
-            stored(StorageService.WORDS_DAILY).forEach((word) => expect(minLen4).toContain(word));
-            for (const key of [StorageService.WORDS_TOWER, StorageService.WORDS_RAIN, StorageService.WORDS_ACCENT, StorageService.WORDS_MATCHER, StorageService.WORDS_SYLLABLE]) {
-                expect(stored(key)).toEqual(minLen4);
-            }
+            expect(areWordGroupsCached('es', 'beginner')).toBe(true);
+            expect(areWordGroupsCached('en', 'beginner')).toBe(false);
         });
     });
 
@@ -174,33 +227,39 @@ describe('WordsService session operations tests', () => {
     // loadDailyWordForLocale
     // ─────────────────────────────────────────────────────────
     describe('loadDailyWordForLocale', () => {
-        test('returns the stored daily word without loading anything', async () => {
-            StorageService.setItem(StorageService.SELECTED_DAY_WORD, 'hola');
+        test('returns the stored daily word of the locale without loading anything', async () => {
+            putStored('SELECTED_DAY_WORD:es', 'hola', 86400000);
             global.fetch = jest.fn();
 
             await expect(loadDailyWordForLocale('es')).resolves.toBe('hola');
             expect(global.fetch).not.toHaveBeenCalled();
         });
 
-        test('loads the beginner chunk, draws one word and stores it for 24h', async () => {
-            global.fetch = jest.fn().mockResolvedValue({
-                ok: true,
-                json: () =>
-                    Promise.resolve({
-                        version: 2,
-                        locale: 'es',
-                        level: 'beginner',
-                        fields: ['word', 'freqRank', 'levels', 'flags', 'syllables', 'stressedSyllable', 'pos', 'senseCount', 'source'],
-                        rows: [['uno', null, 1], ['dos', null, 1], ['tres', null, 1]],
-                    }),
-            });
+        test('draws a word of at least 4 letters from the beginner chunk and stores it for the locale for 24h', async () => {
+            setLevelRows('es', 'beginner', 4);
+            global.fetch = jest.fn().mockResolvedValue(chunkResponse('es', ['a', 'ah', 'sol', 'casa']));
+            jest.spyOn(Math, 'random').mockReturnValue(0);
             const setItem = jest.spyOn(StorageService, 'setItem');
 
             const word = await loadDailyWordForLocale('es');
 
             expect(global.fetch).toHaveBeenCalledWith('/words/es/beginner_1.json');
-            expect(['uno', 'dos', 'tres']).toContain(word);
-            expect(setItem).toHaveBeenCalledWith(StorageService.SELECTED_DAY_WORD, word, 86400000);
+            expect(word).toBe('casa');
+            expect(setItem).toHaveBeenCalledWith('SELECTED_DAY_WORD:es', 'casa', 86400000);
+        });
+
+        test('an es day word does not answer for en, and en loading its own keeps the es one', async () => {
+            putStored('SELECTED_DAY_WORD:es', 'hola', 86400000);
+            setLevelRows('en', 'beginner', 2);
+            global.fetch = jest.fn((url: string) =>
+                Promise.resolve(url === '/words/en/beginner_1.json' ? chunkResponse('en', ['house', 'table']) : { ok: false }),
+            ) as unknown as typeof fetch;
+
+            const enWord = await loadDailyWordForLocale('en');
+            const esWord = await loadDailyWordForLocale('es');
+
+            expect(['house', 'table']).toContain(enWord);
+            expect(esWord).toBe('hola');
         });
     });
 });
@@ -220,22 +279,12 @@ describe('implicit level load', () => {
     });
 
     test('the daily word loading beginner keeps the queues of the level being played', async () => {
-        StorageService.setItem(StorageService.WORDS_FINDER, ['ventana', 'camino']);
-        global.fetch = jest.fn().mockResolvedValue({
-            ok: true,
-            json: () =>
-                Promise.resolve({
-                    version: 2,
-                    locale: 'es',
-                    level: 'beginner',
-                    fields: ['word', 'freqRank', 'levels', 'flags', 'syllables', 'stressedSyllable', 'pos', 'senseCount', 'source'],
-                    rows: [['uno', null, 1], ['dos', null, 1]],
-                }),
-        });
+        putStored('WORDS_FINDER:es:intermediate', ['ventana', 'camino']);
+        global.fetch = jest.fn().mockResolvedValue(chunkResponse('es', ['casa', 'mesa']));
 
         const word = await loadDailyWordForLocale('es');
 
-        expect(['uno', 'dos']).toContain(word);
-        expect(StorageService.getItem(StorageService.WORDS_FINDER)).toEqual(['ventana', 'camino']);
+        expect(['casa', 'mesa']).toContain(word);
+        expect(readStored('WORDS_FINDER:es:intermediate')).toEqual(['ventana', 'camino']);
     });
 });

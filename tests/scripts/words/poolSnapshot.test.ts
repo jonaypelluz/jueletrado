@@ -3,7 +3,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { WORD_GROUP_FETCH_CONFIG } from '../../../config/WordGroupConfig';
+import { WORD_GROUP_KEYS } from '../../../config/WordGroupConfig';
 import { countAllLocales, diffPools } from '../../../scripts/words/levelCounts';
 import { LEVELS, LOCALES } from '../../../scripts/words/wordAudit';
 
@@ -18,6 +18,8 @@ import { LEVELS, LOCALES } from '../../../scripts/words/wordAudit';
 // JUE-0009 Phase 4 refreshed it again: the es.wiktionary import adds ~58.6k es definitions and
 // ~14.4k list words (mostly advanced), which grows the definition-game pools by level (none newly
 // below its minimum).
+// JUE-0011 refreshed it again: the prefetch pools use each game's per-level window (WORDS_FINDER, ACCENT,
+// MATCHER, SYLLABLE change) and WORDS_DAILY is no longer prefetched (its prefetch rows are gone).
 const BASELINE = path.join(__dirname, '../../fixtures/pools/phase2-baseline.json');
 
 type Snapshot = Record<string, { count: number; min: number | null; hash?: string }>;
@@ -33,7 +35,7 @@ beforeAll(async () => {
 test('the baseline snapshots every prefetch group and the wordChain seed per locale and level', () => {
     const expected = LOCALES.flatMap((locale) =>
         LEVELS.flatMap((level) => [
-            ...WORD_GROUP_FETCH_CONFIG.map((group) => `${locale}/${level}/prefetch/${group.key}`),
+            ...WORD_GROUP_KEYS.map((key) => `${locale}/${level}/prefetch/${key}`),
             `${locale}/${level}/wordChain/seed`,
         ]),
     );

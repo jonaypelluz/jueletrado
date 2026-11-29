@@ -1,5 +1,5 @@
 import LevelsConfig from '@config/LevelConfig';
-import { WORD_GROUP_FETCH_CONFIG } from '@config/WordGroupConfig';
+import { WORD_GROUP_KEYS, fetchConfig } from '@config/WordGroupConfig';
 import { ADVANCED_DEFINITION_LOCALES, definitionFileName } from '@config/DefinitionConfig';
 import { dbService } from '@services/DBService';
 import Logger from '@services/Logger';
@@ -31,27 +31,23 @@ const withDBLock = <T>(task: () => Promise<T>): Promise<T> => {
     return run;
 };
 
-const WORD_GROUP_KEYS = [
-    StorageService.WORDS_DAILY,
-    StorageService.WORDS_FINDER,
-    StorageService.WORDS_TOWER,
-    StorageService.WORDS_RAIN,
-    StorageService.WORDS_ACCENT,
-    StorageService.WORDS_MATCHER,
-    StorageService.WORDS_SYLLABLE,
-] as const;
+/** The pool of a word group for one locale and level: `<BASE>:<locale>:<level>`. */
+const poolKey = (key: StorageKey, locale: string, level: string) => StorageService.scopedKey(key, locale, level);
 
-/** Clears only the per-game word caches, leaving level/locale settings intact. */
+/**
+ * Clears only the per-game word caches of every locale and level, leaving level/locale settings intact.
+ * WORDS_DAILY is in the list only to wipe its legacy global pool.
+ */
 const clearWordGroupCaches = (): void => {
-    for (const key of WORD_GROUP_KEYS) {
-        StorageService.removeItem(key);
+    for (const key of [...WORD_GROUP_KEYS, StorageService.WORDS_DAILY]) {
+        StorageService.removeScoped(key);
     }
 };
 
-/** True when every per-game word cache has a non-empty word list. */
-const areWordGroupsCached = (): boolean =>
+/** True when every per-game word cache of the locale and level has a non-empty word list. */
+const areWordGroupsCached = (locale: string, level: string): boolean =>
     WORD_GROUP_KEYS.every((key) => {
-        const group = StorageService.getItem<string[]>(key);
+        const group = StorageService.getItem<string[]>(poolKey(key, locale, level));
         return !!group && group.length > 0;
     });
 
@@ -62,13 +58,14 @@ const areWordGroupsCached = (): boolean =>
 const prefetchWordGroups = async (level: string, locale: string, setError: SetErrorFunction): Promise<boolean> => {
     try {
         await Promise.all(
-            WORD_GROUP_FETCH_CONFIG.map(async (group) => {
-                const storedWords = StorageService.getItem<string[]>(group.key);
+            WORD_GROUP_KEYS.map(fetchConfig).map(async (group) => {
+                const key = poolKey(group.key, locale, level);
+                const storedWords = StorageService.getItem<string[]>(key);
                 if (storedWords && storedWords.length > 0) return;
 
-                const words = await getWords({ ...group.query, locale, level, count: group.count }, setError);
+                const words = await getWords({ ...group.query[level], locale, level, count: group.count }, setError);
                 if (words.length > 0) {
-                    StorageService.setItem(group.key, words, 3600000);
+                    StorageService.setItem(key, words, 3600000);
                 } else {
                     throw new Error(`No words fetched for group: ${group.key}`);
                 }
@@ -258,13 +255,18 @@ const deleteWordsDBImpl = async (setError: SetErrorFunction): Promise<void> => {
     }
 };
 
+/** True when the word's length is inside the query's minLen/maxLen window (the length measure of matchesQuery). */
+const inLengthWindow = (word: string, { minLen, maxLen }: WordQuery): boolean =>
+    (minLen === undefined || word.length >= minLen) && (maxLen === undefined || word.length <= maxLen);
+
 /**
- * Draws `sessionSize` words from the front of a persistent localStorage pool.
+ * Draws `sessionSize` words from the front of the persistent localStorage pool of the query's
+ * locale and level, after dropping the words outside the query's length window.
  * Saves the remainder back. Triggers a silent background refetch (with the same
  * query) when the remaining pool drops below `refetchThreshold` so future
  * sessions don't wait.
  *
- * If the pool is empty (first visit or expired), fetches synchronously and
+ * If the filtered pool is empty (first visit or expired), fetches synchronously and
  * returns `sessionSize` words immediately.
  */
 const getSessionWords = async (
@@ -275,17 +277,18 @@ const getSessionWords = async (
     refetchThreshold?: number,
 ): Promise<string[]> => {
     const threshold = refetchThreshold ?? sessionSize;
+    const storageKey = poolKey(key, query.locale, query.level);
 
     const refetchInBackground = () => {
         getWords(query, setError).then((newWords) => {
             if (newWords.length) {
-                const latest = StorageService.getItem<string[]>(key) ?? [];
-                StorageService.setItem(key, [...latest, ...newWords]);
+                const latest = StorageService.getItem<string[]>(storageKey) ?? [];
+                StorageService.setItem(storageKey, [...latest, ...newWords]);
             }
         });
     };
 
-    let pool = StorageService.getItem<string[]>(key) ?? [];
+    let pool = (StorageService.getItem<string[]>(storageKey) ?? []).filter((word) => inLengthWindow(word, query));
 
     if (pool.length === 0) {
         // First visit or expired — fetch synchronously so the game can start.
@@ -295,7 +298,7 @@ const getSessionWords = async (
     const sessionWords = pool.slice(0, sessionSize);
     const remaining = pool.slice(sessionSize);
 
-    StorageService.setItem(key, remaining);
+    StorageService.setItem(storageKey, remaining);
 
     if (remaining.length < threshold) {
         refetchInBackground();
@@ -332,22 +335,24 @@ const getFullWordSet = async (
 
 /**
  * Returns the daily word for the given locale.
- * Reads SELECTED_DAY_WORD from storage first (fast path, 24h TTL).
+ * Reads the locale's SELECTED_DAY_WORD from storage first (fast path, 24h TTL).
  * If missing, silently ensures the beginner level is populated in IndexedDB
- * (loads the single beginner chunk on first ever visit), draws one word,
+ * (loads the single beginner chunk on first ever visit), draws one word with the WORDS_DAILY query,
  * stores it with a 24h TTL, and returns it.
  * Errors are swallowed — the caller should handle a null return gracefully.
  */
 const loadDailyWordForLocaleImpl = async (locale: string): Promise<string | null> => {
-    const stored = StorageService.getItem<string>(StorageService.SELECTED_DAY_WORD);
+    const key = StorageService.scopedKey(StorageService.SELECTED_DAY_WORD, locale);
+    const stored = StorageService.getItem<string>(key);
     if (stored) return stored;
 
-    const [word] = await getWordsImpl({ locale, level: 'beginner', count: 1 }, (error) => {
+    const query = { ...fetchConfig(StorageService.WORDS_DAILY).query.beginner, locale, level: 'beginner', count: 1 };
+    const [word] = await getWordsImpl(query, (error) => {
         if (error) Logger.error('Error loading daily word:', error);
     });
     if (!word) return null;
 
-    StorageService.setItem(StorageService.SELECTED_DAY_WORD, word, 86400000);
+    StorageService.setItem(key, word, 86400000);
     return word;
 };
 
