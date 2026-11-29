@@ -241,6 +241,24 @@ describe('useSpellingBee', () => {
             }
         });
 
+        test('asks the infinitive, not an inflected form sharing its sense', async () => {
+            // 0.99: the shuffles keep insertion order, so a form listed first would be picked without the collapse.
+            const randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0.99);
+            const opening = 'Descubrir lo que está cerrado u oculto';
+            try {
+                const result = await renderStartedGame(async (letter) =>
+                    letter === 'a'
+                        ? { ...dict('abrió', opening, 'verbo'), ...dict('abrir', opening, 'verbo'), ...dict('abrieron', opening, 'verbo') }
+                        : dict(`${letter}palabra`),
+                );
+
+                expect(result.current.rounds.map((round) => round.word)).toContain('abrir');
+                result.current.rounds.forEach((round) => expect(['abrió', 'abrieron']).not.toContain(round.word));
+            } finally {
+                randomSpy.mockRestore();
+            }
+        });
+
         test('a new start after a load error clears the error and builds the rounds', async () => {
             let failing = true;
             const result = await renderStartedGame(async (letter) => (failing ? undefined : dict(`${letter}palabra`)));
