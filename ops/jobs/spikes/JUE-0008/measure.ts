@@ -601,15 +601,28 @@ for (const locale of LOCALES) {
 
     // definitionMaster
     {
-        out('### definitionMaster — words per letter with enough definitions (`minDefs` 1/2/3, max 10 per letter session)');
+        out('### definitionMaster — words per letter the game can play (`minDefs` 1/2/3, a usable clue, after the lemma collapse; max 10 per letter session)');
         out();
-        const minDefs: Record<Level, number> = { beginner: 1, intermediate: 2, advanced: 3 };
+        // A letter's pool as the game builds it: min senses and level filter, a clue left, then the lemma collapse.
+        const playablePool = (file: Record<string, WordEntry>, level: Level): DefinitionWords => {
+            const usable = Object.fromEntries(
+                Object.entries(filterDefinitions(file, { minSenses: MIN_DEFINITIONS_BY_LEVEL[level], level })).filter(
+                    ([w, e]) => clueDefinitionsForLevel(w, e.definitions, level).length > 0,
+                ),
+            );
+            const pool: DefinitionWords = {};
+            for (const [w, e] of Object.entries(collapseSharedSenses(usable, locale))) {
+                pool[w] = clueDefinitionsForLevel(w, e.definitions, level);
+            }
+            return pool;
+        };
         const letters = Object.keys(defs).sort();
         out(`| level | total eligible | letters with < 5 words (fewer than 5 options) | letters with < 10 words (short quiz) | sessions per letter before repeat (eligible/10) min–median |`);
         out('|---|---:|---|---|---|');
         const dmSets: Record<Level, string[]> = { beginner: [], intermediate: [], advanced: [] };
         for (const level of LEVELS) {
-            const perLetter = letters.map((l) => Object.entries(defs[l]).filter(([, e]) => (e.definitions?.length ?? 0) >= minDefs[level]).map(([w]) => w));
+            const levelDefs = loadDefinitionsForLevel(locale, level);
+            const perLetter = letters.map((l) => Object.keys(playablePool(levelDefs[l] ?? {}, level)));
             dmSets[level] = perLetter.flat();
             const lt5 = letters.filter((_, i) => perLetter[i].length < 5 && !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]));
             const lt10 = letters.filter((_, i) => perLetter[i].length < 10 && !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]));
@@ -651,15 +664,7 @@ for (const locale of LOCALES) {
             const levelDefs = loadDefinitionsForLevel(locale, level);
             for (const [letter, file] of Object.entries(levelDefs)) {
                 if (LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter)) continue;
-                const usable = Object.fromEntries(
-                    Object.entries(filterDefinitions(file, { minSenses: MIN_DEFINITIONS_BY_LEVEL[level], level })).filter(
-                        ([w, e]) => clueDefinitionsForLevel(w, e.definitions, level).length > 0,
-                    ),
-                );
-                const pool: DefinitionWords = {};
-                for (const [w, e] of Object.entries(collapseSharedSenses(usable, locale))) {
-                    pool[w] = clueDefinitionsForLevel(w, e.definitions, level);
-                }
+                const pool = playablePool(file, level);
                 const sample = Object.keys(pool).sort(() => Math.random() - 0.5).slice(0, 100);
                 for (const w of sample) {
                     const opts = buildQuizOptions(pool, w, level, TOTAL_QUIZ_DEFINITIONS);
