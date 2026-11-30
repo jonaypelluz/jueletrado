@@ -56,6 +56,8 @@ const useWordsRain = () => {
     const handleGameLogicRef = useRef<() => void>(() => {});
     // `<locale>:<level>` of the current words: an empty batch replays them only within the same scope.
     const wordsScopeRef = useRef<string | null>(null);
+    // Locale whose full word set has been loaded: only that first load (it may populate levels) drives the global flag.
+    const fullSetLocaleRef = useRef<string | null>(null);
 
     // Keep wordsRef in sync
     useEffect(() => {
@@ -261,11 +263,22 @@ const useWordsRain = () => {
 
         const scope = `${locale}:${gameLevel}`;
         let cancelled = false;
+        // Play-again and level changes stay local: they must not toggle the global flag the level loader owns.
+        let holdsGlobalLoading = false;
+        const releaseGlobalLoading = () => {
+            if (!holdsGlobalLoading) return;
+            holdsGlobalLoading = false;
+            setLoading(false);
+        };
         const init = async () => {
             setIsLoadingWords(true);
-            setLoading(true);
+            if (fullSetLocaleRef.current !== locale) {
+                holdsGlobalLoading = true;
+                setLoading(true);
+            }
             try {
                 const set = await getFullWordSet(locale, setError, setLoadingProgress);
+                fullSetLocaleRef.current = locale;
                 // Superseded: do not draw from the queue.
                 if (cancelled) return;
                 const processor = new WordGameProcessor(locale, set);
@@ -305,18 +318,16 @@ const useWordsRain = () => {
                     if (words && wordsScopeRef.current === scope) setShowButton(true);
                 }
             } finally {
-                if (!cancelled) {
-                    setIsLoadingWords(false);
-                    setLoading(false);
-                }
+                if (!cancelled) setIsLoadingWords(false);
+                releaseGlobalLoading();
             }
         };
 
         init();
         return () => {
             cancelled = true;
-            // The global flag never sticks: reset before the next load sets it again, or on unmount.
-            setLoading(false);
+            // The global flag never sticks: a run that set it resets it on re-run or unmount.
+            releaseGlobalLoading();
         };
     }, [gameLevel, locale, round]);
 

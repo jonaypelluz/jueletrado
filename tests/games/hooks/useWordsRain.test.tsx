@@ -217,7 +217,8 @@ describe('useWordsRain', () => {
     });
 
     test('a level change during a game ends it and the next game drops only the new level words', async () => {
-        const context = makeContext({ gameLevel: 'beginner' });
+        const setLoading = jest.fn();
+        const context = makeContext({ gameLevel: 'beginner', setLoading });
         mockUseWordsContext.mockImplementation(() => context);
         serveByLevel((level) => (level === 'intermediate' ? SECOND_BATCH : FIRST_BATCH));
 
@@ -231,6 +232,8 @@ describe('useWordsRain', () => {
         await waitFor(() => expect(result.current.gameStarted).toBe(false));
         expect(mockGetSessionWords.mock.lastCall?.[2]).toEqual(expect.objectContaining({ level: 'intermediate' }));
         await waitFor(() => expect(result.current.showButton).toBe(true));
+        // Only the first load drove the global flag: the level loader owns it during a level change.
+        expect(setLoading.mock.calls).toEqual([[true], [false]]);
         jest.useFakeTimers();
         const falling = correctWords(playAndCollect(result));
 

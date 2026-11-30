@@ -28,6 +28,8 @@ const useLevelLoader = () => {
     const runLoad = async (level: string): Promise<void> => {
         isLoadInFlight = true;
         setLoading(true);
+        // Before any await: the game hook may draw as soon as the level changes, and a later clear would drop its remainder.
+        clearWordGroupCaches();
 
         try {
             if (!isLevelPopulated(level, locale)) {
@@ -46,7 +48,6 @@ const useLevelLoader = () => {
             setGameLevel(level);
             StorageService.setItem(StorageService.SELECTED_LEVEL, level, EXPIRE_TIME_24H);
 
-            clearWordGroupCaches();
             await prefetchWordGroups(level, locale, setError);
         } finally {
             isLoadInFlight = false;

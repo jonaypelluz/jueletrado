@@ -95,6 +95,9 @@ describe('useLevelLoader', () => {
             ctx.setError,
             ctx.setLoadingProgress,
         );
+        // Cleared before the load, so the pool a game draws meanwhile survives it.
+        expect(mockClearWordGroupCaches.mock.invocationCallOrder[0]).toBeLessThan(mockPopulateWordsDB.mock.invocationCallOrder[0]);
+        expect(mockClearWordGroupCaches).toHaveBeenCalledTimes(1);
         expect(mockPrefetchWordGroups).toHaveBeenCalledWith('advanced', 'es', ctx.setError);
     });
 

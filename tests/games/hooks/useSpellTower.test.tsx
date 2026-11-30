@@ -214,4 +214,26 @@ describe('useSpellTower across games', () => {
         act(() => { result.current.handleGameStartClick(); });
         expect(shownWords(result.current.words)).toEqual(['ventana', 'camino']);
     });
+
+    test('a batch of the old level that resolves after a level change is discarded', async () => {
+        const context = makeContext({ gameLevel: 'beginner' });
+        mockUseWordsContext.mockImplementation(() => context);
+        let resolveOld: (words: string[]) => void = () => {};
+        mockGetSessionWords.mockImplementation((_key, _size, query: { level: string }) =>
+            query.level === 'beginner'
+                ? new Promise<string[]>((resolve) => { resolveOld = resolve; })
+                : Promise.resolve(['ventana', 'camino']),
+        );
+
+        const { result, rerender } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(mockGetSessionWords).toHaveBeenCalledTimes(1));
+
+        context.gameLevel = 'intermediate';
+        rerender();
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        await act(async () => { resolveOld(['gato', 'perro']); });
+
+        act(() => { result.current.handleGameStartClick(); });
+        expect(shownWords(result.current.words)).toEqual(['ventana', 'camino']);
+    });
 });

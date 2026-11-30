@@ -100,6 +100,7 @@ describe('WordsService session operations tests', () => {
             expect(readStored('WORDS_SYLLABLE:es:advanced')).toBeNull();
             expect(StorageService.getItem(StorageService.WORDS_FINDER)).toBeNull();
             expect(StorageService.getItem(StorageService.WORDS_DAILY)).toBeNull();
+            expect(readStored('SELECTED_DAY_WORD:es')).toBe('hola');
             expect(StorageService.getItem(StorageService.LOCALE)).toBe('es');
             expect(StorageService.getItem(StorageService.LEVELS_POPULATED)).toEqual({ es: { beginner: true } });
             expect(StorageService.getItem(StorageService.WORD_CHAIN_BEST)).toEqual({ es: { beginner: 7 } });
@@ -220,6 +221,16 @@ describe('WordsService session operations tests', () => {
 
             expect(areWordGroupsCached('es', 'beginner')).toBe(true);
             expect(areWordGroupsCached('en', 'beginner')).toBe(false);
+        });
+
+        test('keeps the remainder a game saved while the fetch was running', async () => {
+            await seedBeginner();
+
+            const prefetch = prefetchWordGroups('beginner', 'es', jest.fn());
+            putStored(FINDER_ES_BEGINNER, ['casa']);
+            await prefetch;
+
+            expect(readStored(FINDER_ES_BEGINNER)).toEqual(['casa']);
         });
     });
 

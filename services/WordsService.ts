@@ -64,6 +64,9 @@ const prefetchWordGroups = async (level: string, locale: string, setError: SetEr
                 if (storedWords && storedWords.length > 0) return;
 
                 const words = await getWords({ ...group.query[level], locale, level, count: group.count }, setError);
+                // A game drew from this pool while the fetch ran: keep its remainder, or it could replay those words.
+                const drawnMeanwhile = StorageService.getItem<string[]>(key);
+                if (drawnMeanwhile && drawnMeanwhile.length > 0) return;
                 if (words.length > 0) {
                     StorageService.setItem(key, words, 3600000);
                 } else {
