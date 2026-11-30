@@ -426,8 +426,8 @@ const migrateWordsData = (): Promise<void> => {
 // Locked entry points — see withDBLock. Helpers that already call a locked
 // function (prefetchWordGroups, getSessionWords, getFullWordSet) stay
 // unlocked to avoid deadlocking on their own queue entry.
-const populateWordsDB = (level: string | null, locale: string, setError: SetErrorFunction, setLoadingProgress: SetLoadingProgressFunction): Promise<boolean> =>
-    withDBLock(() => populateWordsDBImpl(level, locale, setError, setLoadingProgress));
+const populateWordsDB = (level: string | null, locale: string, setError: SetErrorFunction, setLoadingProgress: SetLoadingProgressFunction, clearWordGroups = true): Promise<boolean> =>
+    withDBLock(() => populateWordsDBImpl(level, locale, setError, setLoadingProgress, clearWordGroups));
 const getWords: typeof getWordsImpl = (...args) => withDBLock(() => getWordsImpl(...args));
 const getWordRecords: typeof getWordRecordsImpl = (...args) => withDBLock(() => getWordRecordsImpl(...args));
 const deleteWordsDB: typeof deleteWordsDBImpl = (...args) => withDBLock(() => deleteWordsDBImpl(...args));
