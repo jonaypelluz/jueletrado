@@ -259,6 +259,21 @@ describe('useSpellingBee', () => {
             }
         });
 
+        test('plays another form of a shared-sense group when the lemma has no usable clue', async () => {
+            // 0.99: the shuffles keep insertion order, so letter a is loaded first.
+            const randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0.99);
+            const lawyer = 'Persona que ejerce como abogado';
+            try {
+                const result = await renderStartedGame(async (letter) =>
+                    letter === 'a' ? { ...dict('abogado', lawyer), ...dict('abogada', lawyer) } : dict(`${letter}palabra`),
+                );
+
+                expect(result.current.rounds.map((round) => round.word)).toContain('abogada');
+            } finally {
+                randomSpy.mockRestore();
+            }
+        });
+
         test('a new start after a load error clears the error and builds the rounds', async () => {
             let failing = true;
             const result = await renderStartedGame(async (letter) => (failing ? undefined : dict(`${letter}palabra`)));
