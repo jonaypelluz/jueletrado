@@ -28,13 +28,17 @@ export const getDefinitionForLevel = (definitions: Definition[], gameLevel: stri
 };
 
 /** Abbreviations whose period never ends a sentence. */
-const NON_TERMINAL_ABBREVIATIONS = new Set(['ej', 'etc', 'sr', 'sra', 'dr', 'st', 'mr', 'mrs', 'vs', 'cf', 'approx', 'esp', 'fig', 'aprox', 'pág', 'núm']);
+const NON_TERMINAL_ABBREVIATIONS = new Set(['ej', 'etc', 'sr', 'sra', 'dr', 'st', 'mr', 'mrs', 'vs', 'cf', 'approx', 'esp', 'fig', 'aprox', 'pág', 'núm', 'subsp', 'ssp', 'var', 'usu', 'ex', 'eg', 'syn']);
+
+/** Multi-letter units («quince cm. de altura»): their period ends a sentence only before an upper-case word or the end. */
+const UNIT_ABBREVIATIONS = new Set(['cm', 'mm', 'km', 'kg', 'lbs']);
 
 /** A first sentence with fewer letters than this takes the next one too («Hacer. Abrir un agujero»). */
 const MIN_SENTENCE_LETTERS = 10;
 
 /**
- * Whether the period at `index` ends a sentence. Not after a listed abbreviation, nor after a one-letter
+ * Whether the period at `index` ends a sentence. Not after a listed abbreviation, nor after a listed unit
+ * unless the next word starts upper-case (or the text ends), nor after a one-letter
  * abbreviation («p. ej.», «a. C.»), except a unit symbol after a number («2.5 m. Other») when the next
  * word starts upper-case (or the text ends) and is not another one-letter abbreviation. Nor after an
  * upper-case abbreviation followed by another abbreviated word («EE. UU.»).
@@ -44,6 +48,7 @@ const isSentenceEnd = (text: string, index: number): boolean => {
     const run = before.match(/\p{L}+$/u)?.[0] ?? '';
     if (NON_TERMINAL_ABBREVIATIONS.has(run.toLowerCase())) return false;
     const after = text.slice(index + 1);
+    if (UNIT_ABBREVIATIONS.has(run.toLowerCase())) return /^\s*(\p{Lu}|$)/u.test(after);
     if (run.length >= 2 && run === run.toUpperCase() && /^\s+\p{Lu}+\./u.test(after)) return false;
     if (run.length !== 1) return true;
     const isUnitSymbol = /\d\s+$/.test(before.slice(0, -1));

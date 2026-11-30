@@ -67,6 +67,9 @@ describe('formatDefinition', () => {
         ['siglas de la OTAN. Alianza. Otra', 'Siglas de la OTAN'],
         ['propio de Nueva York, en EE. UU. Otra', 'Propio de Nueva York, en EE. UU'],
         ['el animal mide aprox. dos metros. Otra', 'El animal mide aprox. dos metros'],
+        ['planta de 20-80 cm. de altura. Otra', 'Planta de 20-80 cm. de altura'],
+        ['planta de 20 cm. Se usa como adorno', 'Planta de 20 cm'],
+        ['A small European plum (Prunus domestica subsp. insititia). Other', 'A small European plum (Prunus domestica subsp. insititia)'],
         ['a', 'A'],
         ['', ''],
     ])('formats %p as %p', (input, expected) => {
