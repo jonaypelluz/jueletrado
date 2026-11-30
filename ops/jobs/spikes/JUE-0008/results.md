@@ -276,7 +276,7 @@ Per letter (words with an entry):
 | advanced | 6603 | k w | k w | 1.0–21.6 |
 
 - Words whose first formatted definition repeats another word's in the same letter file (first-sense duplicates in the data, before collapse/dedupe): 3473 — e.g. `abandonada / abandonado: "descuidado, desidioso"`; `abandona / abandonar: "dejar solo algo o a alguien alejándose de ello o d"`; `abierta / abierto: "dicho comúnmente del campo: desembarazado, llano, "`; `abre / abren: "descubrir o hacer patente lo que está cerrado u oc"`; `abre / abría: "descubrir o hacer patente lo que está cerrado u oc"`; `abre / abriendo: "descubrir o hacer patente lo que está cerrado u oc"`
-- questions with two identical options: 0 (of 6010 checked, real option builder over the collapsed letter set, ≤100 per letter × level)
+- questions with two identical options: 0 (of 6010 checked, real option builder over the collapsed letter set, ≤100 per letter × level; compared by the shown text with punctuation and whitespace normalised, not by the builder's own key)
 - The level does not pick the words, only how many definitions they need: beginner: 30.0% are beginner-list words; intermediate: 31.5% are beginner-list words; advanced: 33.8% are beginner-list words.
 
 ### definitionMaster
@@ -530,7 +530,7 @@ Per letter (words with an entry):
 | advanced | 24.299 | — | — | 7.4–93.4 |
 
 - Words whose first formatted definition repeats another word's in the same letter file (first-sense duplicates in the data, before collapse/dedupe): 7064 — e.g. `accept / accepted: "to receive, especially with a consent, with favour"`; `account / accounts: "a registry of pecuniary transactions; a written or"`; `action / actions: "something done so as to accomplish a purpose"`; `activities / activity: "the state or quality of being active; activeness"`; `act / acts: "something done, a deed"`; `added / adding: "to join or unite (e.g. one thing to another, or as"`
-- questions with two identical options: 0 (of 6247 checked, real option builder over the collapsed letter set, ≤100 per letter × level)
+- questions with two identical options: 0 (of 6247 checked, real option builder over the collapsed letter set, ≤100 per letter × level; compared by the shown text with punctuation and whitespace normalised, not by the builder's own key)
 - The level does not pick the words, only how many definitions they need: beginner: 6.0% are beginner-list words; intermediate: 8.1% are beginner-list words; advanced: 10.6% are beginner-list words.
 
 ### definitionMaster

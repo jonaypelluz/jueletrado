@@ -22,7 +22,6 @@ import {
     clueDefinitionsForLevel,
     collapseSharedSenses,
     crosswordKey,
-    definitionKey,
     formatDefinition,
     getDefinitionForLevel,
     mergeCrosswordClues,
@@ -636,9 +635,18 @@ for (const locale of LOCALES) {
         out(`- Words whose first formatted definition repeats another word's in the same letter file (first-sense duplicates in the data, before collapse/dedupe): ${fmt(dup)}${dupSamples.length ? ` — e.g. ${dupSamples.map((s) => `\`${s}\``).join('; ')}` : ''}`);
         // The real option builder over the collapsed letter set, as the game builds a question. The seed is
         // restored after it so the later seeded measures keep their numbers.
+        // Counted with a key independent of the builder's definitionKey: the rendered text with punctuation
+        // stripped and whitespace collapsed, so options that differ only in punctuation also count as identical.
+        const shownKey = (text: string): string =>
+            formatDefinition(text)
+                .toLowerCase()
+                .replace(/[^\p{L}\p{N}\s]/gu, '')
+                .replace(/\s+/g, ' ')
+                .trim();
         const seedBefore = seed;
         let identical = 0;
         let checked = 0;
+        const identicalSamples: string[] = [];
         for (const level of LEVELS) {
             const levelDefs = loadDefinitionsForLevel(locale, level);
             for (const [letter, file] of Object.entries(levelDefs)) {
@@ -656,11 +664,14 @@ for (const locale of LOCALES) {
                 for (const w of sample) {
                     const opts = buildQuizOptions(pool, w, level, TOTAL_QUIZ_DEFINITIONS);
                     checked++;
-                    if (new Set(opts.map((o) => definitionKey(o.definition))).size < opts.length) identical++;
+                    if (new Set(opts.map((o) => shownKey(o.definition))).size < opts.length) {
+                        identical++;
+                        if (identicalSamples.length < 6) identicalSamples.push(`${level} ${w}: ${opts.map((o) => `"${formatDefinition(o.definition).slice(0, 40)}"`).join(' / ')}`);
+                    }
                 }
             }
         }
-        out(`- questions with two identical options: ${fmt(identical)} (of ${fmt(checked)} checked, real option builder over the collapsed letter set, ≤100 per letter × level)`);
+        out(`- questions with two identical options: ${fmt(identical)} (of ${fmt(checked)} checked, real option builder over the collapsed letter set, ≤100 per letter × level; compared by the shown text with punctuation and whitespace normalised, not by the builder's own key)${identicalSamples.length ? ` — e.g. ${identicalSamples.map((s) => `\`${s}\``).join('; ')}` : ''}`);
         quality.identicalOptions = identical;
         seed = seedBefore;
         const lvlMix = LEVELS.map((level) => {
