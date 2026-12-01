@@ -26,16 +26,16 @@
 | letterMatcher | es | intermediate | 14.406 | 10 | 15 |  |
 | letterMatcher | es | advanced | 361.374 | 10 | 70 |  |
 | dailyWord | es | beginner (always) | 2933 | 1 | 66 | level ignored; 1 word/day |
-| definitionMaster | es | beginner | 5058 | 10 | 10 |  |
-| definitionMaster | es | intermediate | 4427 | 10 | 9 |  |
+| definitionMaster | es | beginner | 5060 | 10 | 10 |  |
+| definitionMaster | es | intermediate | 4428 | 10 | 9 |  |
 | definitionMaster | es | advanced | 13.166 | 10 | 15 |  |
-| spellingBee | es | beginner | 8454 | 5 | 23 |  |
-| spellingBee | es | intermediate | 8701 | 5 | 23 |  |
-| spellingBee | es | advanced | 8716 | 5 | 23 |  |
-| wordBuilder | es | all (level ignored) | 92 | — | — | median words findable per letter set |
+| spellingBee | es | beginner | 8457 | 5 | 23 |  |
+| spellingBee | es | intermediate | 8703 | 5 | 24 |  |
+| spellingBee | es | advanced | 8718 | 5 | 24 |  |
+| wordBuilder | es | all (level ignored) | 98 | — | — | median words findable per letter set |
 | spellTower | en | beginner | 2644 | 15 | 5 | today: single-option words included |
 | spellTower | en | intermediate | 30.982 | 15 | 15 | today: single-option words included |
-| spellTower | en | advanced | 353.066 | 15 | 53 | today: single-option words included |
+| spellTower | en | advanced | 353.066 | 15 | 52 | today: single-option words included |
 | spellTower (≥2 opciones, tras job 3) | en | beginner | 797 | 15 | 3 | only words with ≥1 distractor |
 | spellTower (≥2 opciones, tras job 3) | en | intermediate | 12.253 | 15 | 9 | only words with ≥1 distractor |
 | spellTower (≥2 opciones, tras job 3) | en | advanced | 145.249 | 15 | 33 | only words with ≥1 distractor |
@@ -43,19 +43,19 @@
 | wordsRain | en | intermediate | 30.982 | 150 | 1 | cycles the same 150 words for 1 h; single-option words included |
 | wordsRain | en | advanced | 353.066 | 150 | 1 | cycles the same 150 words for 1 h; single-option words included |
 | wordFinder | en | beginner | 662 | 10 | 4 |  |
-| wordFinder | en | intermediate | 5524 | 10 | 9 |  |
-| wordFinder | en | advanced | 163.499 | 10 | 50 |  |
+| wordFinder | en | intermediate | 5524 | 10 | 10 |  |
+| wordFinder | en | advanced | 163.499 | 10 | 49 |  |
 | letterMatcher | en | beginner | 293 | 10 | 3 |  |
 | letterMatcher | en | intermediate | 3965 | 10 | 8 |  |
-| letterMatcher | en | advanced | 141.440 | 10 | 43 |  |
-| dailyWord | en | beginner (always) | 2873 | 1 | 61 | level ignored; 1 word/day |
+| letterMatcher | en | advanced | 141.440 | 10 | 45 |  |
+| dailyWord | en | beginner (always) | 2873 | 1 | 62 | level ignored; 1 word/day |
 | definitionMaster | en | beginner | 30.573 | 10 | 21 |  |
-| definitionMaster | en | intermediate | 24.556 | 10 | 20 |  |
-| definitionMaster | en | advanced | 18.239 | 10 | 17 |  |
-| spellingBee | en | beginner | 34.808 | 5 | 45 |  |
-| spellingBee | en | intermediate | 36.965 | 5 | 47 |  |
+| definitionMaster | en | intermediate | 24.556 | 10 | 19 |  |
+| definitionMaster | en | advanced | 18.239 | 10 | 18 |  |
+| spellingBee | en | beginner | 34.808 | 5 | 47 |  |
+| spellingBee | en | intermediate | 36.965 | 5 | 46 |  |
 | spellingBee | en | advanced | 37.100 | 5 | 45 |  |
-| wordBuilder | en | all (level ignored) | 126 | — | — | median words findable per letter set |
+| wordBuilder | en | all (level ignored) | 124 | — | — | median words findable per letter set |
 
 # ES
 
@@ -245,24 +245,24 @@
 
 | metric | value |
 |---|---:|
-| words with an entry | 9054 |
+| words with an entry | 9056 |
 | … not in any level list | 1 (0.0%) |
 | … with no definitions | 0 |
-| `level` field | (none): 8429, beginner: 315, intermediate: 5, advanced: 305 |
-| definitions | 61.088 |
+| `level` field | (none): 8429, beginner: 315, intermediate: 5, advanced: 307 |
+| definitions | 61.091 |
 | … empty text | 0 |
 | … HTML/entity junk | 0 |
 | … under 10 letters after `formatDefinition` (main files) | 1193 (2.0%) |
 | … ≥10 letters raw but <10 after `formatDefinition` (main files) | 0 (0.0%) |
-| … raw text contains the word | 7596 (12.4%) |
-| … formatted text (what definitionMaster shows) contains the word | 2882 (4.7%) |
+| … raw text contains the word | 7597 (12.4%) |
+| … formatted text (what definitionMaster shows) contains the word | 2883 (4.7%) |
 | … ES entry with an English part-of-speech label | 0 (0.0%) |
 
 Per letter (words with an entry):
 
 | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | w | x | y | z |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1034 | 195 | 1185 | 598 | 717 | 277 | 190 | 205 | 424 | 78 | 71 | 290 | 514 | 175 | 227 | 921 | 66 | 488 | 584 | 396 | 77 | 283 | 16 | 0 | 19 | 24 |
+| 1034 | 195 | 1185 | 598 | 717 | 277 | 190 | 205 | 424 | 78 | 71 | 290 | 514 | 175 | 227 | 921 | 66 | 488 | 584 | 396 | 77 | 283 | 18 | 0 | 19 | 24 |
 
 - Short-after-format samples: `acceso: "coito." → "Coito"`; `acción: "acta." → "Acta"`; `aceptable: "aprobado." → "Aprobado"`; `acerca: "cerca 2." → "Cerca 2"`; `ácido: "LSD." → "LSD"`; `ácidos: "LSD." → "LSD"`; `activa: "voz activa." → "Voz activa"`; `activo: "voz activa." → "Voz activa"`
 - Shown definition contains the word: `abanico: "Cosa en forma de abanico desplegado"`; `abanico: "En algunas armaduras antiguas, parte lateral del codal o de la rodillera, en for"`; `abanico: "Señal ferroviaria en forma de abanico para indicar al maquinista dónde se bifurc"`; `abrir: "Hacer. Abrir un agujero, un ojal, una ranura, un camino, un canal"`; `abstracto: "Dicho de una obra de arte o de un artista: Que sigue el arte abstracto"`; `abundan: "Dotar en abundancia"`
@@ -271,95 +271,95 @@ Per letter (words with an entry):
 
 | level | total eligible | letters with < 5 words (fewer than 5 options) | letters with < 10 words (short quiz) | sessions per letter before repeat (eligible/10) min–median |
 |---|---:|---|---|---|
-| beginner | 5058 | — | — | 1.5–15.2 |
-| intermediate | 4427 | — | w | 0.5–13.7 |
+| beginner | 5060 | — | — | 1.5–15.2 |
+| intermediate | 4428 | — | w | 0.6–13.7 |
 | advanced | 13.166 | — | w | 0.5–39.5 |
 
 - Words whose first formatted definition repeats another word's in the same letter file (first-sense duplicates in the data, before collapse/dedupe): 3475 — e.g. `abandonada / abandonado: "descuidado, desidioso"`; `abandona / abandonar: "dejar solo algo o a alguien alejándose de ello o d"`; `abierta / abierto: "dicho comúnmente del campo: desembarazado, llano, "`; `abre / abren: "descubrir o hacer patente lo que está cerrado u oc"`; `abre / abría: "descubrir o hacer patente lo que está cerrado u oc"`; `abre / abriendo: "descubrir o hacer patente lo que está cerrado u oc"`
-- questions with two identical options: 0 (of 6113 checked, real option builder over the collapsed letter set, ≤100 per letter × level; compared by the shown text with punctuation and whitespace normalised, not by the builder's own key)
-- The level does not pick the words, only how many definitions they need: beginner: 31.2% are beginner-list words; intermediate: 34.4% are beginner-list words; advanced: 10.5% are beginner-list words.
+- questions with two identical options: 0 (of 6116 checked, real option builder over the collapsed letter set, ≤100 per letter × level; compared by the shown text with punctuation and whitespace normalised, not by the builder's own key)
+- The level does not pick the words, only how many definitions they need: beginner: 31.2% are beginner-list words; intermediate: 34.3% are beginner-list words; advanced: 10.5% are beginner-list words.
 
 ### definitionMaster
 
 | set | words | len min–median–max | freq rank median | in top-10k | not in freq list | with accent | with ñ | with hiatus |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| beginner | 5058 | 1–7–19 | 5481 | 76.0% | 1.0% | 18.0% | 1.1% | 4.7% |
-| intermediate | 4427 | 1–7–17 | 4849 | 80.6% | 0.5% | 17.2% | 1.2% | 4.4% |
+| beginner | 5060 | 1–7–19 | 5481 | 75.9% | 1.0% | 18.0% | 1.1% | 4.7% |
+| intermediate | 4428 | 1–7–17 | 4849 | 80.6% | 0.5% | 17.2% | 1.2% | 4.4% |
 | advanced | 13.166 | 1–7–17 | 25.095 | 25.2% | 17.3% | 15.6% | 1.8% | 7.1% |
 
 | set | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| beginner | 1 | 35 | 96 | 355 | 651 | 697 | 767 | 787 | 588 | 430 | 285 | 166 | 200 |
-| intermediate | 1 | 25 | 75 | 339 | 628 | 673 | 718 | 697 | 487 | 353 | 215 | 113 | 103 |
+| beginner | 1 | 35 | 96 | 355 | 651 | 698 | 767 | 787 | 588 | 430 | 285 | 166 | 201 |
+| intermediate | 1 | 25 | 75 | 339 | 628 | 673 | 718 | 697 | 487 | 353 | 215 | 113 | 104 |
 | advanced | 2 | 29 | 115 | 730 | 1542 | 2074 | 2429 | 2238 | 1671 | 1146 | 613 | 325 | 252 |
 
 | set | a | b | c | d | e | f | g | h | i | j | k | l | m | n | ñ | o | p | q | r | s | t | u | v | w | x | y | z | other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| beginner | 552 | 127 | 674 | 297 | 384 | 179 | 111 | 95 | 247 | 50 | 67 | 160 | 309 | 94 | 2 | 116 | 503 | 22 | 288 | 312 | 215 | 31 | 152 | 15 | 0 | 15 | 16 | 25 |
-| intermediate | 479 | 111 | 630 | 271 | 316 | 157 | 105 | 87 | 189 | 43 | 26 | 144 | 274 | 84 | 1 | 97 | 440 | 20 | 261 | 275 | 204 | 27 | 137 | 5 | 0 | 10 | 13 | 21 |
+| beginner | 552 | 127 | 674 | 297 | 384 | 179 | 111 | 95 | 247 | 50 | 67 | 160 | 309 | 94 | 2 | 116 | 503 | 22 | 288 | 312 | 215 | 31 | 152 | 17 | 0 | 15 | 16 | 25 |
+| intermediate | 479 | 111 | 630 | 271 | 316 | 157 | 105 | 87 | 189 | 43 | 26 | 144 | 274 | 84 | 1 | 97 | 440 | 20 | 261 | 275 | 204 | 27 | 137 | 6 | 0 | 10 | 13 | 21 |
 | advanced | 1608 | 548 | 1984 | 726 | 950 | 457 | 409 | 304 | 386 | 140 | 17 | 366 | 810 | 187 | 14 | 188 | 1272 | 67 | 755 | 623 | 741 | 56 | 347 | 5 | 1 | 37 | 101 | 67 |
 
 ### spellingBee — words ≥4 letters with a usable clue for the level
 
 | level | words ≥4 | with ≥1 usable clue among the level's definitions | share |
 |---|---:|---:|---:|
-| beginner | 8847 | 8454 | 95.6% |
-| intermediate | 8847 | 8701 | 98.3% |
-| advanced | 8847 | 8716 | 98.5% |
+| beginner | 8849 | 8457 | 95.6% |
+| intermediate | 8849 | 8703 | 98.4% |
+| advanced | 8849 | 8718 | 98.5% |
 
 ### spellingBee
 
 | set | words | len min–median–max | freq rank median | in top-10k | not in freq list | with accent | with ñ | with hiatus |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| beginner | 8454 | 4–8–19 | 5649 | 76.7% | 0.7% | 17.6% | 1.3% | 5.6% |
-| intermediate | 8701 | 4–8–19 | 5620 | 76.9% | 0.7% | 17.5% | 1.3% | 5.5% |
-| advanced | 8716 | 4–8–19 | 5617 | 76.9% | 0.7% | 17.5% | 1.3% | 5.5% |
+| beginner | 8457 | 4–8–19 | 5648 | 76.7% | 0.7% | 17.6% | 1.3% | 5.6% |
+| intermediate | 8703 | 4–8–19 | 5620 | 76.8% | 0.7% | 17.5% | 1.3% | 5.5% |
+| advanced | 8718 | 4–8–19 | 5617 | 76.8% | 0.7% | 17.5% | 1.3% | 5.5% |
 
 | set | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| beginner | 0 | 500 | 1006 | 1225 | 1442 | 1381 | 1025 | 769 | 477 | 297 | 332 |
-| intermediate | 0 | 527 | 1051 | 1269 | 1482 | 1430 | 1042 | 783 | 486 | 299 | 332 |
-| advanced | 0 | 530 | 1055 | 1271 | 1486 | 1432 | 1042 | 783 | 486 | 299 | 332 |
+| beginner | 0 | 500 | 1007 | 1226 | 1442 | 1381 | 1025 | 769 | 477 | 297 | 333 |
+| intermediate | 0 | 527 | 1051 | 1270 | 1482 | 1430 | 1042 | 783 | 486 | 299 | 333 |
+| advanced | 0 | 530 | 1055 | 1272 | 1486 | 1432 | 1042 | 783 | 486 | 299 | 333 |
 
 | set | a | b | c | d | e | f | g | h | i | j | k | l | m | n | ñ | o | p | q | r | s | t | u | v | w | x | y | z | other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| beginner | 956 | 179 | 1128 | 550 | 667 | 263 | 174 | 194 | 396 | 72 | 66 | 262 | 477 | 162 | 1 | 207 | 881 | 57 | 463 | 545 | 369 | 58 | 244 | 11 | 0 | 14 | 22 | 36 |
-| intermediate | 981 | 187 | 1164 | 575 | 685 | 268 | 180 | 196 | 406 | 73 | 66 | 268 | 491 | 166 | 1 | 212 | 899 | 62 | 473 | 560 | 379 | 61 | 263 | 11 | 0 | 15 | 22 | 37 |
-| advanced | 983 | 188 | 1164 | 575 | 685 | 268 | 180 | 197 | 407 | 73 | 66 | 271 | 491 | 167 | 1 | 212 | 900 | 62 | 474 | 561 | 381 | 61 | 264 | 11 | 0 | 15 | 22 | 37 |
+| beginner | 957 | 179 | 1128 | 550 | 667 | 263 | 174 | 194 | 396 | 72 | 66 | 262 | 477 | 162 | 1 | 207 | 881 | 57 | 463 | 545 | 369 | 58 | 244 | 13 | 0 | 14 | 22 | 36 |
+| intermediate | 981 | 187 | 1164 | 575 | 685 | 268 | 180 | 196 | 406 | 73 | 66 | 268 | 491 | 166 | 1 | 212 | 899 | 62 | 473 | 560 | 379 | 61 | 263 | 13 | 0 | 15 | 22 | 37 |
+| advanced | 983 | 188 | 1164 | 575 | 685 | 268 | 180 | 197 | 407 | 73 | 66 | 271 | 491 | 167 | 1 | 212 | 900 | 62 | 474 | 561 | 381 | 61 | 264 | 13 | 0 | 15 | 22 | 37 |
 
 ### crossWordPuzzle — definitions words (accents stripped), 6 random letters per batch, 3 batches
 
 - words whose clue senses are missing from the crossword definitions map: 0 (beginner 0, intermediate 0, advanced 0; senses revealing the accent-stripped key are dropped on purpose and not counted)
-- words: 9054; keys with non-letters: 0
+- words: 9056; keys with non-letters: 0
 
 | level | target words | trials | full layout | failed after 3 batches | median placed-word length | words ≥ 10 letters placed |
 |---|---:|---:|---:|---:|---:|---:|
-| beginner | 4 | 150 | 150 | 0 | 7 | 80 |
-| intermediate | 6 | 150 | 150 | 0 | 7 | 144 |
-| advanced | 8 | 150 | 150 | 0 | 7 | 153 |
+| beginner | 4 | 150 | 150 | 0 | 7 | 74 |
+| intermediate | 6 | 150 | 150 | 0 | 7 | 130 |
+| advanced | 8 | 150 | 150 | 0 | 7 | 148 |
 
 | set | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| pool (all levels, accents stripped) | 6 | 44 | 145 | 535 | 1064 | 1278 | 1483 | 1435 | 1058 | 785 | 488 | 300 | 332 |
-| placed, beginner (150 trials) | 0 | 0 | 15 | 7 | 93 | 53 | 174 | 61 | 117 | 15 | 42 | 6 | 17 |
-| placed, intermediate (150 trials) | 0 | 0 | 28 | 42 | 150 | 93 | 226 | 82 | 135 | 36 | 68 | 10 | 30 |
-| placed, advanced (150 trials) | 0 | 0 | 78 | 97 | 204 | 99 | 270 | 110 | 189 | 27 | 86 | 9 | 31 |
+| pool (all levels, accents stripped) | 6 | 44 | 145 | 535 | 1064 | 1279 | 1483 | 1435 | 1058 | 785 | 488 | 300 | 333 |
+| placed, beginner (150 trials) | 0 | 0 | 13 | 3 | 91 | 45 | 196 | 71 | 107 | 12 | 32 | 3 | 27 |
+| placed, intermediate (150 trials) | 0 | 0 | 36 | 41 | 155 | 72 | 221 | 109 | 136 | 28 | 56 | 10 | 36 |
+| placed, advanced (150 trials) | 0 | 0 | 82 | 78 | 203 | 130 | 262 | 100 | 197 | 33 | 70 | 15 | 30 |
 
 | set | a | b | c | d | e | f | g | h | i | j | k | l | m | n | ñ | o | p | q | r | s | t | u | v | w | x | y | z | other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| pool (all levels, accents stripped) | 1018 | 194 | 1174 | 594 | 710 | 276 | 186 | 203 | 420 | 78 | 68 | 283 | 508 | 173 | 2 | 227 | 908 | 63 | 487 | 578 | 389 | 76 | 280 | 16 | 0 | 18 | 24 | 0 |
-| placed, beginner (150 trials) | 100 | 19 | 60 | 49 | 44 | 24 | 16 | 19 | 33 | 4 | 8 | 19 | 18 | 6 | 0 | 15 | 50 | 3 | 21 | 41 | 27 | 7 | 14 | 1 | 0 | 0 | 2 | 0 |
-| placed, intermediate (150 trials) | 172 | 30 | 84 | 65 | 70 | 28 | 26 | 19 | 26 | 16 | 5 | 33 | 48 | 19 | 0 | 24 | 81 | 9 | 32 | 50 | 39 | 4 | 14 | 2 | 0 | 0 | 4 | 0 |
-| placed, advanced (150 trials) | 172 | 47 | 114 | 101 | 60 | 53 | 39 | 29 | 61 | 9 | 9 | 29 | 64 | 24 | 0 | 34 | 101 | 6 | 38 | 69 | 83 | 15 | 34 | 3 | 0 | 4 | 2 | 0 |
+| pool (all levels, accents stripped) | 1018 | 194 | 1174 | 594 | 710 | 276 | 186 | 203 | 420 | 78 | 68 | 283 | 508 | 173 | 2 | 227 | 908 | 63 | 487 | 578 | 389 | 76 | 280 | 18 | 0 | 18 | 24 | 0 |
+| placed, beginner (150 trials) | 93 | 22 | 68 | 51 | 40 | 16 | 10 | 18 | 15 | 4 | 5 | 14 | 37 | 14 | 0 | 15 | 44 | 5 | 28 | 43 | 30 | 5 | 21 | 1 | 0 | 1 | 0 | 0 |
+| placed, intermediate (150 trials) | 141 | 40 | 60 | 63 | 43 | 22 | 23 | 29 | 47 | 7 | 5 | 40 | 44 | 16 | 0 | 25 | 87 | 8 | 39 | 68 | 34 | 26 | 25 | 1 | 0 | 0 | 7 | 0 |
+| placed, advanced (150 trials) | 163 | 25 | 116 | 132 | 76 | 35 | 38 | 47 | 59 | 6 | 9 | 32 | 62 | 23 | 0 | 35 | 120 | 4 | 49 | 75 | 56 | 4 | 26 | 1 | 0 | 2 | 5 | 0 |
 
 ### wordBuilder — 4 random consonants + 2 random vowels, words from all three levels
 
 | metric (1000 random letter sets) | value |
 |---|---:|
-| findable words p10 / median / p90 | 37 / 92 / 317 |
+| findable words p10 / median / p90 | 38 / 98 / 318 |
 | … of which beginner-list words, median | 7 |
 | sets with 0 findable words | 0 (0.0%) |
-| sets with 0 beginner-list words | 33 (3.3%) |
+| sets with 0 beginner-list words | 30 (3.0%) |
 | dictionary words never findable (letters outside the set, e.g. ü) | 991 |
 
 - The level is not used by wordBuilder (same letters rule and same dictionary on every level).
@@ -367,12 +367,12 @@ Per letter (words with an entry):
 | set | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | findable dictionary (all levels) | 0 | 177 | 1122 | 5112 | 15.091 | 31.793 | 55.720 | 81.121 | 99.962 | 107.668 | 98.534 | 77.707 | 116.605 |
-| found in 1000 letter sets (union) | 0 | 177 | 1118 | 4319 | 6520 | 6781 | 5334 | 3445 | 1713 | 711 | 185 | 39 | 9 |
+| found in 1000 letter sets (union) | 0 | 177 | 1116 | 4362 | 6536 | 6817 | 5501 | 3603 | 1850 | 766 | 191 | 43 | 7 |
 
 | set | a | b | c | d | e | f | g | h | i | j | k | l | m | n | ñ | o | p | q | r | s | t | u | v | w | x | y | z | other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | findable dictionary (all levels) | 103.432 | 19.076 | 71.939 | 87.491 | 97.730 | 16.388 | 14.472 | 12.558 | 20.916 | 6038 | 554 | 13.730 | 31.265 | 6158 | 405 | 8405 | 46.042 | 2334 | 50.088 | 30.461 | 30.099 | 2645 | 11.692 | 171 | 219 | 995 | 4843 | 466 |
-| found in 1000 letter sets (union) | 6436 | 1749 | 2758 | 1348 | 2004 | 795 | 840 | 663 | 361 | 547 | 127 | 998 | 1345 | 498 | 90 | 578 | 1929 | 26 | 2386 | 1376 | 1924 | 246 | 618 | 46 | 18 | 193 | 304 | 148 |
+| found in 1000 letter sets (union) | 6556 | 1803 | 2605 | 1347 | 1995 | 837 | 963 | 611 | 385 | 589 | 134 | 994 | 1460 | 503 | 85 | 544 | 1974 | 30 | 2497 | 1408 | 2005 | 245 | 652 | 44 | 17 | 191 | 343 | 152 |
 
 # EN
 
@@ -588,32 +588,32 @@ Per letter (words with an entry):
 
 | level | target words | trials | full layout | failed after 3 batches | median placed-word length | words ≥ 10 letters placed |
 |---|---:|---:|---:|---:|---:|---:|
-| beginner | 4 | 150 | 150 | 0 | 8 | 89 |
-| intermediate | 6 | 150 | 150 | 0 | 7 | 148 |
-| advanced | 8 | 150 | 150 | 0 | 7 | 197 |
+| beginner | 4 | 150 | 150 | 0 | 8 | 112 |
+| intermediate | 6 | 150 | 150 | 0 | 7 | 168 |
+| advanced | 8 | 150 | 150 | 0 | 7 | 186 |
 
 | set | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | pool (all levels, accents stripped) | 2 | 134 | 805 | 2451 | 3726 | 5178 | 5818 | 5764 | 5138 | 3872 | 2588 | 1585 | 1642 |
-| placed, beginner (150 trials) | 0 | 0 | 16 | 7 | 77 | 62 | 126 | 68 | 155 | 14 | 43 | 4 | 28 |
-| placed, intermediate (150 trials) | 0 | 0 | 37 | 30 | 108 | 90 | 218 | 96 | 173 | 27 | 71 | 16 | 34 |
-| placed, advanced (150 trials) | 0 | 0 | 68 | 80 | 160 | 115 | 252 | 115 | 213 | 33 | 101 | 16 | 47 |
+| placed, beginner (150 trials) | 0 | 0 | 16 | 4 | 80 | 50 | 131 | 59 | 148 | 18 | 63 | 8 | 23 |
+| placed, intermediate (150 trials) | 0 | 0 | 30 | 26 | 107 | 96 | 218 | 97 | 158 | 25 | 84 | 21 | 38 |
+| placed, advanced (150 trials) | 0 | 0 | 70 | 91 | 159 | 116 | 237 | 120 | 221 | 38 | 92 | 14 | 42 |
 
 | set | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | w | x | y | z | other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | pool (all levels, accents stripped) | 3696 | 2156 | 3770 | 2274 | 1546 | 1612 | 1202 | 1342 | 1605 | 286 | 286 | 1195 | 1973 | 746 | 896 | 3092 | 186 | 1888 | 4132 | 1899 | 1213 | 612 | 920 | 10 | 108 | 58 | 0 |
-| placed, beginner (150 trials) | 77 | 46 | 37 | 49 | 22 | 18 | 19 | 25 | 15 | 7 | 9 | 11 | 29 | 14 | 13 | 40 | 4 | 21 | 71 | 28 | 18 | 10 | 16 | 0 | 0 | 1 | 0 |
-| placed, intermediate (150 trials) | 119 | 50 | 94 | 51 | 34 | 39 | 42 | 39 | 33 | 7 | 6 | 25 | 22 | 18 | 21 | 66 | 9 | 29 | 68 | 53 | 24 | 22 | 26 | 0 | 3 | 0 | 0 |
-| placed, advanced (150 trials) | 149 | 88 | 117 | 110 | 56 | 49 | 44 | 52 | 20 | 8 | 9 | 58 | 45 | 29 | 24 | 54 | 10 | 47 | 99 | 50 | 31 | 21 | 20 | 0 | 7 | 3 | 0 |
+| placed, beginner (150 trials) | 67 | 43 | 56 | 37 | 24 | 27 | 26 | 20 | 16 | 7 | 4 | 22 | 32 | 14 | 17 | 42 | 3 | 23 | 47 | 33 | 13 | 14 | 12 | 0 | 1 | 0 | 0 |
+| placed, intermediate (150 trials) | 133 | 62 | 75 | 54 | 30 | 41 | 29 | 32 | 38 | 12 | 5 | 40 | 42 | 9 | 16 | 61 | 6 | 42 | 67 | 43 | 26 | 14 | 21 | 0 | 1 | 1 | 0 |
+| placed, advanced (150 trials) | 157 | 82 | 71 | 75 | 48 | 60 | 50 | 55 | 39 | 5 | 3 | 46 | 57 | 30 | 22 | 81 | 3 | 60 | 119 | 60 | 34 | 17 | 24 | 0 | 2 | 0 | 0 |
 
 ### wordBuilder — 4 random consonants + 2 random vowels, words from all three levels
 
 | metric (1000 random letter sets) | value |
 |---|---:|
-| findable words p10 / median / p90 | 61 / 126 / 269 |
-| … of which beginner-list words, median | 10 |
+| findable words p10 / median / p90 | 58 / 124 / 264 |
+| … of which beginner-list words, median | 9 |
 | sets with 0 findable words | 0 (0.0%) |
-| sets with 0 beginner-list words | 6 (0.6%) |
+| sets with 0 beginner-list words | 3 (0.3%) |
 | dictionary words never findable (letters outside the set, e.g. ü) | 0 |
 
 - The level is not used by wordBuilder (same letters rule and same dictionary on every level).
@@ -621,10 +621,10 @@ Per letter (words with an entry):
 | set | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13+ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | findable dictionary (all levels) | 0 | 205 | 1908 | 7536 | 18.400 | 28.457 | 40.207 | 48.918 | 51.178 | 47.822 | 39.031 | 29.599 | 50.970 |
-| found in 1000 letter sets (union) | 0 | 205 | 1894 | 6075 | 7506 | 5016 | 2444 | 1150 | 340 | 104 | 33 | 11 | 1 |
+| found in 1000 letter sets (union) | 0 | 205 | 1898 | 6014 | 7103 | 4796 | 2271 | 1092 | 331 | 99 | 28 | 12 | 1 |
 
 | set | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | w | x | y | z | other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | findable dictionary (all levels) | 24.354 | 17.792 | 31.405 | 18.875 | 13.930 | 11.630 | 11.302 | 13.957 | 13.009 | 2823 | 4000 | 10.237 | 20.543 | 9854 | 11.635 | 35.081 | 1886 | 17.038 | 39.664 | 19.590 | 19.927 | 5685 | 6806 | 507 | 1230 | 1471 | 0 |
-| found in 1000 letter sets (union) | 2148 | 1906 | 1529 | 1316 | 877 | 912 | 1080 | 908 | 538 | 424 | 752 | 927 | 1207 | 744 | 628 | 1353 | 112 | 1407 | 2465 | 1610 | 396 | 386 | 578 | 27 | 351 | 198 | 0 |
+| found in 1000 letter sets (union) | 1996 | 1843 | 1364 | 1342 | 885 | 968 | 924 | 915 | 523 | 410 | 729 | 833 | 1138 | 746 | 616 | 1249 | 108 | 1273 | 2429 | 1601 | 423 | 396 | 597 | 29 | 316 | 197 | 0 |
 

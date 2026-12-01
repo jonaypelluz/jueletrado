@@ -224,5 +224,30 @@
                 ]
             }
         ]
+    },
+    "wantán": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Empanada rellena de carne sazonada, típica de la cocina oriental."
+            }
+        ]
+    },
+    "washingtoniano": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Washington, capital de los Estados Unidos de América."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Washington o a los washingtonianos."
+            }
+        ]
     }
 }
