@@ -258,3 +258,28 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/73
   en 6.511 → 6.368 (−2 %). Límites conocidos: sinónimos con la misma acepción 1 se agrupan
   (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
   (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).
+
+## JUE-0017 — Curva de dificultad: qué significa cada nivel (done 2026-12-02)
+PR: https://github.com/jonaypelluz/jueletrado/pull/78 · Informe: [spikes/JUE-0017.md](spikes/JUE-0017.md)
+- Simulación reproducible: `node ops/jobs/spikes/JUE-0017/run.cjs` (determinista, ~1,5 min) → `results.md`;
+  re-banda las filas servidas con bandas candidatas y aplica los filtros reales de cada juego.
+- Criterios fijados (los recogen JUE-0018 y JUE-0019):
+  - bandas es y en: principiante rango ≤ 3000, intermedio 3001–30.000, avanzado > 30.000 o sin rango;
+  - el solape I∩A del 91 % lo causa solo la regla temporal «sin rango → todas sus listas» (`levelsFor`);
+    sin rango → avanzado lo deja en 0 %; umbral I∩A / I < 1 %;
+  - tiempo: intermedio = valor de hoy, principiante ×1,5, avanzado ×0,75 (proporción de wordChain);
+    wordsRain velocidad inicial 1 / 6 / 11; la pausa de feedback fuera del reloj;
+  - spellingBee, definitionMaster y crossWordPuzzle: palabras de la banda del nivel (campo `wordLevel` que
+    escribe el build); wordBuilder: diccionario acumulado ≤ 3000 / ≤ 30.000 / todas;
+  - hecho = mediana de rango estrictamente creciente; mediana de longitud no decreciente.
+- Residual (quedó en el tope de 3 revisiones del PR; decide el owner):
+  - los pools de definiciones es de principiante/intermedio del informe cuentan entradas Wiktionary que solo
+    están en `*_definitions_advanced.json`, que solo se descarga en avanzado: intermedio servido ~6,0k (no
+    11.637), definitionMaster ≥ 2 acepciones ≤ 5.158, letras < 5 en intermedio `k w x`. Elegir: mantener la
+    separación principal/avanzado o hacerla seguir `wordLevel` (JUE-0019);
+  - `words:import-wiktionary` no nivela entradas por `LEVEL_BANDS` (todas `advanced`); solo decide qué palabras
+    nuevas sin lista entran en la lista avanzada. Corregir la nota de JUE-0018;
+  - en JUE-0019, `levelCounts.ts` debe leer el mismo conjunto de letras por nivel que los juegos (en j/k/l/x/z
+    sí tienen definiciones).
+- Preguntas abiertas del informe: principiante 3000 o 5000; wordBuilder acepta o no palabras válidas fuera
+  del nivel; los tiempos son valores de partida, a ajustar jugando.
