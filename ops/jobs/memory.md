@@ -258,3 +258,17 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/73
   en 6.511 → 6.368 (−2 %). Límites conocidos: sinónimos con la misma acepción 1 se agrupan
   (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
   (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).
+
+## JUE-0013 — Sin rondas gratis ni proporciones rotas (spellTower, wordsRain, accentFixer) (done 2026-12-01)
+PR: https://github.com/jonaypelluz/jueletrado/pull/75
+- `utils/SessionDraw.ts`: `getPlayableOptions` (una palabra sin falta posible es `null`) y `drawUntil` (repite
+  `getSessionWords` con los mismos argumentos hasta el objetivo, un lote vacío, un lote solo de palabras ya vistas
+  o 10 tiradas; sin repetir palabras en la partida). spellTower llega a 15 palabras jugables; accentFixer a ≥ 8
+  con tilde y ≥ 10 retos; wordsRain solo filtra (50 palabras bastan).
+- accentFixer descarta una carga de Play superada por un cambio de nivel/idioma o por otro Play (`scopeRef` +
+  `loadIdRef`); el resultado muestra la vocal marcada («brázo → brazo», `accentVowelAt`).
+- `getSessionWords`: una sola recarga en segundo plano por pool a la vez (antes, tiradas seguidas añadían la
+  misma recarga varias veces).
+- Residual: las palabras sacadas y no usadas se pierden (como antes); una partida de accentFixer principiante
+  puede gastar ~90–120 palabras del pool. wordsRain no sobremuestrea: un lote entero sin faltas daría error
+  (improbable con 50). El tope de 10 tiradas no tiene test.
