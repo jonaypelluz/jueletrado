@@ -258,3 +258,21 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/73
   en 6.511 → 6.368 (−2 %). Límites conocidos: sinónimos con la misma acepción 1 se agrupan
   (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
   (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).
+
+## JUE-0016 — Feedback accesible, pantalla de resultados común y móvil (done 2026-12-01)
+PR: https://github.com/jonaypelluz/jueletrado/pull/77
+- `components/FeedbackMark.tsx` (✓/✗ `aria-hidden` + texto oculto «, correcto/incorrecto»; `useFeedbackLabel()`
+  para el `aria-label` de controles) y `components/GameResults.tsx` (veredicto `h2`, lista ✓/✗, «Jugar otra vez»;
+  sin `aria-live` propio). Regla: cada juego tiene un wrapper `aria-live="polite"` siempre montado donde se pintan
+  los resultados (documentado en `ops/docs/game-conventions.md`).
+- GameResults solo en spellTower, wordsRain, wordFinder, definitionMaster y crossWordPuzzle; los otros 6 juegos
+  solo recibieron `aria-live`. Resultados solo tras terminar partida (flags `gameEnded` en wordsRain y wordFinder;
+  wordFinder registra la palabra en pantalla como fallada al acabarse el tiempo). wordsRain ya muestra el tiempo
+  aguantado (resuelve el residual de memory).
+- Crucigrama: pistas numeradas en orden `placed`, número en la celda inicial («1/2» si dos palabras empiezan en
+  la misma), `aria-label` «Pista N, letra M» por celda, estado incorrecto en React (`isWrong`), paleta
+  `CLUE_COLORS` en `config.ts` con color de texto AA (test de contraste), `gameLoadError` siempre que no se
+  construye crucigrama. `yarn smoke:mobile` escribe en dos celdas y comprueba que número y marca quedan dentro.
+- Residual: no probado con lector de pantalla real; cosmético para revisar: la ✓ del crucigrama queda pegada a la
+  letra a 375 px, en las listas de resultados la ✗ va tras la palabra correcta, spellTower da veredicto «perfecto»
+  a una ronda sin respuestas. Aplazado: resaltar la pista nueva de spellingBee tras un fallo (confirmar con el owner).
