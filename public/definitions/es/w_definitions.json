@@ -134,5 +134,95 @@
                 ]
             }
         ]
+    },
+    "wagneriano": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Richard Wagner, músico alemán, o a su obra."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Que tiene rasgos característicos de la obra de Wagner."
+            },
+            {
+                "number": "3",
+                "type": "adjetivo",
+                "definition": "Partidario de la música de Wagner."
+            }
+        ]
+    },
+    "wasapear": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "verbo intransitivo",
+                "definition": "Comunicarse por medio de wasaps."
+            },
+            {
+                "number": "2",
+                "type": "verbo transitivo",
+                "definition": "Enviar algo por medio de un wasap."
+            }
+        ]
+    },
+    "waterpolista": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que practica el waterpolo."
+            }
+        ]
+    },
+    "wiki": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino o femenino",
+                "definition": "Página web que mediante un sistema colaborativo permite a los usuarios intervenir en ella desde un navegador a fin de corregir, añadir o eliminar sus contenidos."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino o femenino",
+                "definition": "Comunidad virtual constituida en torno a una wiki."
+            }
+        ]
+    },
+    "wok": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Sartén ancha y profunda, generalmente con una o dos asas, originaria de la cocina oriental y que se usa para saltear."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Plato preparado en un wok."
+            }
+        ]
+    },
+    "wifi": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Sistema de conexión inalámbrica, dentro de un área determinada, entre dispositivos electrónicos, y frecuentemente para el acceso a internet.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "línea."
+                    }
+                ]
+            }
+        ]
     }
 }
