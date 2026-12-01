@@ -189,8 +189,27 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/72
   `[gameLevel, locale, round]` + flag `cancelled`); wordsRain baraja (`utils/Shuffle.ts`) 50 por partida;
   wordFinder termina al quedarse sin palabras. Palabra del día con la query de `WORDS_DAILY` (≥ 4 letras);
   `WORDS_DAILY` ya no se precarga.
-- Residual: carrera prefetch de `useLevelLoader` vs tanda del hook al cambiar de nivel (puede repetir palabras
-  recién sacadas); wordsRain alterna el `setLoading` global en cada partida (banner breve, puede apagar antes
-  el del cargador de niveles); cambio de nivel durante una carga y tanda vacía solo revisados leyendo código;
+- Review de la PR: arregladas la carrera prefetch de `useLevelLoader` vs la tanda del hook (también con un
+  nivel en cola durante otra carga) y el `setLoading` global de wordsRain (solo lo suelta quien lo puso).
+- Residual: tanda vacía solo revisada leyendo código;
   `SELECTED_DAY_WORD` global antiguo queda huérfano. Previos, fuera de este job: un `LOCALE` guardado manda
   sobre una URL es; algunas rondas de spellTower tienen 1 sola opción (`WordGameProcessor`).
+
+## JUE-0014 — Definiciones: selección y formato en los juegos (done 2026-11-30)
+PR: https://github.com/jonaypelluz/jueletrado/pull/73
+- Toda la lógica nueva está en `utils/DefinitionPicker.ts` (los hooks y `measure.ts` de JUE-0008 la comparten):
+  `definitionKey`, `formatDefinition` por frases, `buildQuizOptions` (sin opciones repetidas),
+  `collapseSharedSenses` (una forma por grupo que comparte la acepción 1: infinitivo > más corta > -o >
+  alfabética) y `mergeCrosswordClues` (junta las acepciones de palabras que colisionan al quitar acentos y
+  conserva el crédito de Wiktionary).
+- definitionMaster y spellingBee filtran primero las palabras con pista usable y luego agrupan, para que un
+  grupo cuyo lema no tiene pista juegue otra forma (abogada). El crucigrama descarta acepciones que revelan la
+  clave sin acentos.
+- `measure.ts`: 0 opciones idénticas (clave independiente sin puntuación), 0 acepciones perdidas en el
+  crucigrama, en es y en. Regenerar el baseline de pools sin `tsx`: un runner con el loader de `run.cjs` más
+  alias `@games/`/`@components/` y `runCli` explícito.
+- Residual (decisión del owner): el Done 3 («las acepciones de menos de 10 letras bajan a la mitad») no se
+  cumple tal cual: la mayoría son cortas en los propios datos; tras el formato bajan es 1.407 → 1.193 (−15 %),
+  en 6.511 → 6.368 (−2 %). Límites conocidos: sinónimos con la misma acepción 1 se agrupan
+  (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
+  (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).

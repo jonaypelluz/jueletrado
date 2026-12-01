@@ -20,6 +20,7 @@ import { LEVELS, LOCALES } from '../../../scripts/words/wordAudit';
 // below its minimum).
 // JUE-0011 refreshed it again: the prefetch pools use each game's per-level window (WORDS_FINDER, ACCENT,
 // MATCHER, SYLLABLE change) and WORDS_DAILY is no longer prefetched (its prefetch rows are gone).
+// JUE-0014 refreshed it: the sentence-aware `formatDefinition` moves the spellingBee pools (none newly below its minimum).
 const BASELINE = path.join(__dirname, '../../fixtures/pools/phase2-baseline.json');
 
 type Snapshot = Record<string, { count: number; min: number | null; hash?: string }>;

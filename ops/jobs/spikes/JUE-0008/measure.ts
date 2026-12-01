@@ -17,13 +17,23 @@ import { buildLetterChallenge } from '@utils/LetterMatchProcessor';
 import WordGameProcessor from '@utils/WordGameProcessor';
 import { dividerPositions, syllabify } from '@utils/SyllableSplitter';
 import { generateCrossword } from '@utils/CrosswordGenerator';
-import { formatDefinition, getDefinitionForLevel } from '@utils/DefinitionPicker';
+import {
+    buildQuizOptions,
+    clueDefinitionsForLevel,
+    collapseSharedSenses,
+    crosswordKey,
+    formatDefinition,
+    getDefinitionForLevel,
+    mergeCrosswordClues,
+} from '@utils/DefinitionPicker';
+import { filterDefinitions } from '@utils/WordQuery';
 import { isUsableClue, revealsWord } from '@utils/SpellingComparer';
 import createChangeRules from '@config/ChangeRules';
 import { AccentedVowels } from '@config/AccentRules';
 import { consonants, vowels } from '@config/translations/Letters';
-import { LETTERS_WITHOUT_DEFINITIONS } from '@config/DefinitionConfig';
-import type { Definition } from '@models/types';
+import { ADVANCED_DEFINITION_LOCALES, LETTERS_WITHOUT_DEFINITIONS } from '@config/DefinitionConfig';
+import type { Definition, DefinitionWords, WordEntry } from '@models/types';
+import { MIN_DEFINITIONS_BY_LEVEL, TOTAL_QUIZ_DEFINITIONS } from '../../../../games/definitionMaster/config';
 
 // ---------- deterministic Math.random (mulberry32) ----------
 let seed = 8008;
@@ -74,6 +84,29 @@ const loadDefinitions = (locale: Locale): Record<string, Record<string, DefEntry
     const byLetter: Record<string, Record<string, DefEntry>> = {};
     for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('_definitions.json'))) {
         byLetter[f[0]] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    }
+    return byLetter;
+};
+
+/**
+ * One letter file per letter as the games load it for `level` (sync copy of `getDefinitions`,
+ * services/WordsService.ts:377-386): level advanced also merges `<letter>_definitions_advanced.json`
+ * after the main file (a word in both keeps the main copy); then the level filter.
+ */
+const loadDefinitionsForLevel = (locale: Locale, level: Level): Record<string, Record<string, WordEntry>> => {
+    const dir = path.join(ROOT, 'public/definitions', locale);
+    const main = loadDefinitions(locale) as unknown as Record<string, Record<string, WordEntry>>;
+    const byLetter: Record<string, Record<string, WordEntry>> = {};
+    for (const [letter, file] of Object.entries(main)) {
+        const merged = { ...file };
+        const advancedFile = path.join(dir, `${letter}_definitions_advanced.json`);
+        if (level === 'advanced' && ADVANCED_DEFINITION_LOCALES.includes(locale) && fs.existsSync(advancedFile)) {
+            const advanced: Record<string, WordEntry> = JSON.parse(fs.readFileSync(advancedFile, 'utf8'));
+            for (const [word, entry] of Object.entries(advanced)) {
+                if (!Object.hasOwn(merged, word)) merged[word] = entry;
+            }
+        }
+        byLetter[letter] = filterDefinitions(merged, { level });
     }
     return byLetter;
 };
@@ -480,6 +513,8 @@ for (const locale of LOCALES) {
 
     // ---- definitions-based games ----
     const defs = loadDefinitions(locale);
+    const quality: { cutByFormat?: number; identicalOptions?: number; crosswordSensesMissing?: number } = {};
+    json[`${locale}.quality`] = quality;
     const allDefWords = Object.values(defs).flatMap((d) => Object.keys(d));
     {
         out('## Definitions data (public/definitions)');
@@ -489,6 +524,7 @@ for (const locale of LOCALES) {
         let emptyText = 0;
         let html = 0;
         let shortFmt = 0;
+        let cutFmt = 0;
         let reveals = 0;
         let revealsFmt = 0;
         let enTypeInEs = 0;
@@ -515,6 +551,7 @@ for (const locale of LOCALES) {
                     }
                     const f = formatDefinition(t);
                     if ((f.match(/\p{L}/gu)?.length ?? 0) < 10) {
+                        if ((t.match(/\p{L}/gu)?.length ?? 0) >= 10) cutFmt++;
                         shortFmt++;
                         if (shortSamples.length < 8) shortSamples.push(`${w}: "${t.slice(0, 60)}" → "${f}"`);
                     }
@@ -539,7 +576,9 @@ for (const locale of LOCALES) {
         out(`| definitions | ${fmt(defsTotal)} |`);
         out(`| … empty text | ${fmt(emptyText)} |`);
         out(`| … HTML/entity junk | ${fmt(html)} |`);
-        out(`| … under 10 letters after \`formatDefinition\` (cut at first '.') | ${fmt(shortFmt)} (${pct(shortFmt, defsTotal)}) |`);
+        out(`| … under 10 letters after \`formatDefinition\` (main files) | ${fmt(shortFmt)} (${pct(shortFmt, defsTotal)}) |`);
+        out(`| … ≥10 letters raw but <10 after \`formatDefinition\` (main files) | ${fmt(cutFmt)} (${pct(cutFmt, defsTotal)}) |`);
+        quality.cutByFormat = cutFmt;
         out(`| … raw text contains the word | ${fmt(reveals)} (${pct(reveals, defsTotal)}) |`);
         out(`| … formatted text (what definitionMaster shows) contains the word | ${fmt(revealsFmt)} (${pct(revealsFmt, defsTotal)}) |`);
         if (locale === 'es') out(`| … ES entry with an English part-of-speech label | ${fmt(enTypeInEs)} (${pct(enTypeInEs, defsTotal)}) |`);
@@ -562,15 +601,28 @@ for (const locale of LOCALES) {
 
     // definitionMaster
     {
-        out('### definitionMaster — words per letter with enough definitions (`minDefs` 1/2/3, max 10 per letter session)');
+        out('### definitionMaster — words per letter the game can play (`minDefs` 1/2/3, a usable clue, after the lemma collapse; max 10 per letter session)');
         out();
-        const minDefs: Record<Level, number> = { beginner: 1, intermediate: 2, advanced: 3 };
+        // A letter's pool as the game builds it: min senses and level filter, a clue left, then the lemma collapse.
+        const playablePool = (file: Record<string, WordEntry>, level: Level): DefinitionWords => {
+            const usable = Object.fromEntries(
+                Object.entries(filterDefinitions(file, { minSenses: MIN_DEFINITIONS_BY_LEVEL[level], level })).filter(
+                    ([w, e]) => clueDefinitionsForLevel(w, e.definitions, level).length > 0,
+                ),
+            );
+            const pool: DefinitionWords = {};
+            for (const [w, e] of Object.entries(collapseSharedSenses(usable, locale))) {
+                pool[w] = clueDefinitionsForLevel(w, e.definitions, level);
+            }
+            return pool;
+        };
         const letters = Object.keys(defs).sort();
         out(`| level | total eligible | letters with < 5 words (fewer than 5 options) | letters with < 10 words (short quiz) | sessions per letter before repeat (eligible/10) min–median |`);
         out('|---|---:|---|---|---|');
         const dmSets: Record<Level, string[]> = { beginner: [], intermediate: [], advanced: [] };
         for (const level of LEVELS) {
-            const perLetter = letters.map((l) => Object.entries(defs[l]).filter(([, e]) => (e.definitions?.length ?? 0) >= minDefs[level]).map(([w]) => w));
+            const levelDefs = loadDefinitionsForLevel(locale, level);
+            const perLetter = letters.map((l) => Object.keys(playablePool(levelDefs[l] ?? {}, level)));
             dmSets[level] = perLetter.flat();
             const lt5 = letters.filter((_, i) => perLetter[i].length < 5 && !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]));
             const lt10 = letters.filter((_, i) => perLetter[i].length < 10 && !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]));
@@ -578,7 +630,7 @@ for (const locale of LOCALES) {
             out(`| ${level} | ${fmt(dmSets[level].length)} | ${lt5.join(' ') || '—'} | ${lt10.join(' ') || '—'} | ${Math.min(...sess).toFixed(1)}–${median(sess).toFixed(1)} |`);
         }
         out();
-        // Duplicate definitions inside one letter: two options with the same text.
+        // Data-level duplicates inside one letter (raw data, before the game's collapse and option dedupe).
         let dup = 0;
         const dupSamples: string[] = [];
         for (const l of letters) {
@@ -593,7 +645,40 @@ for (const locale of LOCALES) {
                 } else seen.set(f, w);
             }
         }
-        out(`- Words whose first formatted definition repeats another word's in the same letter file (identical answer options): ${fmt(dup)}${dupSamples.length ? ` — e.g. ${dupSamples.map((s) => `\`${s}\``).join('; ')}` : ''}`);
+        out(`- Words whose first formatted definition repeats another word's in the same letter file (first-sense duplicates in the data, before collapse/dedupe): ${fmt(dup)}${dupSamples.length ? ` — e.g. ${dupSamples.map((s) => `\`${s}\``).join('; ')}` : ''}`);
+        // The real option builder over the collapsed letter set, as the game builds a question. The seed is
+        // restored after it so the later seeded measures keep their numbers.
+        // Counted with a key independent of the builder's definitionKey: the rendered text with punctuation
+        // stripped and whitespace collapsed, so options that differ only in punctuation also count as identical.
+        const shownKey = (text: string): string =>
+            formatDefinition(text)
+                .toLowerCase()
+                .replace(/[^\p{L}\p{N}\s]/gu, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        const seedBefore = seed;
+        let identical = 0;
+        let checked = 0;
+        const identicalSamples: string[] = [];
+        for (const level of LEVELS) {
+            const levelDefs = loadDefinitionsForLevel(locale, level);
+            for (const [letter, file] of Object.entries(levelDefs)) {
+                if (LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter)) continue;
+                const pool = playablePool(file, level);
+                const sample = Object.keys(pool).sort(() => Math.random() - 0.5).slice(0, 100);
+                for (const w of sample) {
+                    const opts = buildQuizOptions(pool, w, level, TOTAL_QUIZ_DEFINITIONS);
+                    checked++;
+                    if (new Set(opts.map((o) => shownKey(o.definition))).size < opts.length) {
+                        identical++;
+                        if (identicalSamples.length < 6) identicalSamples.push(`${level} ${w}: ${opts.map((o) => `"${formatDefinition(o.definition).slice(0, 40)}"`).join(' / ')}`);
+                    }
+                }
+            }
+        }
+        out(`- questions with two identical options: ${fmt(identical)} (of ${fmt(checked)} checked, real option builder over the collapsed letter set, ≤100 per letter × level; compared by the shown text with punctuation and whitespace normalised, not by the builder's own key)${identicalSamples.length ? ` — e.g. ${identicalSamples.map((s) => `\`${s}\``).join('; ')}` : ''}`);
+        quality.identicalOptions = identical;
+        seed = seedBefore;
         const lvlMix = LEVELS.map((level) => {
             const inLevel = dmSets[level].filter((w) => levelSets.beginner.has(w)).length;
             return `${level}: ${pct(inLevel, dmSets[level].length)} are beginner-list words`;
@@ -634,10 +719,24 @@ for (const locale of LOCALES) {
     {
         out('### crossWordPuzzle — definitions words (accents stripped), 6 random letters per batch, 3 batches');
         out();
-        const stripped = allDefWords.map((w) => w.split('').map((c) => AccentedVowels[c] || c).join(''));
-        const collisions = stripped.length - new Set(stripped).size;
+        const stripped = allDefWords.map(crosswordKey);
         const notLetters = stripped.filter((w) => !/^[a-zñü]+$/.test(w));
-        out(`- words: ${fmt(stripped.length)}; accent-stripping collisions (two words become one key, one definition lost): ${fmt(collisions)}; keys with non-letters: ${fmt(notLetters.length)}${notLetters.length ? ` (${notLetters.slice(0, 8).map((w) => `\`${w}\``).join(', ')})` : ''}`);
+        const missing: Record<Level, number> = { beginner: 0, intermediate: 0, advanced: 0 };
+        for (const level of LEVELS) {
+            const entries: Record<string, WordEntry> = Object.assign({}, ...Object.values(loadDefinitionsForLevel(locale, level)));
+            const { definitions } = mergeCrosswordClues(entries, level);
+            for (const [w, e] of Object.entries(entries)) {
+                const key = crosswordKey(w);
+                const merged = definitions[key] ?? [];
+                // A sense that contains the key the player sees is dropped on purpose, so it is not missing.
+                const clues = clueDefinitionsForLevel(w, e.definitions, level).filter((clue) => !revealsWord(clue.definition, key));
+                if (clues.some((clue) => !merged.includes(clue))) missing[level]++;
+            }
+        }
+        const missingTotal = LEVELS.reduce((sum, level) => sum + missing[level], 0);
+        quality.crosswordSensesMissing = missingTotal;
+        out(`- words whose clue senses are missing from the crossword definitions map: ${fmt(missingTotal)} (${LEVELS.map((level) => `${level} ${fmt(missing[level])}`).join(', ')}; senses revealing the accent-stripped key are dropped on purpose and not counted)`);
+        out(`- words: ${fmt(stripped.length)}; keys with non-letters: ${fmt(notLetters.length)}${notLetters.length ? ` (${notLetters.slice(0, 8).map((w) => `\`${w}\``).join(', ')})` : ''}`);
         const lettersAll = 'abcdefghijklmnopqrstuvwxyz'.split('');
         const targets: Record<Level, number> = { beginner: 4, intermediate: 6, advanced: 8 };
         const placedWords: Record<Level, string[]> = { beginner: [], intermediate: [], advanced: [] };
@@ -654,7 +753,7 @@ for (const locale of LOCALES) {
                 for (let b = 0; b < 3 && !placed; b++) {
                     const ls = [...lettersAll].sort(() => 0.5 - Math.random()).slice(0, 6);
                     const keys = new Set<string>();
-                    for (const l of ls) for (const w of Object.keys(defs[l] ?? {})) keys.add(w.split('').map((c) => AccentedVowels[c] || c).join(''));
+                    for (const l of ls) for (const w of Object.keys(defs[l] ?? {})) keys.add(crosswordKey(w));
                     placed = generateCrossword([...keys], targets[level], 15);
                 }
                 if (placed) {
