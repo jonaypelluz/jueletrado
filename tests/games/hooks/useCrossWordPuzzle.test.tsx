@@ -131,12 +131,12 @@ describe('useCrossWordPuzzle', () => {
         expect(typeof result.current.checkCellValue).toBe('function');
     });
 
-    test('beginner clue shows sense 1 even when the random pick would land on a later sense', async () => {
+    test('beginner clue shows sense 1, formatted, even when the random pick would land on a later sense', async () => {
         const random = jest.spyOn(Math, 'random').mockReturnValue(0.99);
         mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
         mockGetDefinitions.mockResolvedValue({
             gato: { definitions: [
-                { number: '1', type: 'nombre masculino', definition: 'Mamífero felino doméstico.' },
+                { number: '1', type: 'nombre masculino', definition: 'mamífero felino doméstico.' },
                 { number: '2', type: 'nombre masculino', definition: 'Máquina para levantar pesos.' },
             ] },
         });
@@ -151,6 +151,25 @@ describe('useCrossWordPuzzle', () => {
             random.mockRestore();
         }
 
-        expect(result.current.selectedWords.gato.displayDefinition).toBe('Mamífero felino doméstico.');
+        expect(result.current.selectedWords.gato.displayDefinition).toBe('Mamífero felino doméstico');
+    });
+
+    test('words that strip to the same key keep both senses and the Wiktionary credit', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        const fatherSense = { number: 1, type: 'nombre masculino', definition: 'Padre, respecto de sus hijos.' };
+        const tuberSense = { number: 1, type: 'nombre femenino', definition: 'Tubérculo comestible.' };
+        mockGetDefinitions.mockResolvedValue({
+            papá: { source: 'wiktionary', definitions: [fatherSense] },
+            papa: { definitions: [tuberSense] },
+        });
+        mockGenerateCrossword.mockReturnValueOnce([{ word: 'papa', position: { row: 0, col: 0 }, direction: 'horizontal' }]);
+
+        const { result } = renderHook(() => useCrossWordPuzzle());
+        await act(async () => {
+            await result.current.handleGameStartClick();
+        });
+
+        expect(result.current.selectedWords.papa.definition).toEqual([fatherSense, tuberSense]);
+        expect(result.current.showWiktionaryCredit).toBe(true);
     });
 });

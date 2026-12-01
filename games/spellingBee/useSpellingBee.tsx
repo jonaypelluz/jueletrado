@@ -6,7 +6,7 @@ import { MIN_WORD_LENGTH, TOTAL_ROUNDS } from '@games/spellingBee/config';
 import { WordEntry } from '@models/types';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
-import { formatDefinition, getDefinitionForLevel } from '@utils/DefinitionPicker';
+import { collapseSharedSenses, formatDefinition, getDefinitionForLevel } from '@utils/DefinitionPicker';
 import { SpellingClue, compareSpelling, isUsableClue, pickHint } from '@utils/SpellingComparer';
 
 const MAX_ATTEMPTS = 3;
@@ -26,25 +26,30 @@ const shuffle = <T,>(items: T[]): T[] => {
     return shuffled;
 };
 
-/** First usable clue among the dictionary's words (already MIN_WORD_LENGTH+), each tried once in random order. */
+/**
+ * A random usable clue among the dictionary's words (already MIN_WORD_LENGTH+). Words are collapsed by shared
+ * sense only after the unusable ones are dropped, so a group whose representative has no usable clue still plays.
+ */
 const buildRound = (
     words: Record<string, WordEntry>,
     gameLevel: string | null,
     locale: string,
 ): SpellingClue | null => {
-    const candidates = shuffle(Object.keys(words));
-    for (const word of candidates) {
-        const definition = getDefinitionForLevel(words[word].definitions, gameLevel);
+    const clues = new Map<string, SpellingClue>();
+    for (const [word, entry] of Object.entries(words)) {
+        const definition = getDefinitionForLevel(entry.definitions, gameLevel);
         const clue = {
             word,
             definition: formatDefinition(definition.definition),
             type: definition.type,
             typeExtra: definition.type_extra,
-            ...(words[word].source === 'wiktionary' && { source: 'wiktionary' as const }),
+            ...(entry.source === 'wiktionary' && { source: 'wiktionary' as const }),
         };
-        if (isUsableClue(clue, locale)) return clue;
+        if (isUsableClue(clue, locale)) clues.set(word, clue);
     }
-    return null;
+    const usableWords = Object.fromEntries(Object.entries(words).filter(([word]) => clues.has(word)));
+    const [word] = shuffle(Object.keys(collapseSharedSenses(usableWords, locale)));
+    return clues.get(word) ?? null;
 };
 
 /** Loads up to TOTAL_ROUNDS rounds, one per letter; null when a load fails or no round can be built. */
