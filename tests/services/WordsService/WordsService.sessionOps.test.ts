@@ -161,6 +161,19 @@ describe('WordsService session operations tests', () => {
             expect([...refetched].sort()).toEqual([...matches].sort());
         });
 
+        test('back-to-back draws below the threshold top the pool up once, not once per draw', async () => {
+            await seedBeginner();
+            putStored(FINDER_ES_BEGINNER, ['uno1', 'dos2', 'tres', 'cuat', 'cinc']);
+
+            await getSessionWords(StorageService.WORDS_FINDER, 1, FINDER_QUERY, jest.fn(), 20);
+            await getSessionWords(StorageService.WORDS_FINDER, 1, FINDER_QUERY, jest.fn(), 20);
+
+            const matches = SEEDED.filter(inFinderWindow);
+            await waitFor(() => expect(readStored<string[]>(FINDER_ES_BEGINNER)).toHaveLength(3 + matches.length));
+            await new Promise((resolve) => setTimeout(resolve, 50));
+            expect(readStored<string[]>(FINDER_ES_BEGINNER)).toHaveLength(3 + matches.length);
+        });
+
         test('drops stored words outside the query length window before drawing, and saves only in-window words', async () => {
             putStored(FINDER_ES_BEGINNER, ['sol', 'casa', 'computador', 'perro', 'ab', 'ventana']);
 

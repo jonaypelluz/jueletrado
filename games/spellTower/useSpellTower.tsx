@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import WordGameProcessor from '@utils/WordGameProcessor';
+import { drawUntil, getPlayableOptions } from '@utils/SessionDraw';
 import Logger from '@services/Logger';
 import { fetchConfig } from '@config/WordGroupConfig';
 import { getFullWordSet, getSessionWords } from '@services/WordsService';
@@ -11,6 +12,7 @@ import { useWordsContext } from '@store/WordsContext';
 type PendingResult = { clickedIndex: number; correctIndex: number };
 
 const GAME_TIME = 30;
+const TOWER_WORDS = 15;
 
 const useSpellTower = () => {
     const { locale, gameLevel, error, setError, setLoadingProgress } = useWordsContext();
@@ -116,22 +118,24 @@ const useSpellTower = () => {
 
                 // Larger pool — some words lose all invalid variants after dictionary validation
                 const tower = fetchConfig(StorageService.WORDS_TOWER);
-                const sessionWords = await getSessionWords(
-                    StorageService.WORDS_TOWER,
-                    15,
-                    { locale, level: gameLevel, count: tower.count, ...tower.query[gameLevel] },
-                    setError,
-                    30,
+                const playable = await drawUntil(
+                    () =>
+                        getSessionWords(
+                            StorageService.WORDS_TOWER,
+                            TOWER_WORDS,
+                            { locale, level: gameLevel, count: tower.count, ...tower.query[gameLevel] },
+                            setError,
+                            30,
+                        ),
+                    w => getPlayableOptions(processor, w),
+                    items => items.length >= TOWER_WORDS,
+                    () => cancelled,
                 );
                 // A newer level, locale or game took over while this batch was loading.
-                if (cancelled) return;
+                if (playable === null) return;
 
-                if (sessionWords.length > 0) {
-                    const gameWords = sessionWords.map(w => processor.processWord(w));
-                    const finalGameWords = gameWords.map(arr =>
-                        arr.length === 1 ? processor.processWordWithAccent(arr[0]) : arr
-                    );
-                    setWords(finalGameWords);
+                if (playable.length > 0) {
+                    setWords(playable.slice(0, TOWER_WORDS));
                     wordsScopeRef.current = scope;
                     setShowButton(true);
                 } else {

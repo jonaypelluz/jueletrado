@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import WordGameProcessor from '@utils/WordGameProcessor';
+import { getPlayableOptions } from '@utils/SessionDraw';
 import { FallingWordItem, RainWordItem } from '@models/types';
 import Logger from '@services/Logger';
 import { fetchConfig } from '@config/WordGroupConfig';
@@ -294,11 +295,10 @@ const useWordsRain = () => {
                 // A newer level, locale or game took over while this batch was loading.
                 if (cancelled) return;
 
-                if (sessionWords.length > 0) {
-                    const gameWords = sessionWords.map(w => processor.processWord(w));
-                    const finalGameWords = gameWords.map(arr =>
-                        arr.length === 1 ? processor.processWordWithAccent(arr[0]) : arr
-                    );
+                const finalGameWords = sessionWords
+                    .map(w => getPlayableOptions(processor, w))
+                    .filter((o): o is string[] => o !== null);
+                if (finalGameWords.length > 0) {
                     const theGameWords = finalGameWords.flatMap((subArray) =>
                         subArray.map((word, index) => ({
                             word,
