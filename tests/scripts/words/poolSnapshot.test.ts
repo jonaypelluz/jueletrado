@@ -21,6 +21,9 @@ import { LEVELS, LOCALES } from '../../../scripts/words/wordAudit';
 // JUE-0011 refreshed it again: the prefetch pools use each game's per-level window (WORDS_FINDER, ACCENT,
 // MATCHER, SYLLABLE change) and WORDS_DAILY is no longer prefetched (its prefetch rows are gone).
 // JUE-0014 refreshed it: the sentence-aware `formatDefinition` moves the spellingBee pools (none newly below its minimum).
+// JUE-0009 Phase 5 refreshed it again: words:audit --fix drops the en definitions not in wordfreq (D10)
+// and the archaic/obsolete senses (D11), which shrinks the en definition-game pools (none newly below
+// its minimum); es unchanged.
 const BASELINE = path.join(__dirname, '../../fixtures/pools/phase2-baseline.json');
 
 type Snapshot = Record<string, { count: number; min: number | null; hash?: string }>;

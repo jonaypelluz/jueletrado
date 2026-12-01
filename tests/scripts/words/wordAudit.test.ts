@@ -140,6 +140,9 @@ describe('classifySense', () => {
         ['es', sense('de,'), 'D5'],
         ['en', sense('A city in Nebraska.', 'proper noun', 1), 'D7'],
         ['en', sense('(proper noun) A city in Nebraska.', 'noun', 1), 'D7'],
+        ['en', sense('(now archaic) To set at naught.', 'verb', 1), 'D11'],
+        ['en', sense('(regional, obsolete) A small loaf.', 'noun', 1), 'D11'],
+        ['en', sense('(dated or archaic) A young woman.', 'noun', 1), 'D11'],
     ] as const)('in locale %p deletes %p as %s', (locale, input, category) => {
         expect(classifySense(input, locale).delete).toBe(category);
     });
@@ -150,6 +153,9 @@ describe('classifySense', () => {
         ['es', sense('Que termina en de.')],
         ['en', sense('See you later; goodbye.', 'interjection', 1)],
         ['en', sense('See the main entry for full details.', 'noun', 1)],
+        ['en', sense('(possibly obsolete) A kind of cloth.', 'noun', 1)],
+        ['en', sense('(obsolete, except in one sense of phrase on top of) Above.', 'preposition', 1)],
+        ['en', sense('(faux-archaic) Olde; quaint.', 'adjective', 1)],
     ] as const)('in locale %p keeps %p', (locale, input) => {
         expect(classifySense(input, locale).delete).toBeUndefined();
     });
@@ -356,6 +362,39 @@ describe('auditLocale', () => {
         expect(result.findings).toContainEqual(
             expect.objectContaining({ word: 'gato', category: 'W2', action: 'FLAG', detail: expect.stringContaining('merged GATO') }),
         );
+    });
+});
+
+describe('W16 US/UK spelling pairs', () => {
+    const w16 = (keys: string[], ranks: Record<string, number>) =>
+        auditLocale({
+            locale: 'en',
+            lists: { beginner: keys, intermediate: [], advanced: [] },
+            definitions: { x: Object.fromEntries(keys.map((key) => [key, enEntry(['A sense.', 'noun'])])) },
+            wordSets: wordSets(),
+            ranks: new Map(Object.entries({ ...Object.fromEntries(keys.map((key) => [key, 1000])), ...ranks })),
+        }).findings.filter((finding) => finding.category === 'W16').map((finding) => finding.detail);
+
+    test.each([
+        [['centers', 'centres'], {}, 'centers/centres'],
+        [['traveled', 'travelled'], {}, 'traveled/travelled'],
+        [['fulfill', 'fulfil'], {}, 'fulfill/fulfil'],
+        [['analyze', 'analyse'], {}, 'analyze/analyse'],
+        [['catalogs', 'catalogues'], {}, 'catalogs/catalogues'],
+        [['anemia', 'anaemia'], {}, 'anemia/anaemia'],
+        [['meter'], { metre: 2000 }, 'meter/metre (uk not a key)'],
+        [['pretense'], { pretence: 2000 }, 'pretense/pretence (uk not a key)'],
+    ])('flags %p', (keys, ranks, detail) => {
+        expect(w16(keys, ranks)).toEqual([detail]);
+    });
+
+    test.each([
+        ['a final -ll key under 6 letters', ['tell', 'tel'], {}],
+        ['a far rarer -re form', ['letter'], { lettre: 62000 }],
+        ['a far rarer -ence form', ['sense'], { sence: 92000 }],
+        ['-ize/-ise', ['organize', 'organise'], {}],
+    ])('does not flag %s', (_name, keys, ranks) => {
+        expect(w16(keys, ranks)).toEqual([]);
     });
 });
 
