@@ -304,7 +304,7 @@ for (const locale of LOCALES) {
     // ---- wordBuilder: the level picks the dictionary ----
     out('## wordBuilder if the level picks the dictionary (rank ≤ B / rank ≤ I / every word)');
     out();
-    out('400 random letter sets (4 consonants + 2 vowels, as `useWordBuilder`); a word counts when every letter (accent stripped) is in the set, length ≥ 2 (`filterWordsByLetters`).');
+    out('400 random letter sets (4 consonants + 2 vowels, as `useWordBuilder`); a word counts when every letter is in the set (ü never matches; es: an accented vowel counts as its base vowel, as the game adds the accented variants; en: an accented vowel never matches), length ≥ 2 (`filterWordsByLetters`).');
     out();
     out('| bands (B / I) | dictionary | median findable words | sets with < 5 words | sets with 0 words | median rank | median length |');
     out('|---|---|---:|---:|---:|---:|---:|');
@@ -317,7 +317,8 @@ for (const locale of LOCALES) {
     const maskOf = (chars: Iterable<string>) => {
         let m = 0;
         for (const c of chars) {
-            const i = alphabet.indexOf(AccentedVowels[c] ?? (c === 'ü' ? 'u' : c));
+            // as the game: ü is never findable; es adds the accented variant of each vowel, en does not
+            const i = alphabet.indexOf(locale === 'es' ? (AccentedVowels[c] ?? c) : c);
             m |= i === -1 ? BAD : 1 << i;
         }
         return m;

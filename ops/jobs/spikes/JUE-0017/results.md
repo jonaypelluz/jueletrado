@@ -243,7 +243,7 @@ Crossword: accent-stripped keys per level, and `generateCrossword` as the game r
 
 ## wordBuilder if the level picks the dictionary (rank ≤ B / rank ≤ I / every word)
 
-400 random letter sets (4 consonants + 2 vowels, as `useWordBuilder`); a word counts when every letter (accent stripped) is in the set, length ≥ 2 (`filterWordsByLetters`).
+400 random letter sets (4 consonants + 2 vowels, as `useWordBuilder`); a word counts when every letter is in the set (ü never matches; es: an accented vowel counts as its base vowel, as the game adds the accented variants; en: an accented vowel never matches), length ≥ 2 (`filterWordsByLetters`).
 
 | bands (B / I) | dictionary | median findable words | sets with < 5 words | sets with 0 words | median rank | median length |
 |---|---|---:|---:|---:|---:|---:|
@@ -468,7 +468,7 @@ Crossword: accent-stripped keys per level, and `generateCrossword` as the game r
 
 ## wordBuilder if the level picks the dictionary (rank ≤ B / rank ≤ I / every word)
 
-400 random letter sets (4 consonants + 2 vowels, as `useWordBuilder`); a word counts when every letter (accent stripped) is in the set, length ≥ 2 (`filterWordsByLetters`).
+400 random letter sets (4 consonants + 2 vowels, as `useWordBuilder`); a word counts when every letter is in the set (ü never matches; es: an accented vowel counts as its base vowel, as the game adds the accented variants; en: an accented vowel never matches), length ≥ 2 (`filterWordsByLetters`).
 
 | bands (B / I) | dictionary | median findable words | sets with < 5 words | sets with 0 words | median rank | median length |
 |---|---|---:|---:|---:|---:|---:|
