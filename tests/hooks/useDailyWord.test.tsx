@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { loadDailyWordForLocale } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
 import useDailyWord from '@hooks/useDailyWord';
@@ -64,5 +64,23 @@ describe('useDailyWord', () => {
             expect(mockLoadDailyWordForLocale).toHaveBeenCalled();
         });
         expect(setWordOfTheDay).not.toHaveBeenCalled();
+    });
+
+    test('a locale switch while loading drops the old locale word', async () => {
+        const setWordOfTheDay = jest.fn();
+        const context = makeContext({ setWordOfTheDay });
+        mockUseWordsContext.mockImplementation(() => context);
+        let resolveEs: (word: string) => void = () => {};
+        mockLoadDailyWordForLocale.mockImplementation((locale: string) =>
+            locale === 'es' ? new Promise((resolve) => { resolveEs = resolve; }) : Promise.resolve('house'),
+        );
+
+        const { rerender } = renderHook(() => useDailyWord());
+        context.locale = 'en';
+        rerender();
+        await waitFor(() => expect(setWordOfTheDay).toHaveBeenCalledWith('house'));
+        await act(async () => { resolveEs('gato'); });
+
+        expect(setWordOfTheDay).not.toHaveBeenCalledWith('gato');
     });
 });

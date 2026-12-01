@@ -5,9 +5,10 @@ import WordGameProcessor from '@utils/WordGameProcessor';
 import { FallingWordItem, RainWordItem } from '@models/types';
 import Logger from '@services/Logger';
 import { fetchConfig } from '@config/WordGroupConfig';
-import { getFullWordSet, getWords } from '@services/WordsService';
+import { getFullWordSet, getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
+import { shuffle } from '@utils/Shuffle';
 
 const HEARTS = 15;
 const WORD_WIDTH = 150;
@@ -20,6 +21,9 @@ const LEVEL_UP_INTERVAL = 10;
 const BASE_SPAWN_INTERVAL = 5;
 const MINIMUM_TIMER_SPEED = 1;
 const GAME_OVER_FREEZE_MS = 600;
+// Words drawn from the WORDS_RAIN queue per game; the queue is refetched in the background below this.
+const RAIN_SESSION_SIZE = 50;
+const RAIN_REFETCH_THRESHOLD = 50;
 
 const useWordsRain = () => {
     const { locale, gameLevel, error, setError, setLoading, setLoadingProgress } = useWordsContext();
@@ -36,6 +40,8 @@ const useWordsRain = () => {
     const [isFreezing, setIsFreezing] = useState<boolean>(false);
     const [isLevelUp, setIsLevelUp] = useState<boolean>(false);
     const [heartsFlash, setHeartsFlash] = useState<boolean>(false);
+    // Incremented at each game end: the fetch effect then draws the next game's batch.
+    const [round, setRound] = useState(0);
 
     const keyCountRef = useRef<number>(0);
     const wrapperRef = useRef<HTMLDivElement>(null);
@@ -48,6 +54,10 @@ const useWordsRain = () => {
     const timerRef = useRef<number>(0);
     const wordsRef = useRef<RainWordItem[] | null>(null);
     const handleGameLogicRef = useRef<() => void>(() => {});
+    // `<locale>:<level>` of the current words: an empty batch replays them only within the same scope.
+    const wordsScopeRef = useRef<string | null>(null);
+    // Locale whose full word set has been loaded: only that first load (it may populate levels) drives the global flag.
+    const fullSetLocaleRef = useRef<string | null>(null);
 
     // Keep wordsRef in sync
     useEffect(() => {
@@ -82,22 +92,35 @@ const useWordsRain = () => {
         heartsFlashTimerRef.current = setTimeout(() => setHeartsFlash(false), 400);
     }, []);
 
+    const resetBoard = useCallback(() => {
+        setIsFreezing(false);
+        setFallingWords([]);
+        setHearts(HEARTS);
+        setSpeed(1);
+        setTimer(0);
+        timerRef.current = 0;
+        keyCountRef.current = 0;
+        prevSpeedRef.current = 1;
+    }, []);
+
     const triggerGameOver = useCallback(() => {
         setGameStarted(false);
         setIsFreezing(true);
         if (freezeTimerRef.current) clearTimeout(freezeTimerRef.current);
         freezeTimerRef.current = setTimeout(() => {
-            setIsFreezing(false);
-            setShowButton(true);
-            setFallingWords([]);
-            setHearts(HEARTS);
-            setSpeed(1);
-            setTimer(0);
-            timerRef.current = 0;
-            keyCountRef.current = 0;
-            prevSpeedRef.current = 1;
+            resetBoard();
+            setIsLoadingWords(true);
+            setRound((prev) => prev + 1);
         }, GAME_OVER_FREEZE_MS);
-    }, []);
+    }, [resetBoard]);
+
+    /** Ends a running (or freezing) game without drawing a new batch (the level or locale changed). */
+    const stopGame = () => {
+        if (freezeTimerRef.current) clearTimeout(freezeTimerRef.current);
+        setGameStarted(false);
+        setShowButton(false);
+        resetBoard();
+    };
 
     // Game-over detection
     useEffect(() => {
@@ -235,47 +258,78 @@ const useWordsRain = () => {
     handleGameLogicRef.current = handleGameLogic;
 
     useEffect(() => {
-        if (!gameLevel || words) return;
+        if (!gameLevel) return;
+        stopGame();
 
+        const scope = `${locale}:${gameLevel}`;
+        let cancelled = false;
+        // Play-again and level changes stay local: they must not toggle the global flag the level loader owns.
+        let holdsGlobalLoading = false;
+        const releaseGlobalLoading = () => {
+            if (!holdsGlobalLoading) return;
+            holdsGlobalLoading = false;
+            setLoading(false);
+        };
         const init = async () => {
             setIsLoadingWords(true);
-            setLoading(true);
-            const set = await getFullWordSet(locale, setError, setLoadingProgress);
-            const processor = new WordGameProcessor(locale, set);
+            if (fullSetLocaleRef.current !== locale) {
+                holdsGlobalLoading = true;
+                setLoading(true);
+            }
+            try {
+                const set = await getFullWordSet(locale, setError, setLoadingProgress);
+                fullSetLocaleRef.current = locale;
+                // Superseded: do not draw from the queue.
+                if (cancelled) return;
+                const processor = new WordGameProcessor(locale, set);
 
-            let storedWords = StorageService.getItem<string[]>(StorageService.WORDS_RAIN);
-            if (!storedWords || storedWords.length === 0) {
                 const rain = fetchConfig(StorageService.WORDS_RAIN);
-                storedWords = await getWords({ locale, level: gameLevel, count: rain.count, ...rain.query }, setError);
-                if (storedWords && storedWords.length > 0) {
-                    StorageService.setItem(StorageService.WORDS_RAIN, storedWords, 3600000);
+                const sessionWords = await getSessionWords(
+                    StorageService.WORDS_RAIN,
+                    RAIN_SESSION_SIZE,
+                    { locale, level: gameLevel, count: rain.count, ...rain.query[gameLevel] },
+                    setError,
+                    RAIN_REFETCH_THRESHOLD,
+                );
+                // A newer level, locale or game took over while this batch was loading.
+                if (cancelled) return;
+
+                if (sessionWords.length > 0) {
+                    const gameWords = sessionWords.map(w => processor.processWord(w));
+                    const finalGameWords = gameWords.map(arr =>
+                        arr.length === 1 ? processor.processWordWithAccent(arr[0]) : arr
+                    );
+                    const theGameWords = finalGameWords.flatMap((subArray) =>
+                        subArray.map((word, index) => ({
+                            word,
+                            correct: index === 0 ? 'ok' : 'ko',
+                            correctWord: subArray[0],
+                        })),
+                    );
+                    // Shuffled so a correct word is not always followed by its own misspellings.
+                    setWords(shuffle(theGameWords));
+                    wordsScopeRef.current = scope;
+                    setShowButton(true);
+                } else {
+                    const errorMsg = 'No words found for words rain';
+                    setError(new Error(errorMsg));
+                    Logger.error(errorMsg);
+                    // Play again with the previous words of the same level and locale rather than no Play at all.
+                    if (words && wordsScopeRef.current === scope) setShowButton(true);
                 }
+            } finally {
+                if (!cancelled) setIsLoadingWords(false);
+                releaseGlobalLoading();
             }
-            if (storedWords && storedWords.length > 0) {
-                const gameWords = storedWords.map(w => processor.processWord(w));
-                const finalGameWords = gameWords.map(arr =>
-                    arr.length === 1 ? processor.processWordWithAccent(arr[0]) : arr
-                );
-                const theGameWords = finalGameWords.flatMap((subArray) =>
-                    subArray.map((word, index) => ({
-                        word,
-                        correct: index === 0 ? 'ok' : 'ko',
-                        correctWord: subArray[0],
-                    })),
-                );
-                setWords(theGameWords);
-                setShowButton(true);
-            } else {
-                const errorMsg = 'No words found for words rain';
-                setError(new Error(errorMsg));
-                Logger.error(errorMsg);
-            }
-            setIsLoadingWords(false);
-            setLoading(false);
         };
 
         init();
-    }, [gameLevel, locale]);
+        return () => {
+            cancelled = true;
+            // The global flag never sticks: a run that set it resets it on re-run or unmount.
+            releaseGlobalLoading();
+        };
+    }, [gameLevel, locale, round]);
 
     // Interval only depends on gameStarted — uses ref to avoid stale closure and
     // prevent the interval from being torn down and recreated on every render.

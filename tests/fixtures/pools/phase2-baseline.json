@@ -24,15 +24,10 @@
         "min": 7,
         "hash": "c364a6a607c7b58e"
     },
-    "es/beginner/prefetch/WORDS_DAILY": {
-        "count": 2770,
-        "min": 7,
-        "hash": "c364a6a607c7b58e"
-    },
     "es/beginner/prefetch/WORDS_FINDER": {
-        "count": 2430,
+        "count": 400,
         "min": 60,
-        "hash": "1bc1bf07ed96b2bf"
+        "hash": "e9a7984a98dfdfd5"
     },
     "es/beginner/prefetch/WORDS_TOWER": {
         "count": 2770,
@@ -45,19 +40,19 @@
         "hash": "c364a6a607c7b58e"
     },
     "es/beginner/prefetch/WORDS_ACCENT": {
-        "count": 2770,
+        "count": 1323,
         "min": 80,
-        "hash": "c364a6a607c7b58e"
+        "hash": "d28087a9de06bd13"
     },
     "es/beginner/prefetch/WORDS_MATCHER": {
-        "count": 2770,
+        "count": 1323,
         "min": 80,
-        "hash": "c364a6a607c7b58e"
+        "hash": "d28087a9de06bd13"
     },
     "es/beginner/prefetch/WORDS_SYLLABLE": {
-        "count": 2770,
+        "count": 1323,
         "min": 60,
-        "hash": "c364a6a607c7b58e"
+        "hash": "d28087a9de06bd13"
     },
     "es/beginner/wordChain/seed": {
         "count": 2770,
@@ -374,15 +369,10 @@
         "min": 150,
         "hash": "6a467037f3686b9e"
     },
-    "es/intermediate/prefetch/WORDS_DAILY": {
-        "count": 73205,
-        "min": 7,
-        "hash": "6a467037f3686b9e"
-    },
     "es/intermediate/prefetch/WORDS_FINDER": {
-        "count": 44224,
+        "count": 9659,
         "min": 60,
-        "hash": "2b9539b1a78fa882"
+        "hash": "9e4b237ff0f68e98"
     },
     "es/intermediate/prefetch/WORDS_TOWER": {
         "count": 73205,
@@ -395,19 +385,19 @@
         "hash": "6a467037f3686b9e"
     },
     "es/intermediate/prefetch/WORDS_ACCENT": {
-        "count": 73205,
+        "count": 31101,
         "min": 80,
-        "hash": "6a467037f3686b9e"
+        "hash": "8a6c54e729e50322"
     },
     "es/intermediate/prefetch/WORDS_MATCHER": {
-        "count": 73205,
+        "count": 31793,
         "min": 80,
-        "hash": "6a467037f3686b9e"
+        "hash": "ac7010ef3e81ba7c"
     },
     "es/intermediate/prefetch/WORDS_SYLLABLE": {
-        "count": 73205,
+        "count": 31101,
         "min": 60,
-        "hash": "6a467037f3686b9e"
+        "hash": "8a6c54e729e50322"
     },
     "es/intermediate/wordChain/seed": {
         "count": 73205,
@@ -724,15 +714,10 @@
         "min": 150,
         "hash": "17ee4a2d29693dda"
     },
-    "es/advanced/prefetch/WORDS_DAILY": {
-        "count": 681180,
-        "min": 7,
-        "hash": "17ee4a2d29693dda"
-    },
     "es/advanced/prefetch/WORDS_FINDER": {
-        "count": 281847,
+        "count": 263488,
         "min": 60,
-        "hash": "8e63bd5bffe349a8"
+        "hash": "15247fdacad2263a"
     },
     "es/advanced/prefetch/WORDS_TOWER": {
         "count": 681180,
@@ -745,19 +730,19 @@
         "hash": "17ee4a2d29693dda"
     },
     "es/advanced/prefetch/WORDS_ACCENT": {
-        "count": 681180,
+        "count": 662821,
         "min": 80,
-        "hash": "17ee4a2d29693dda"
+        "hash": "bd18f446b2e0118a"
     },
     "es/advanced/prefetch/WORDS_MATCHER": {
-        "count": 681180,
+        "count": 662821,
         "min": 80,
-        "hash": "17ee4a2d29693dda"
+        "hash": "bd18f446b2e0118a"
     },
     "es/advanced/prefetch/WORDS_SYLLABLE": {
-        "count": 681180,
+        "count": 546332,
         "min": 60,
-        "hash": "17ee4a2d29693dda"
+        "hash": "0f5067037635a164"
     },
     "es/advanced/wordChain/seed": {
         "count": 681180,
@@ -1079,15 +1064,10 @@
         "min": 7,
         "hash": "0186c8751294b1f6"
     },
-    "en/beginner/prefetch/WORDS_DAILY": {
-        "count": 2644,
-        "min": 7,
-        "hash": "0186c8751294b1f6"
-    },
     "en/beginner/prefetch/WORDS_FINDER": {
-        "count": 2455,
+        "count": 662,
         "min": 60,
-        "hash": "79efcf5ad0dafbac"
+        "hash": "9f6b70d43b1d5f79"
     },
     "en/beginner/prefetch/WORDS_TOWER": {
         "count": 2644,
@@ -1100,19 +1080,19 @@
         "hash": "0186c8751294b1f6"
     },
     "en/beginner/prefetch/WORDS_ACCENT": {
-        "count": 2644,
+        "count": 1513,
         "min": 80,
-        "hash": "0186c8751294b1f6"
+        "hash": "f1c03e0dd3e09716"
     },
     "en/beginner/prefetch/WORDS_MATCHER": {
-        "count": 2644,
+        "count": 1513,
         "min": 80,
-        "hash": "0186c8751294b1f6"
+        "hash": "f1c03e0dd3e09716"
     },
     "en/beginner/prefetch/WORDS_SYLLABLE": {
-        "count": 2644,
+        "count": 1513,
         "min": 60,
-        "hash": "0186c8751294b1f6"
+        "hash": "f1c03e0dd3e09716"
     },
     "en/beginner/wordChain/seed": {
         "count": 2644,
@@ -1369,15 +1349,10 @@
         "min": 150,
         "hash": "4e89e3fe99836b63"
     },
-    "en/intermediate/prefetch/WORDS_DAILY": {
-        "count": 30982,
-        "min": 7,
-        "hash": "4e89e3fe99836b63"
-    },
     "en/intermediate/prefetch/WORDS_FINDER": {
-        "count": 18376,
+        "count": 5524,
         "min": 60,
-        "hash": "ecd7769c4044627f"
+        "hash": "5268df0e0b40dce4"
     },
     "en/intermediate/prefetch/WORDS_TOWER": {
         "count": 30982,
@@ -1390,19 +1365,19 @@
         "hash": "4e89e3fe99836b63"
     },
     "en/intermediate/prefetch/WORDS_ACCENT": {
-        "count": 30982,
+        "count": 12945,
         "min": 80,
-        "hash": "4e89e3fe99836b63"
+        "hash": "6129a1385ea3d035"
     },
     "en/intermediate/prefetch/WORDS_MATCHER": {
-        "count": 30982,
+        "count": 13734,
         "min": 80,
-        "hash": "4e89e3fe99836b63"
+        "hash": "b6b9007582f7edef"
     },
     "en/intermediate/prefetch/WORDS_SYLLABLE": {
-        "count": 30982,
+        "count": 12945,
         "min": 60,
-        "hash": "4e89e3fe99836b63"
+        "hash": "6129a1385ea3d035"
     },
     "en/intermediate/wordChain/seed": {
         "count": 30982,
@@ -1659,15 +1634,10 @@
         "min": 150,
         "hash": "5940a10591fcaba9"
     },
-    "en/advanced/prefetch/WORDS_DAILY": {
-        "count": 353066,
-        "min": 7,
-        "hash": "5940a10591fcaba9"
-    },
     "en/advanced/prefetch/WORDS_FINDER": {
-        "count": 186884,
+        "count": 163499,
         "min": 60,
-        "hash": "a8203d24188135ea"
+        "hash": "4852e8c34fd4bf06"
     },
     "en/advanced/prefetch/WORDS_TOWER": {
         "count": 353066,
@@ -1680,19 +1650,19 @@
         "hash": "5940a10591fcaba9"
     },
     "en/advanced/prefetch/WORDS_ACCENT": {
-        "count": 353066,
+        "count": 329681,
         "min": 80,
-        "hash": "5940a10591fcaba9"
+        "hash": "6a3176d9a545bed0"
     },
     "en/advanced/prefetch/WORDS_MATCHER": {
-        "count": 353066,
+        "count": 329681,
         "min": 80,
-        "hash": "5940a10591fcaba9"
+        "hash": "6a3176d9a545bed0"
     },
     "en/advanced/prefetch/WORDS_SYLLABLE": {
-        "count": 353066,
+        "count": 278839,
         "min": 60,
-        "hash": "5940a10591fcaba9"
+        "hash": "94cbeeb468157b6d"
     },
     "en/advanced/wordChain/seed": {
         "count": 353066,

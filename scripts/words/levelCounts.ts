@@ -27,7 +27,7 @@ import * as path from 'path';
 import { AccentedVowels } from '../../config/AccentRules';
 import createChangeRules from '../../config/ChangeRules';
 import { DEFINITION_LETTERS, LETTERS_WITHOUT_DEFINITIONS } from '../../config/DefinitionConfig';
-import { WORD_GROUP_FETCH_CONFIG, fetchConfig } from '../../config/WordGroupConfig';
+import { WORD_GROUP_KEYS, fetchConfig } from '../../config/WordGroupConfig';
 import { GamesTranslations } from '../../config/translations/Games';
 import { CHALLENGE_COUNT as ACCENT_CHALLENGE_COUNT, LEVEL_FETCH_OPTIONS as ACCENT_OPTIONS } from '../../games/accentFixer/config';
 import { GRID_SIZE, WORDS_PER_LEVEL } from '../../games/crossWordPuzzle/config';
@@ -124,10 +124,10 @@ const countLocale = async (locale: Locale, root: string = ROOT): Promise<Counts>
     for (const level of LEVELS) {
         put(`${level}/wordBuilder`, pool({ level }), null);
         if (isAvailable('wordFinder', locale)) put(`${level}/wordFinder`, pool({ level, ...WORD_LENGTH_BY_LEVEL[level] }), finder.count);
-        if (isAvailable('spellTower', locale)) put(`${level}/spellTower`, pool({ level, ...tower.query }), tower.count);
-        if (isAvailable('wordsRain', locale)) put(`${level}/wordsRain`, pool({ level, ...rain.query }), rain.count);
-        if (level === 'beginner') put(`${level}/dailyWord`, pool({ level, ...daily.query }), daily.count);
-        for (const group of WORD_GROUP_FETCH_CONFIG) put(`${level}/prefetch/${group.key}`, pool({ level, ...group.query }), group.count);
+        if (isAvailable('spellTower', locale)) put(`${level}/spellTower`, pool({ level, ...tower.query[level] }), tower.count);
+        if (isAvailable('wordsRain', locale)) put(`${level}/wordsRain`, pool({ level, ...rain.query[level] }), rain.count);
+        if (level === 'beginner') put(`${level}/dailyWord`, pool({ level, ...daily.query.beginner }), daily.count);
+        for (const group of WORD_GROUP_KEYS.map(fetchConfig)) put(`${level}/prefetch/${group.key}`, pool({ level, ...group.query[level] }), group.count);
         put(`${level}/wordChain/seed`, pool({ level, ...SEED_QUERY }), SEED_POOL_SIZE);
 
         if (isAvailable('accentFixer', locale)) {

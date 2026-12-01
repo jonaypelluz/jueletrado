@@ -25,9 +25,12 @@ export const __resetLevelLoaderForTests = (): void => {
 const useLevelLoader = () => {
     const { locale, gameLevel: currentGameLevel, setGameLevel, setLoading, setLoadingProgress, setError } = useWordsContext();
 
-    const runLoad = async (level: string): Promise<void> => {
+    const runLoad = async (level: string, clearPools = true): Promise<void> => {
         isLoadInFlight = true;
         setLoading(true);
+        // Before any await: the game hook may draw as soon as the level changes, and a later clear would drop its remainder.
+        // A queued load skips it: the first load of the chain already cleared, and the game has drawn for the queued level since.
+        if (clearPools) clearWordGroupCaches();
 
         try {
             if (!isLevelPopulated(level, locale)) {
@@ -36,6 +39,7 @@ const useLevelLoader = () => {
                     locale,
                     setError,
                     setLoadingProgress,
+                    false,
                 );
                 if (!isPopulated) {
                     Logger.warn('Database is not populated yet. Waiting...');
@@ -46,7 +50,6 @@ const useLevelLoader = () => {
             setGameLevel(level);
             StorageService.setItem(StorageService.SELECTED_LEVEL, level, EXPIRE_TIME_24H);
 
-            clearWordGroupCaches();
             await prefetchWordGroups(level, locale, setError);
         } finally {
             isLoadInFlight = false;
@@ -56,7 +59,7 @@ const useLevelLoader = () => {
             const next = pendingLevel;
             pendingLevel = null;
             if (next && next !== level) {
-                runLoad(next);
+                runLoad(next, false);
             } else {
                 setLoading(false);
             }

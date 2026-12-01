@@ -26,16 +26,33 @@ const useSpellTower = () => {
     const [correctAnswers, setCorrectAnswers] = useState<number>(0);
     const [incorrectAnswers, setIncorrectAnswers] = useState<[string, string][]>([]);
     const [pendingResult, setPendingResult] = useState<PendingResult | null>(null);
+    // Incremented at each game end: the fetch effect then draws the next game's batch.
+    const [round, setRound] = useState(0);
 
     // Ref lets handleWordClick read current gameStarted without stale closure
     const gameStartedRef = useRef(gameStarted);
     const pendingRef = useRef(false);
+    // `<locale>:<level>` of the current words: an empty batch replays them only within the same scope.
+    const wordsScopeRef = useRef<string | null>(null);
     useEffect(() => { gameStartedRef.current = gameStarted; }, [gameStarted]);
 
     const endGame = () => {
+        // The countdown and the last answer's timer can both end the game: draw only one new batch.
+        if (!gameStartedRef.current) return;
+        gameStartedRef.current = false;
         setGameStarted(false);
-        setShowButton(true);
         setCountdown(0);
+        setIsLoadingWords(true);
+        setRound(prev => prev + 1);
+    };
+
+    /** Ends a running game without drawing a new batch (the level or locale changed). */
+    const stopGame = () => {
+        setGameStarted(false);
+        setCountdown(0);
+        setShowButton(false);
+        setPendingResult(null);
+        pendingRef.current = false;
     };
 
     const handleWordClick = (clickedIndex: number) => {
@@ -83,38 +100,55 @@ const useSpellTower = () => {
     }, [words, currentWordIndex]);
 
     useEffect(() => {
-        if (!gameLevel || words) return;
+        if (!gameLevel) return;
+        if (gameStartedRef.current) stopGame();
+        setShowButton(false);
 
+        const scope = `${locale}:${gameLevel}`;
+        let cancelled = false;
         const fetchWords = async () => {
             setIsLoadingWords(true);
-            const set = await getFullWordSet(locale, setError, setLoadingProgress);
-            const processor = new WordGameProcessor(locale, set);
+            try {
+                const set = await getFullWordSet(locale, setError, setLoadingProgress);
+                // Superseded: do not draw from the queue.
+                if (cancelled) return;
+                const processor = new WordGameProcessor(locale, set);
 
-            // Larger pool — some words lose all invalid variants after dictionary validation
-            const tower = fetchConfig(StorageService.WORDS_TOWER);
-            const sessionWords = await getSessionWords(
-                StorageService.WORDS_TOWER,
-                15,
-                { locale, level: gameLevel, count: tower.count, ...tower.query },
-                setError,
-                30,
-            );
-
-            if (sessionWords.length > 0) {
-                const gameWords = sessionWords.map(w => processor.processWord(w));
-                const finalGameWords = gameWords.map(arr =>
-                    arr.length === 1 ? processor.processWordWithAccent(arr[0]) : arr
+                // Larger pool — some words lose all invalid variants after dictionary validation
+                const tower = fetchConfig(StorageService.WORDS_TOWER);
+                const sessionWords = await getSessionWords(
+                    StorageService.WORDS_TOWER,
+                    15,
+                    { locale, level: gameLevel, count: tower.count, ...tower.query[gameLevel] },
+                    setError,
+                    30,
                 );
-                setWords(finalGameWords);
-                setShowButton(true);
-            } else {
-                Logger.error('No words found for spell tower');
+                // A newer level, locale or game took over while this batch was loading.
+                if (cancelled) return;
+
+                if (sessionWords.length > 0) {
+                    const gameWords = sessionWords.map(w => processor.processWord(w));
+                    const finalGameWords = gameWords.map(arr =>
+                        arr.length === 1 ? processor.processWordWithAccent(arr[0]) : arr
+                    );
+                    setWords(finalGameWords);
+                    wordsScopeRef.current = scope;
+                    setShowButton(true);
+                } else {
+                    Logger.error('No words found for spell tower');
+                    // Play again with the previous words of the same level and locale rather than no Play at all.
+                    if (words && wordsScopeRef.current === scope) setShowButton(true);
+                }
+            } finally {
+                if (!cancelled) setIsLoadingWords(false);
             }
-            setIsLoadingWords(false);
         };
 
         fetchWords();
-    }, [gameLevel, locale]);
+        return () => {
+            cancelled = true;
+        };
+    }, [gameLevel, locale, round]);
 
     useEffect(() => {
         if (countdown <= 0) {

@@ -26,6 +26,30 @@ const useWordFinder = () => {
     const [isWordComplete, setIsWordComplete] = useState<boolean>(false);
     const [attempts, setAttempts] = useState<string[][]>([]);
     const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+    // Incremented at each game end: the fetch effect then draws the next game's batch.
+    const [round, setRound] = useState(0);
+    const playingRef = useRef(false);
+    // `<locale>:<level>` of the current words: an empty batch replays them only within the same scope.
+    const wordsScopeRef = useRef<string | null>(null);
+
+    /** Ends a running game without drawing a new batch (the level or locale changed). */
+    const stopGame = (): void => {
+        if (!playingRef.current) return;
+        playingRef.current = false;
+        setCountdown(0);
+        setWord(undefined);
+        setLetters([]);
+        setEnteredLetters([]);
+        setAttempts([]);
+    };
+
+    /** Ends a running game (time up or out of words) and draws the next game's batch. */
+    const endGame = (): void => {
+        if (!playingRef.current) return;
+        stopGame();
+        setIsLoadingWords(true);
+        setRound((prev) => prev + 1);
+    };
 
     const generateWord = () => {
         const newWords = [...words];
@@ -34,6 +58,8 @@ const useWordFinder = () => {
             const removedWord = newWords.shift()!;
             setWords(newWords);
             setWord(removedWord);
+        } else {
+            endGame();
         }
     };
 
@@ -129,14 +155,13 @@ const useWordFinder = () => {
         return 'ko';
     };
 
-    const resetGame = (): void => {
-        setWord(undefined);
-        setEnteredLetters([]);
-        setAttempts([]);
-        setShowButton(true);
-    };
-
     const handleGameStartClick = (): void => {
+        playingRef.current = true;
+        // No words left (an empty batch): draw a new one instead of starting a game without a word.
+        if (words.length === 0) {
+            endGame();
+            return;
+        }
         generateWord();
         setFoundWords([]);
         setCountdown(GAME_TIMER);
@@ -176,7 +201,7 @@ const useWordFinder = () => {
                 setCountdown((prevCountdown: number) => prevCountdown - 1);
             }, 1000);
         } else if (countdown === 0) {
-            resetGame();
+            endGame();
         }
 
         return () => clearInterval(interval);
@@ -184,29 +209,45 @@ const useWordFinder = () => {
 
     useEffect(() => {
         if (!gameLevel) return;
+        stopGame();
+        setShowButton(false);
 
+        const scope = `${locale}:${gameLevel}`;
+        let cancelled = false;
         const fetchWords = async () => {
-            const sessionWords = await getSessionWords(
-                StorageService.WORDS_FINDER,
-                10,
-                { locale, level: gameLevel, count: fetchConfig(StorageService.WORDS_FINDER).count, ...WORD_LENGTH_BY_LEVEL[gameLevel] },
-                setError,
-                20,
-            );
-            if (sessionWords.length > 0) {
-                setWords(sessionWords);
-                setShowButton(true);
-            } else {
-                const errorMsg = 'No words found for word finder';
-                Logger.error(errorMsg);
+            setIsLoadingWords(true);
+            try {
+                const sessionWords = await getSessionWords(
+                    StorageService.WORDS_FINDER,
+                    10,
+                    { locale, level: gameLevel, count: fetchConfig(StorageService.WORDS_FINDER).count, ...WORD_LENGTH_BY_LEVEL[gameLevel] },
+                    setError,
+                    20,
+                );
+                // A newer level, locale or game took over while this batch was loading.
+                if (cancelled) return;
+
+                if (sessionWords.length > 0) {
+                    setWords(sessionWords);
+                    wordsScopeRef.current = scope;
+                    setShowButton(true);
+                } else {
+                    const errorMsg = 'No words found for word finder';
+                    Logger.error(errorMsg);
+                    // Keep Play for the same level and locale rather than no Play at all: with words left it replays them,
+                    // with none left a click ends at once and draws again (a retry).
+                    if (wordsScopeRef.current === scope) setShowButton(true);
+                }
+            } finally {
+                if (!cancelled) setIsLoadingWords(false);
             }
         };
 
-        if (words.length === 0) {
-            setIsLoadingWords(true);
-            fetchWords().then(() => setIsLoadingWords(false));
-        }
-    }, [gameLevel]);
+        fetchWords();
+        return () => {
+            cancelled = true;
+        };
+    }, [gameLevel, locale, round]);
 
     return {
         error,

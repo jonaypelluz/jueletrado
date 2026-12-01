@@ -65,17 +65,17 @@ export const WordsContextProvider: React.FC<WordsContextProviderProps> = ({
     useEffect(() => {
         // Before anything reads the word caches: drop the ones left by the v1 word data.
         migrateWordsData();
-        const storedDayWord = StorageService.getItem<string>(StorageService.SELECTED_DAY_WORD);
         const storedLevel = StorageService.getItem<string>(StorageService.SELECTED_LEVEL);
         const storedLocale = StorageService.getItem<string>(StorageService.LOCALE);
+        // Prefer the URL-derived locale; only fall back to storage if URL
+        // didn't provide one (initialLocale stays default).
+        const resolvedLocale =
+            initialLocale === DEFAULT_LOCALE && storedLocale && storedLocale !== DEFAULT_LOCALE ? storedLocale : initialLocale;
+        const storedDayWord = StorageService.getItem<string>(StorageService.scopedKey(StorageService.SELECTED_DAY_WORD, resolvedLocale));
 
         if (storedDayWord) setWordOfTheDay(storedDayWord);
         if (storedLevel) setGameLevel(storedLevel);
-        // Prefer the URL-derived locale; only fall back to storage if URL
-        // didn't provide one (initialLocale stays default).
-        if (initialLocale === DEFAULT_LOCALE && storedLocale && storedLocale !== DEFAULT_LOCALE) {
-            setLocaleState(storedLocale);
-        }
+        if (resolvedLocale !== initialLocale) setLocaleState(resolvedLocale);
         setHydrated(true);
         // Pages without HomeContent (e.g. game pages) never run the initial
         // word-group check, so the general flag must clear here; on the home
@@ -92,6 +92,8 @@ export const WordsContextProvider: React.FC<WordsContextProviderProps> = ({
             StorageService.clearStorage();
             StorageService.setItem(StorageService.LOCALE, newLocale);
             setLocaleState(newLocale);
+            // The day word belongs to the old locale; useDailyWord loads the new one.
+            setWordOfTheDay(null);
         }
     };
 

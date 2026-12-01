@@ -1,4 +1,6 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { ChangeEvent } from 'react';
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { WORD_LENGTH_BY_LEVEL } from '@games/wordFinder/config';
 import { getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
@@ -81,5 +83,102 @@ describe('useWordFinder', () => {
         const { result } = renderHook(() => useWordFinder());
 
         expect(result.current.gameLevel).toBe('beginner');
+    });
+});
+
+describe('useWordFinder across games', () => {
+    afterEach(() => {
+        jest.useRealTimers();
+        jest.clearAllMocks();
+    });
+
+    type Hook = { current: ReturnType<typeof useWordFinder> };
+
+    /** Types one attempt, one letter per input, as the letter inputs do. */
+    const typeAttempt = (result: Hook, attempt: string) => {
+        Array.from(attempt).forEach((letter, index) => {
+            act(() => {
+                result.current.handleInputChange({ target: { value: letter, blur: () => {} } } as unknown as ChangeEvent<HTMLInputElement>, index);
+            });
+        });
+    };
+
+    /** Waits until the batch of the `fetches`-th words fetch is in and Play shows. */
+    const waitForPlay = async (result: Hook, fetches = 1) => {
+        await waitFor(() => expect(mockGetSessionWords).toHaveBeenCalledTimes(fetches));
+        await waitFor(() => {
+            expect(result.current.isLoading).toBe(false);
+            expect(result.current.showButton).toBe(true);
+        });
+    };
+    const start = (result: Hook) => act(() => { result.current.handleGameStartClick(); });
+
+    test('the second game plays a new batch of words, none from the first game', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        mockGetSessionWords
+            .mockResolvedValueOnce(['sol', 'sal'])
+            .mockResolvedValue(['mar', 'mor']);
+
+        const { result } = renderHook(() => useWordFinder());
+        await waitForPlay(result);
+        jest.useFakeTimers();
+        start(result);
+        expect(result.current.word).toBe('sol');
+        act(() => { jest.advanceTimersByTime(result.current.countdown * 1000); });
+        jest.useRealTimers();
+
+        await waitForPlay(result, 2);
+        start(result);
+
+        expect(result.current.word).toBe('mar');
+    });
+
+    test('a level change during a game ends it and the next game holds only the new level words', async () => {
+        const context = makeContext({ gameLevel: 'beginner' });
+        mockUseWordsContext.mockImplementation(() => context);
+        mockGetSessionWords.mockImplementation((_key, _size, query: { level: string }) =>
+            Promise.resolve(query.level === 'intermediate' ? ['camino', 'ventana'] : ['sol', 'sal']),
+        );
+
+        const { result, rerender } = renderHook(() => useWordFinder());
+        await waitForPlay(result);
+        start(result);
+
+        context.gameLevel = 'intermediate';
+        rerender();
+
+        await waitFor(() => expect(result.current.countdown).toBe(0));
+        expect(mockGetSessionWords).toHaveBeenLastCalledWith(
+            StorageService.WORDS_FINDER,
+            10,
+            { locale: 'es', level: 'intermediate', count: 60, ...WORD_LENGTH_BY_LEVEL.intermediate },
+            expect.any(Function),
+            20,
+        );
+        await waitForPlay(result, 2);
+        start(result);
+        expect(result.current.word).toBe('camino');
+    });
+
+    test.each([
+        { end: 'solving', attempts: ['sol'], found: true },
+        { end: 'failing', attempts: ['xxx', 'xxx', 'xxx'], found: false },
+    ])('$end the last word ends the game: countdown stays 0 and Play shows', async ({ attempts, found }) => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        mockGetSessionWords.mockResolvedValue(['sol']);
+
+        const { result } = renderHook(() => useWordFinder());
+        await waitForPlay(result);
+        jest.useFakeTimers();
+        start(result);
+        await waitFor(() => expect(result.current.letters).toEqual(['s', 'o', 'l']));
+        attempts.forEach((attempt) => typeAttempt(result, attempt));
+        await waitFor(() => expect(result.current.foundWords).toEqual([{ word: 'sol', found }]));
+
+        act(() => { jest.advanceTimersByTime(5_000); });
+        expect(result.current.countdown).toBe(0);
+        expect(result.current.word).toBeUndefined();
+        jest.useRealTimers();
+        await waitFor(() => expect(result.current.showButton).toBe(true));
     });
 });
