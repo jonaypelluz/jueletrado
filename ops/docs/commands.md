@@ -343,7 +343,7 @@ the first match wins):
 | W13 | Same word in several levels | FLAG |
 | W14 | Definition key in no list | FLAG |
 | W15 | Duplicate line inside one list | FIX |
-| W16 | en US/UK spelling pair, both forms definition keys (or the UK form ranked in `wordfreq_en.txt` but not a key: `(uk not a key)`): `-or/-our` (`favor/favour`), `-er/-re` (`centers/centres`), `-og/-ogue`, `-ense/-ence`, `-l/-ll` (`traveled/travelled`; final `-ll/-l` only for keys of 6+ letters: `fulfill/fulfil`), `-yze/-yse`, `ae`/`oe` → `e` (`anesthesia/anaesthesia`, `feces/faeces`); `-ize/-ise` is never a pair. Some are false pairs (`tor/tour`, `pets/poets`, `acer/acre`). See English spelling policy | FLAG |
+| W16 | en US/UK spelling pair found by suffix pattern, both forms definition keys (or the UK form ranked in `wordfreq_en.txt` but not a key: `(uk not a key)`; for `-er/-re` and `-ense/-ence` only when the UK form's rank is at most 2.5× the US key's, which drops corpus tokens such as `letter/lettre`, `sense/sence`): `-or/-our` (`favor/favour`), `-er/-re` (`centers/centres`), `-og/-ogue`, `-ense/-ence`, `-l/-ll` (`traveled/travelled`; final `-ll/-l` only for keys of 6+ letters: `fulfill/fulfil`), `-yze/-yse`, `ae`/`oe` → `e` (`anesthesia/anaesthesia`, `feces/faeces`); `-ize/-ise` is never a pair. Some are false pairs (`tor/tour`, `pets/poets`, `acer/acre`). See English spelling policy | FLAG |
 
 **Sense and type categories** (definitions only; a word left with no sense loses
 its definition key, senses are renumbered 1..n). D10 runs on the whole entry
@@ -393,11 +393,19 @@ words; the `words:audit --fix` after the merge removes them again.
   deleted for being American (many are common beginner words, e.g. `color`,
   `center`, and pattern pairs include false matches such as `filed/filled`).
 - `-ize` is accepted (Oxford spelling), so `-ize/-ise` is never a pair.
-- W16 lists the US/UK pairs where both forms are definition keys as a FLAG
-  backlog, plus the US-pattern keys whose British form is in `wordfreq_en.txt`
-  but is not a key (`neighbor/neighbour`, `fetal/foetal (uk not a key)`);
-  nothing is deleted. The ranked `ae`/`oe` forms are about half noise
-  (names and Latin plurals: `being/boeing`, `stele/stelae`).
+- W16 lists the pattern-based US/UK pairs (the suffix and `ae`/`oe` rules
+  above) where both forms are definition keys as a FLAG backlog, plus the
+  US-pattern keys whose British form is in `wordfreq_en.txt` but is not a key
+  (`neighbor/neighbour`, `fetal/foetal (uk not a key)`); nothing is deleted.
+  The ranked `ae`/`oe` forms are about half noise (names and Latin plurals:
+  `being/boeing`, `stele/stelae`); the suffix `(uk not a key)` ones about 1 in
+  8 (`or/our`, `install/instal`, `football/footbal`, `ter/tre`).
+- Irregular pairs and medial `-l-/-ll-` are not found by W16; known ones where
+  both forms are keys, kept as backlog: `gray/grey`, `program/programme`,
+  `tire/tyre`, `plow/plough`, `mold/mould`, `aluminum/aluminium`,
+  `jewelry/jewellery`, `cozy/cosy`, `mustache/moustache`, `sulfur/sulphur`,
+  `airplane/aeroplane`; medial `-l-/-ll-` with the UK form not a key:
+  `skillful/skilful`, `enrollment/enrolment`.
 - D10 can remove an unranked British key while its ranked US twin stays
   (`anaesthetize`, `amenorrhoea`, `antitumour`, `arbours`, `dolour`,
   `oecumenical`, `paraesthesia`); kept as backlog.

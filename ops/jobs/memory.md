@@ -192,8 +192,9 @@ Fase 5 https://github.com/jonaypelluz/jueletrado/pull/71
 - Fase 5 (en): D10 borra la entrada de definición cuyo término no está en `wordfreq_en.txt` (ni allowlist ni
   nombre propio) sin tocar las listas; D11 borra acepciones con etiqueta `archaic`/`obsolete` sin matiz; W16
   marca pares EE. UU./RU. (también cuando la forma británica está en wordfreq pero no es clave; nunca
-  -ize/-ise). en 45.764 → 38.703 claves, 206.338 → 193.501 acepciones; W16 357 FLAG (~la mitad de los 90
-  ae/oe es ruido). Política de ortografía inglesa en `commands.md`: referencia británica, las grafías EE. UU.
+  -ize/-ise). en 45.764 → 38.703 claves, 206.338 → 193.501 acepciones; W16 328 FLAG (~la mitad de los 90
+  ae/oe es ruido; -er/-re y -ense/-ence "uk not a key" solo si la forma británica tiene rango ≤ 2,5× el
+  de la clave EE. UU.). Política de ortografía inglesa en `commands.md`: referencia británica, las grafías EE. UU.
   se quedan.
 - Residual (todo FLAG en `words:audit`, nada bloquea un juego):
   - **Owner a confirmar:** las 7.061 palabras sin definición tras D10 siguen en las listas en (2 en beginner:

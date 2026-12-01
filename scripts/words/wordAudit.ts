@@ -553,12 +553,16 @@ export const auditLocale = (input: LocaleInput): AuditResult => {
     return { findings, lists, definitions };
 };
 
-/** W16 suffix rules: US form → UK form (`$n` back-references). */
-const SPELLING_PAIR_RULES: ReadonlyArray<{ re: RegExp; uk: string; minLength?: number }> = [
+/**
+ * W16 suffix rules: US form → UK form (`$n` back-references). `maxUkRankRatio`: the "(uk not a key)" check
+ * needs the UK form's wordfreq rank to be at most this times the US key's rank; a far rarer UK form is a
+ * foreign or misspelt corpus token (letter/lettre, sense/sence), a real twin is not (meter/metre, pretense/pretence).
+ */
+const SPELLING_PAIR_RULES: ReadonlyArray<{ re: RegExp; uk: string; minLength?: number; maxUkRankRatio?: number }> = [
     { re: /or(s|ed|ing|ful|less|able|ably|ite|ites)?$/, uk: 'our$1' },
-    { re: /([bcdgtv])er(s)?$/, uk: '$1re$2' },
+    { re: /([bcdgtv])er(s)?$/, uk: '$1re$2', maxUkRankRatio: 2.5 },
     { re: /(log|gog)(s)?$/, uk: '$1ue$2' },
-    { re: /ense(s)?$/, uk: 'ence$1' },
+    { re: /ense(s)?$/, uk: 'ence$1', maxUkRankRatio: 2.5 },
     { re: /([aeiou])l(ed|ing|er|ers)$/, uk: '$1ll$2' },
     // Shorter keys give noise (all/al, bell/bel, tell/tel).
     { re: /ll(s)?$/, uk: 'l$1', minLength: 6 },
@@ -578,11 +582,15 @@ const spellingPairFlags = (keys: string[], ranks?: ReadonlyMap<string, number>):
         if (us !== uk && keySet.has(us) && keySet.has(uk)) pairs.set(`${us}/${uk}`, us);
     };
     for (const key of keySet) {
-        for (const { re, uk, minLength } of SPELLING_PAIR_RULES) {
+        for (const { re, uk, minLength, maxUkRankRatio } of SPELLING_PAIR_RULES) {
             if (minLength && key.length < minLength) continue;
             const ukForm = key.replace(re, uk);
             add(key, ukForm);
-            if (ukForm !== key && !keySet.has(ukForm) && ranks?.has(ukForm)) pairs.set(`${key}/${ukForm} (uk not a key)`, key);
+            const ukRank = ranks?.get(ukForm);
+            if (ukForm === key || keySet.has(ukForm) || ukRank === undefined) continue;
+            const usRank = ranks?.get(key);
+            if (maxUkRankRatio && (usRank === undefined || ukRank > usRank * maxUkRankRatio)) continue;
+            pairs.set(`${key}/${ukForm} (uk not a key)`, key);
         }
         for (const match of key.matchAll(AE_OE_RE)) {
             const us = key.slice(0, match.index) + 'e' + key.slice(match.index + 2);

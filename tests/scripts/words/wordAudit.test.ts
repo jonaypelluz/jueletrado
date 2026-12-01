@@ -365,6 +365,39 @@ describe('auditLocale', () => {
     });
 });
 
+describe('W16 US/UK spelling pairs', () => {
+    const w16 = (keys: string[], ranks: Record<string, number>) =>
+        auditLocale({
+            locale: 'en',
+            lists: { beginner: keys, intermediate: [], advanced: [] },
+            definitions: { x: Object.fromEntries(keys.map((key) => [key, enEntry(['A sense.', 'noun'])])) },
+            wordSets: wordSets(),
+            ranks: new Map(Object.entries({ ...Object.fromEntries(keys.map((key) => [key, 1000])), ...ranks })),
+        }).findings.filter((finding) => finding.category === 'W16').map((finding) => finding.detail);
+
+    test.each([
+        [['centers', 'centres'], {}, 'centers/centres'],
+        [['traveled', 'travelled'], {}, 'traveled/travelled'],
+        [['fulfill', 'fulfil'], {}, 'fulfill/fulfil'],
+        [['analyze', 'analyse'], {}, 'analyze/analyse'],
+        [['catalogs', 'catalogues'], {}, 'catalogs/catalogues'],
+        [['anemia', 'anaemia'], {}, 'anemia/anaemia'],
+        [['meter'], { metre: 2000 }, 'meter/metre (uk not a key)'],
+        [['pretense'], { pretence: 2000 }, 'pretense/pretence (uk not a key)'],
+    ])('flags %p', (keys, ranks, detail) => {
+        expect(w16(keys, ranks)).toEqual([detail]);
+    });
+
+    test.each([
+        ['a final -ll key under 6 letters', ['tell', 'tel'], {}],
+        ['a far rarer -re form', ['letter'], { lettre: 62000 }],
+        ['a far rarer -ence form', ['sense'], { sence: 92000 }],
+        ['-ize/-ise', ['organize', 'organise'], {}],
+    ])('does not flag %s', (_name, keys, ranks) => {
+        expect(w16(keys, ranks)).toEqual([]);
+    });
+});
+
 describe('D9 sense order', () => {
     const emptyLists = { beginner: [] as string[], intermediate: [] as string[], advanced: [] as string[] };
     const audit = (locale: Locale, senses: Array<Record<string, unknown>>) =>
