@@ -258,3 +258,27 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/73
   en 6.511 → 6.368 (−2 %). Límites conocidos: sinónimos con la misma acepción 1 se agrupan
   (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
   (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).
+
+
+## JUE-0015 — Definiciones: datos es (etiquetas inglesas, letras jugables) (done 2026-12-01)
+PR: https://github.com/jonaypelluz/jueletrado/pull/76
+- Las etiquetas de categoría gramatical en inglés ya eran 0 tras JUE-0009 Fase 3. Quedaban 287 etiquetas de uso
+  en inglés en `type_extra` (`obsolete`/`colloquial`/`rare`, con `sin verificar`): pasan a `desusado`/`coloquial`/
+  `poco usado`, y `sin verificar` se mantiene. `mamba` cambia `Reptile` → `Reptil`.
+- Efecto en D9: ahora esas acepciones `desusado` van al final. Se reordenan 54 palabras; la acepción 1 cambia solo
+  en `actor` («autor.» → «Demandante o acusador.»; el owner confirma) y `acostado` (mejora).
+- k/w: entradas RAE para 74 claves k/w (`crawlRAE.ts` → `crawl:merge --replace`). 64 eran Wiktionary y 10 son
+  nuevas. definitionMaster es: k 67/26/17 (P/I/A), w 17/6/5.
+- Residual:
+  - **Para código:** w en intermedio (6) y avanzado (5) no llega a 10 palabras: el DLE tiene pocos lemas con w.
+    Hay ≥ 5 opciones, pero el quiz es corto. Se puede deshabilitar esa combinación.
+  - w listadas sin crawl RAE: `wasabi` (está en RAE), `wafle`, `wakame`, `won`, `warrant`, `wolof`, `watio`.
+  - Se dejan fuera:
+    - `kaki`: solo «V. caqui.».
+    - `kerosén`: RAE da solo «queroseno.»; se queda Wiktionary.
+    - `walkie-talkie`: clave con guion.
+    - `wólfram`: RAE da solo «wolframio.».
+  - No están en RAE: koljós, kópek, kumis, kuna, kwanza, wáter, wu, wapití. `wélter` está en RAE, pero sin acepciones.
+  - Las etiquetas temáticas de Wiktionary (préstamos: `Machine learning`, `Freestyle`, `Skinhead`, `incel`)
+    quedan como están.
+  - Cuota de rae-api: 100 peticiones/día.
