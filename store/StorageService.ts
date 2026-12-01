@@ -15,6 +15,9 @@ export type StorageKey =
     | 'WORD_CHAIN_BEST'
     | 'WORDS_DATA_VERSION';
 
+/** A key scoped by locale and/or level: `<BASE>:<part>[:<part>]` (e.g. `WORDS_FINDER:en:beginner`). */
+export type ScopedStorageKey = `${StorageKey}:${string}`;
+
 type StoredItem<T> = {
     value: T;
     timestamp: number;
@@ -29,9 +32,9 @@ const isBrowser = (): boolean => typeof window !== 'undefined';
 const StorageService = {
     SELECTED_DAY_WORD: 'SELECTED_DAY_WORD' as const,
     SELECTED_LEVEL: 'SELECTED_LEVEL' as const,
-    /** Pool of words for word-of-the-day (1 drawn per day, 24h TTL). */
+    /** Config key of the word-of-the-day query (WORD_GROUP_FETCH_CONFIG); no longer a stored pool, only its legacy global key is cleared. */
     WORDS_DAILY: 'WORDS_DAILY' as const,
-    /** Cycling word pool for wordsRain. */
+    /** Persistent queue for wordsRain (drawn 50 per game, background-refetched when low). */
     WORDS_RAIN: 'WORDS_RAIN' as const,
     /** Persistent queue for wordFinder (drawn N per session, background-refetched when low). */
     WORDS_FINDER: 'WORDS_FINDER' as const,
@@ -51,7 +54,7 @@ const StorageService = {
     /** Layout version of the word data the stored caches belong to (2 = v2 chunks). Survives clearStorage. */
     WORDS_DATA_VERSION: 'WORDS_DATA_VERSION' as const,
 
-    setItem<T>(key: StorageKey, value: T, expireIn?: number): void {
+    setItem<T>(key: StorageKey | ScopedStorageKey, value: T, expireIn?: number): void {
         if (!isBrowser()) return;
         Logger.log(`Setting localStorage key: ${key}`, value);
         try {
@@ -67,7 +70,7 @@ const StorageService = {
         }
     },
 
-    getItem<T = unknown>(key: StorageKey): T | null {
+    getItem<T = unknown>(key: StorageKey | ScopedStorageKey): T | null {
         if (!isBrowser()) return null;
         Logger.info('Getting from localStorage the key:', key);
         try {
@@ -89,11 +92,29 @@ const StorageService = {
         }
     },
 
-    removeItem(key: StorageKey): void {
+    removeItem(key: StorageKey | ScopedStorageKey): void {
         if (!isBrowser()) return;
         Logger.info('Removing localStorage key:', key);
         try {
             localStorage.removeItem(key);
+        } catch (error) {
+            Logger.error('Error removing data:', error);
+        }
+    },
+
+    /** The key of `key` for the given scope parts, e.g. scopedKey('WORDS_FINDER', 'en', 'beginner'). */
+    scopedKey(key: StorageKey, ...parts: string[]): ScopedStorageKey {
+        return `${key}:${parts.join(':')}`;
+    },
+
+    /** Removes `key` and every key scoped under it (`<key>:…`). */
+    removeScoped(key: StorageKey): void {
+        if (!isBrowser()) return;
+        Logger.info('Removing localStorage key and its scoped keys:', key);
+        try {
+            for (const stored of Object.keys(localStorage)) {
+                if (stored === key || stored.startsWith(`${key}:`)) localStorage.removeItem(stored);
+            }
         } catch (error) {
             Logger.error('Error removing data:', error);
         }

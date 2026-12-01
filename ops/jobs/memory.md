@@ -180,6 +180,21 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/68
   pueden instalar dos apps) y las instalaciones antiguas cambian de `id`; el `puppeteer.launch` se repite
   en tres scripts; los breakpoints 899/905 px no coinciden (cosmético).
 
+## JUE-0011 — Correct word pools per game, level and locale (done 2026-11-29)
+PR: https://github.com/jonaypelluz/jueletrado/pull/72
+- Pools en `<BASE>:<locale>:<level>` (p. ej. `WORDS_FINDER:en:beginner`) y palabra del día en
+  `SELECTED_DAY_WORD:<locale>`, vía `StorageService.scopedKey`/`removeScoped`. `WORD_GROUP_FETCH_CONFIG.query`
+  es por nivel y lee la ventana de cada juego; `getSessionWords` descarta palabras fuera de ventana al sacar.
+- spellTower, wordsRain y wordFinder sacan una tanda nueva por partida y al cambiar nivel/idioma (efecto con
+  `[gameLevel, locale, round]` + flag `cancelled`); wordsRain baraja (`utils/Shuffle.ts`) 50 por partida;
+  wordFinder termina al quedarse sin palabras. Palabra del día con la query de `WORDS_DAILY` (≥ 4 letras);
+  `WORDS_DAILY` ya no se precarga.
+- Review de la PR: arregladas la carrera prefetch de `useLevelLoader` vs la tanda del hook (también con un
+  nivel en cola durante otra carga) y el `setLoading` global de wordsRain (solo lo suelta quien lo puso).
+- Residual: tanda vacía solo revisada leyendo código;
+  `SELECTED_DAY_WORD` global antiguo queda huérfano. Previos, fuera de este job: un `LOCALE` guardado manda
+  sobre una URL es; algunas rondas de spellTower tienen 1 sola opción (`WordGameProcessor`).
+
 ## JUE-0009 — Datos de palabras: limpiar basura, arreglar definiciones, ampliar listas (es + en) (done 2026-11-28)
 PRs: Fase 1 https://github.com/jonaypelluz/jueletrado/pull/60 · Fase 2 https://github.com/jonaypelluz/jueletrado/pull/64 ·
 Fase 3 https://github.com/jonaypelluz/jueletrado/pull/69 · Fase 4 https://github.com/jonaypelluz/jueletrado/pull/70 ·

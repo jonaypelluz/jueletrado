@@ -9,7 +9,7 @@ import UI from '@games/wordsRain/UI';
 jest.mock('@store/WordsContext');
 jest.mock('@services/WordsService', () => ({
     getFullWordSet: jest.fn().mockResolvedValue(new Set<string>(['gato', 'perro', 'pato'])),
-    getWords: jest.fn().mockResolvedValue(['gato', 'perro', 'pato']),
+    getSessionWords: jest.fn().mockResolvedValue(['gato', 'perro', 'pato']),
 }));
 jest.mock('@utils/WordGameProcessor', () => {
     return jest.fn().mockImplementation(() => ({

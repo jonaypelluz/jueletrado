@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, waitFor } from '@testing-library/react';
 import { WORDS_DATA_VERSION } from '@config/WordsDataVersion';
-import { WordsContextProvider } from '@store/WordsContext';
+import { WordsContextProvider, useWordsContext } from '@store/WordsContext';
 import { WORD_CHUNK_VERSION } from '@utils/WordRecord';
 
 const STAMP = `${WORD_CHUNK_VERSION}:${WORDS_DATA_VERSION}`;
@@ -61,5 +61,36 @@ describe('WordsContext words data migration', () => {
         await waitFor(() => expect(storedVersion()).toBe(STAMP));
         expect(localStorage.getItem('LEVELS_POPULATED')).toBe(V1_STORAGE.LEVELS_POPULATED);
         expect(localStorage.getItem('WORDS_FINDER')).toBe(V1_STORAGE.WORDS_FINDER);
+    });
+});
+
+describe('WordsContext day word hydration', () => {
+    const DayWordProbe = () => <span data-testid="day-word">{useWordsContext().wordOfTheDay ?? ''}</span>;
+
+    beforeEach(() => {
+        localStorage.clear();
+        localStorage.setItem('SELECTED_DAY_WORD:es', stored('sol'));
+    });
+
+    afterEach(() => {
+        localStorage.clear();
+    });
+
+    test('hydrates the day word stored for the resolved locale only', async () => {
+        const en = render(
+            <WordsContextProvider initialLocale="en">
+                <DayWordProbe />
+            </WordsContextProvider>,
+        );
+        await waitFor(() => expect(storedVersion()).toBe(STAMP));
+        expect(en.getByTestId('day-word').textContent).toBe('');
+        en.unmount();
+
+        const es = render(
+            <WordsContextProvider initialLocale="es">
+                <DayWordProbe />
+            </WordsContextProvider>,
+        );
+        await waitFor(() => expect(es.getByTestId('day-word').textContent).toBe('sol'));
     });
 });

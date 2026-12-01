@@ -22,7 +22,7 @@ const mainImageArray: string[] = [
 
 const HomeContent: React.FC = () => {
     const intl = useIntl();
-    const { error, gameLevel, isLoading, hydrated, generalLoading } = useWordsContext();
+    const { error, gameLevel, locale, isLoading, hydrated, generalLoading } = useWordsContext();
     const { selectLevel, loadAllLevels } = useLevelLoader();
     // Keep the random hero image stable across renders. Picking it inside a
     // useState initializer would re-randomize between server and client; this
@@ -48,7 +48,7 @@ const HomeContent: React.FC = () => {
         if (!hydrated || initialCheckDone.current) return;
         initialCheckDone.current = true;
 
-        if (gameLevel && !areWordGroupsCached()) {
+        if (gameLevel && !areWordGroupsCached(locale, gameLevel)) {
             selectLevel(gameLevel);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps

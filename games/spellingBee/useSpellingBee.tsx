@@ -7,6 +7,7 @@ import { WordEntry } from '@models/types';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
 import { collapseSharedSenses, formatDefinition, getDefinitionForLevel } from '@utils/DefinitionPicker';
+import { shuffle } from '@utils/Shuffle';
 import { SpellingClue, compareSpelling, isUsableClue, pickHint } from '@utils/SpellingComparer';
 
 const MAX_ATTEMPTS = 3;
@@ -16,15 +17,6 @@ export type SpellingFeedback =
     | { kind: 'accent-miss' }
     | { kind: 'wrong' }
     | { kind: 'revealed'; word: string };
-
-const shuffle = <T,>(items: T[]): T[] => {
-    const shuffled = [...items];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-};
 
 /**
  * A random usable clue among the dictionary's words (already MIN_WORD_LENGTH+). Words are collapsed by shared

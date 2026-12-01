@@ -1,4 +1,5 @@
 import { Position } from '@models/types';
+import { shuffle } from '@utils/Shuffle';
 
 export type CrosswordDirection = 'horizontal' | 'vertical';
 
@@ -26,15 +27,6 @@ type CharCell = {
 };
 
 type CharGrid = (CharCell | null)[][];
-
-const shuffle = <T>(items: T[]): T[] => {
-    const result = [...items];
-    for (let i = result.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [result[i], result[j]] = [result[j], result[i]];
-    }
-    return result;
-};
 
 const buildCharGrid = (gridSize: number): CharGrid =>
     Array.from({ length: gridSize }, () => Array<CharCell | null>(gridSize).fill(null));

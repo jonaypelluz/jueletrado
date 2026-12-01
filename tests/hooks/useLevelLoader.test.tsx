@@ -94,7 +94,11 @@ describe('useLevelLoader', () => {
             'es',
             ctx.setError,
             ctx.setLoadingProgress,
+            false,
         );
+        // Cleared before the load, so the pool a game draws meanwhile survives it.
+        expect(mockClearWordGroupCaches.mock.invocationCallOrder[0]).toBeLessThan(mockPopulateWordsDB.mock.invocationCallOrder[0]);
+        expect(mockClearWordGroupCaches).toHaveBeenCalledTimes(1);
         expect(mockPrefetchWordGroups).toHaveBeenCalledWith('advanced', 'es', ctx.setError);
     });
 
@@ -179,7 +183,10 @@ describe('useLevelLoader', () => {
             'es',
             ctx.setError,
             ctx.setLoadingProgress,
+            false,
         );
+        // Pools are cleared once, by the first load: the queued load keeps what the game drew for its level.
+        expect(mockClearWordGroupCaches).toHaveBeenCalledTimes(1);
         // Loading never flipped off between the two loads.
         const calls = ctx.setLoading.mock.calls.map((c: boolean[]) => c[0]);
         expect(calls.filter((v: boolean) => v === false)).toHaveLength(1);
