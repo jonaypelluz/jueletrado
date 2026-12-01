@@ -16,7 +16,7 @@ const baseProps = {
     gameStarted: false,
     hasBeenPlayed: false,
     isGameOver: false,
-    chain: [],
+    chain: [] as string[],
     requiredLetter: '',
     countdown: 0,
     isLowTime: false,
@@ -50,5 +50,11 @@ describe('WordChain UI', () => {
 
         expect(screen.getByRole('button', { name: 'gamePlay' })).toBeEnabled();
         expect(container.querySelector('.spinner-circle')).toBeNull();
+    });
+
+    test('during a game the score is announced in a polite live region', () => {
+        renderUI({ gameStarted: true, hasBeenPlayed: true, chain: ['casa'], requiredLetter: 'a', score: 3 });
+
+        expect(screen.getByText(/gameWordChainScore/).closest('[aria-live="polite"]')).not.toBeNull();
     });
 });

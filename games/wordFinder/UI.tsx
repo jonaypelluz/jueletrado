@@ -1,8 +1,9 @@
 'use client';
 
 import React, { ChangeEvent } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { GameConfig } from '@models/types';
+import GameResults from '@components/GameResults';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import '@styles/Buttons.scss';
@@ -18,6 +19,7 @@ type WordFinderUIProps = {
     inputRefs: React.MutableRefObject<(HTMLInputElement | null)[]>;
     isWordComplete: boolean;
     foundWords: { word: string; found: boolean }[];
+    gameEnded: boolean;
     attempts: string[][];
     countdown: number;
     getClassForLetter: (letter: string, index: number) => string;
@@ -36,6 +38,7 @@ const UI: React.FC<WordFinderUIProps> = ({
     inputRefs,
     isWordComplete,
     foundWords,
+    gameEnded,
     attempts,
     countdown,
     getClassForLetter,
@@ -43,6 +46,7 @@ const UI: React.FC<WordFinderUIProps> = ({
     handleCheckClick,
     handleGameStartClick,
 }) => {
+    const intl = useIntl();
     return (
         <>
             <Hero
@@ -99,7 +103,7 @@ const UI: React.FC<WordFinderUIProps> = ({
                                         type="text"
                                         maxLength={1}
                                         onChange={(event) => handleInputChange(event, index)}
-                                        aria-label={`Letra ${index + 1}`}
+                                        aria-label={intl.formatMessage({ id: 'gameWordFinderLetter' }, { number: index + 1 })}
                                     />
                                 ))}
                             </div>
@@ -116,22 +120,36 @@ const UI: React.FC<WordFinderUIProps> = ({
                             )}
                         </>
                     )}
-                    {foundWords.length > 0 && (
-                        <div className="word-finder-found-words">
-                            {foundWords.map(
-                                (foundWord: { word: string; found: boolean }, index: number) => (
-                                    <span
-                                        key={index}
-                                        className={foundWord.found ? 'found' : 'not-found'}
-                                    >
-                                        {index < foundWords.length - 1
-                                            ? `${foundWord.word} - `
-                                            : foundWord.word}
-                                    </span>
-                                ),
-                            )}
-                        </div>
-                    )}
+                    <div aria-live="polite">
+                        {foundWords.length > 0 && (word ? (
+                            <div className="word-finder-found-words" aria-live="off">
+                                {foundWords.map(
+                                    (foundWord: { word: string; found: boolean }, index: number) => (
+                                        <span
+                                            key={index}
+                                            className={foundWord.found ? 'found' : 'not-found'}
+                                        >
+                                            {index < foundWords.length - 1
+                                                ? `${foundWord.word} - `
+                                                : foundWord.word}
+                                        </span>
+                                    ),
+                                )}
+                            </div>
+                        ) : gameEnded && (
+                            <GameResults
+                                verdict={
+                                    <FormattedMessage
+                                        id="gameWordFinderResult"
+                                        values={{ found: foundWords.filter((f) => f.found).length, total: foundWords.length }}
+                                    />
+                                }
+                                items={foundWords.map((f) => ({ correct: f.found, content: f.word }))}
+                                onPlayAgain={handleGameStartClick}
+                                isLoading={isLoading || !showButton}
+                            />
+                        ))}
+                    </div>
                 </div>
             </div>
         </>

@@ -3,6 +3,8 @@
 import React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { FallingWordItem, GameConfig, RainWordItem } from '@models/types';
+import FeedbackMark from '@components/FeedbackMark';
+import GameResults from '@components/GameResults';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import '@styles/Buttons.scss';
@@ -15,6 +17,9 @@ type WordsRainUIProps = {
     isLoading: boolean;
     showButton: boolean;
     gameStarted: boolean;
+    gameEnded: boolean;
+    survivedSeconds: number;
+    lastClick: { word: string; correct: boolean } | null;
     isFreezing: boolean;
     isLevelUp: boolean;
     heartsFlash: boolean;
@@ -36,6 +41,9 @@ const UI: React.FC<WordsRainUIProps> = ({
     isLoading,
     showButton,
     gameStarted,
+    gameEnded,
+    survivedSeconds,
+    lastClick,
     isFreezing,
     isLevelUp,
     heartsFlash,
@@ -104,52 +112,66 @@ const UI: React.FC<WordsRainUIProps> = ({
                 )}
                 {isFreezing ? (
                     <>{fallingWordElements}</>
-                ) : gameStarted ? (
-                    <>
-                        {fallingWordElements}
-                        <div className="words-rain-points">
-                            <span className={`level-value${isLevelUp ? ' level-up' : ''}`}>
-                                <FormattedMessage id="gameSpeedLevel" values={{ speed }} />
-                            </span>
-                        </div>
-                        <div className={`words-rain-lifes${heartsFlash ? ' hearts-flash' : ''}`}>
-                            {Array.from({ length: totalHearts }, (_, i) => (
-                                <span
-                                    key={i}
-                                    className={`heart-icon ${i < hearts ? 'heart-active' : 'heart-inactive'}`}
-                                >
-                                    ❤
-                                </span>
-                            ))}
-                        </div>
-                    </>
                 ) : (
-                    <div className="results-wrapper words-rain-results">
-                        {incorrectWords.length > 0 && (
-                            <div className="results-summary">
-                                <em className="results-title">
-                                    <FormattedMessage id="incorrectWords" />
-                                </em>
-                                <strong className="results-title text-danger">
-                                    {incorrectWords.length}
-                                </strong>
-                            </div>
-                        )}
-                        {incorrectWords.map((item, index) => (
-                            <div key={index} className="results-card">
-                                <span className="results-wrong">
-                                    {item.word !== item.correctWord ? (
-                                        item.word
-                                    ) : (
-                                        <FormattedMessage id="gameMissed" />
-                                    )}
+                    gameStarted && (
+                        <>
+                            {fallingWordElements}
+                            <div className="words-rain-points">
+                                <span className={`level-value${isLevelUp ? ' level-up' : ''}`}>
+                                    <FormattedMessage id="gameSpeedLevel" values={{ speed }} />
                                 </span>
-                                <span className="results-arrow">→</span>
-                                <span className="results-correct">{item.correctWord}</span>
                             </div>
-                        ))}
-                    </div>
+                            <div className={`words-rain-lifes${heartsFlash ? ' hearts-flash' : ''}`}>
+                                {Array.from({ length: totalHearts }, (_, i) => (
+                                    <span
+                                        key={i}
+                                        className={`heart-icon ${i < hearts ? 'heart-active' : 'heart-inactive'}`}
+                                    >
+                                        ❤
+                                    </span>
+                                ))}
+                            </div>
+                        </>
+                    )
                 )}
+                <div className="words-rain-live" aria-live="polite">
+                    {gameStarted && lastClick && (
+                        <p className="words-rain-feedback">
+                            {lastClick.word}
+                            <FeedbackMark correct={lastClick.correct} />
+                        </p>
+                    )}
+                    {gameEnded && !isFreezing && (
+                        <GameResults
+                            className="words-rain-results"
+                            verdict={<FormattedMessage id="gameWordsRainResult" values={{ seconds: survivedSeconds }} />}
+                            listTitle={
+                                incorrectWords.length > 0 && (
+                                    <>
+                                        <em className="results-title">
+                                            <FormattedMessage id="incorrectWords" />
+                                        </em>
+                                        <strong className="results-title text-danger">{incorrectWords.length}</strong>
+                                    </>
+                                )
+                            }
+                            items={incorrectWords.map((item) => ({
+                                correct: false,
+                                content: (
+                                    <>
+                                        <span className="results-ko text-danger">
+                                            {item.word !== item.correctWord ? item.word : <FormattedMessage id="gameMissed" />}
+                                        </span>
+                                        {' → '}
+                                        <strong className="results-ok text-success">{item.correctWord}</strong>
+                                    </>
+                                ),
+                            }))}
+                            onPlayAgain={handleGameStartClick}
+                            isLoading={isLoading || !showButton}
+                        />
+                    )}
+                </div>
             </div>
         </>
     );

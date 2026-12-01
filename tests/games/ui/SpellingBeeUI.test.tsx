@@ -131,10 +131,10 @@ describe('SpellingBee UI', () => {
         expect(boxes).toEqual(['c', '', '', '']);
     });
 
-    test('the final screen shows the score out of the maximum', () => {
+    test('the final screen announces the score out of the maximum in a polite live region', () => {
         renderUI({ isFinished: true, score: 9, maxScore: 15 });
 
-        expect(screen.getByText('Puntuación final: 9 / 15')).toBeInTheDocument();
+        expect(screen.getByText('Puntuación final: 9 / 15').closest('[aria-live="polite"]')).not.toBeNull();
     });
 
     test('Play again on the final screen starts a new game', () => {

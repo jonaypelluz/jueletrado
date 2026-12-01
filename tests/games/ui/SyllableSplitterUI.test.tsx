@@ -41,16 +41,16 @@ const renderUI = (props: Partial<UIProps> = {}) =>
     );
 
 describe('SyllableSplitter UI', () => {
-    test('shows the score with an "Aciertos" label', () => {
+    test('shows the score with an "Aciertos" label in a polite live region', () => {
         renderUI({ correctAnswers: 3 });
 
-        expect(screen.getByText('Aciertos: 3')).toBeInTheDocument();
+        expect(screen.getByText('Aciertos: 3').closest('[aria-live="polite"]')).not.toBeNull();
     });
 
     test('keeps an empty polite live region before the word is checked', () => {
         const { container } = renderUI();
 
-        const live = container.querySelector('[aria-live="polite"]');
+        const live = container.querySelector('.syllable-splitter-feedback[aria-live="polite"]');
         expect(live).toBeInTheDocument();
         expect(live).toBeEmptyDOMElement();
     });
@@ -65,7 +65,7 @@ describe('SyllableSplitter UI', () => {
             selectedDividers: lastCheckCorrect ? [2] : [],
         });
 
-        expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent(text);
+        expect(container.querySelector('.syllable-splitter-feedback[aria-live="polite"]')).toHaveTextContent(text);
     });
 
     test('adds the check state to the gap labels so a missed divider is announced', () => {

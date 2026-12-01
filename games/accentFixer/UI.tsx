@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { GameConfig } from '@models/types';
 import { AccentChallenge } from '@utils/AccentGameProcessor';
+import FeedbackMark, { useFeedbackLabel } from '@components/FeedbackMark';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import '@styles/Buttons.scss';
@@ -49,14 +50,20 @@ const UI: React.FC<AccentFixerUIProps> = ({
     handleVowelClick,
     handleNoAccentClick,
 }) => {
+    const intl = useIntl();
+    const feedbackLabel = useFeedbackLabel();
     const challenge = challenges?.[currentIndex] ?? null;
 
-    const noAccentClassName = (() => {
-        if (pendingResult === null) return 'btn-default accent-fixer-no-accent';
-        if (pendingResult.correctIndex === -1) return 'btn-default accent-fixer-no-accent correct';
-        if (pendingResult.clickedIndex === -2) return 'btn-default accent-fixer-no-accent incorrect';
-        return 'btn-default accent-fixer-no-accent';
+    const noAccentResult = (() => {
+        if (pendingResult === null) return null;
+        if (pendingResult.correctIndex === -1) return true;
+        if (pendingResult.clickedIndex === -2) return false;
+        return null;
     })();
+    const noAccentClassName = `btn-default accent-fixer-no-accent${
+        noAccentResult === null ? '' : noAccentResult ? ' correct' : ' incorrect'
+    }`;
+    const isPlaying = gameStarted && challenge !== null;
 
     return (
         <>
@@ -87,78 +94,95 @@ const UI: React.FC<AccentFixerUIProps> = ({
                 <div className="accent-fixer-game-inner">
                     {!hasBeenPlayed || !gameLevel ? (
                         <GameRules {...gameConfig.gameRules} />
-                    ) : gameStarted && challenge ? (
-                        <>
-                            <div className="accent-fixer-score">{correctAnswers}</div>
-                            <p className="accent-fixer-word-label">{challenge.displayed}</p>
-                            <div className="accent-fixer-word">
-                                {challenge.displayed.split('').map((char, index) => {
-                                    const isVowel = challenge.vowelIndices.includes(index);
-                                    let className = 'accent-fixer-letter';
-                                    if (isVowel) className += ' vowel';
-                                    if (pendingResult !== null) {
-                                        if (index === pendingResult.correctIndex) className += ' correct';
-                                        else if (index === pendingResult.clickedIndex) className += ' incorrect';
-                                    }
-                                    return (
-                                        <button
-                                            key={index}
-                                            className={className}
-                                            disabled={!isVowel || pendingResult !== null}
-                                            onClick={() => handleVowelClick(index)}
-                                        >
-                                            {char}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                            <button
-                                className={noAccentClassName}
-                                disabled={pendingResult !== null}
-                                onClick={handleNoAccentClick}
-                            >
-                                <FormattedMessage id="gameAccentNoAccent" />
-                            </button>
-                        </>
                     ) : (
-                        <div className="results-wrapper">
-                            {error && <p className="load-error">{error.message}</p>}
-                            {incorrectAnswers.length === 0 ? (
-                                <p className="results-verdict results-verdict--perfect">
-                                    <FormattedMessage id="gameAccentResultPerfect" />
-                                </p>
-                            ) : incorrectAnswers.length < 5 ? (
-                                <p className="results-verdict results-verdict--few">
-                                    <FormattedMessage
-                                        id="gameAccentResultFew"
-                                        values={{ count: incorrectAnswers.length }}
-                                    />
-                                </p>
-                            ) : (
-                                <p className="results-verdict results-verdict--many">
-                                    <FormattedMessage id="gameAccentResultMany" />
-                                </p>
-                            )}
-                            {incorrectAnswers.length > 0 && (
+                        <>
+                            {isPlaying && (
                                 <>
-                                    <div>
-                                        <em className="results-title">
-                                            <FormattedMessage id="incorrectWords" />
-                                        </em>
-                                        <strong className="results-title text-danger">
-                                            {incorrectAnswers.length}
-                                        </strong>
+                                    <div className="accent-fixer-score" aria-live="polite">{correctAnswers}</div>
+                                    <p className="accent-fixer-word-label">{challenge.displayed}</p>
+                                    <div className="accent-fixer-word">
+                                        {challenge.displayed.split('').map((char, index) => {
+                                            const isVowel = challenge.vowelIndices.includes(index);
+                                            let className = 'accent-fixer-letter';
+                                            if (isVowel) className += ' vowel';
+                                            let result: boolean | null = null;
+                                            if (pendingResult !== null) {
+                                                if (index === pendingResult.correctIndex) result = true;
+                                                else if (index === pendingResult.clickedIndex) result = false;
+                                            }
+                                            if (result !== null) className += result ? ' correct' : ' incorrect';
+                                            return (
+                                                <button
+                                                    key={index}
+                                                    className={className}
+                                                    disabled={!isVowel || pendingResult !== null}
+                                                    aria-label={result === null ? undefined : feedbackLabel(char, result)}
+                                                    onClick={() => handleVowelClick(index)}
+                                                >
+                                                    {char}
+                                                    {result !== null && <FeedbackMark correct={result} />}
+                                                </button>
+                                            );
+                                        })}
                                     </div>
-                                    {incorrectAnswers.map(([displayed, original], index) => (
-                                        <div key={index}>
-                                            <span className="results-ko text-danger">{displayed}</span>
-                                            {' → '}
-                                            <strong className="results-ok text-success">{original}</strong>
-                                        </div>
-                                    ))}
+                                    <button
+                                        className={noAccentClassName}
+                                        disabled={pendingResult !== null}
+                                        aria-label={
+                                            noAccentResult === null
+                                                ? undefined
+                                                : feedbackLabel(intl.formatMessage({ id: 'gameAccentNoAccent' }), noAccentResult)
+                                        }
+                                        onClick={handleNoAccentClick}
+                                    >
+                                        <FormattedMessage id="gameAccentNoAccent" />
+                                        {noAccentResult !== null && <FeedbackMark correct={noAccentResult} />}
+                                    </button>
                                 </>
                             )}
-                        </div>
+                            <div aria-live="polite">
+                                {!isPlaying && (
+                                    <div className="results-wrapper">
+                                        {error && <p className="load-error">{error.message}</p>}
+                                        {incorrectAnswers.length === 0 ? (
+                                            <p className="results-verdict results-verdict--perfect">
+                                                <FormattedMessage id="gameAccentResultPerfect" />
+                                            </p>
+                                        ) : incorrectAnswers.length < 5 ? (
+                                            <p className="results-verdict results-verdict--few">
+                                                <FormattedMessage
+                                                    id="gameAccentResultFew"
+                                                    values={{ count: incorrectAnswers.length }}
+                                                />
+                                            </p>
+                                        ) : (
+                                            <p className="results-verdict results-verdict--many">
+                                                <FormattedMessage id="gameAccentResultMany" />
+                                            </p>
+                                        )}
+                                        {incorrectAnswers.length > 0 && (
+                                            <>
+                                                <div>
+                                                    <em className="results-title">
+                                                        <FormattedMessage id="incorrectWords" />
+                                                    </em>
+                                                    <strong className="results-title text-danger">
+                                                        {incorrectAnswers.length}
+                                                    </strong>
+                                                </div>
+                                                {incorrectAnswers.map(([displayed, original], index) => (
+                                                    <div key={index}>
+                                                        <span className="results-ko text-danger">{displayed}</span>
+                                                        {' → '}
+                                                        <strong className="results-ok text-success">{original}</strong>
+                                                    </div>
+                                                ))}
+                                            </>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </>
                     )}
                 </div>
             </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { ChangeEvent, useState } from 'react';
-import { GRID_SIZE, WORDS_PER_LEVEL } from '@games/crossWordPuzzle/config';
+import { CLUE_COLORS, GRID_SIZE, WORDS_PER_LEVEL } from '@games/crossWordPuzzle/config';
 import { ICell } from '@models/interfaces';
 import { DefinitionWords, SelectedWord, WordEntry } from '@models/types';
 import Logger from '@services/Logger';
@@ -19,12 +19,6 @@ const DEFAULT_WORD_COUNT = 4;
 const letters: string[] = [
     'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
     'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-];
-
-const originalColors: string[] = [
-    '#1677FF', '#008000', '#FFFF00', '#FFA500', '#800080',
-    '#A52A2A', '#FFC0CB', '#00FFFF', '#FF00FF', '#008080',
-    '#000080', '#800000', '#808000', '#FFD700',
 ];
 
 const matrixInitialState = (): ICell[][] =>
@@ -53,6 +47,10 @@ const useCrossWordPuzzle = () => {
     const [crossword, setCrossword] = useState<ICell[][]>(matrixInitialState);
     const [completedWords, setCompletedWords] = useState<Set<string>>(new Set());
     const [showWiktionaryCredit, setShowWiktionaryCredit] = useState<boolean>(false);
+    const [loadError, setLoadError] = useState<boolean>(false);
+    const [lastCheckCorrect, setLastCheckCorrect] = useState<boolean | null>(null);
+    // Bumped on each check so the UI re-announces a repeated result.
+    const [checkCount, setCheckCount] = useState<number>(0);
 
     const resetCrossword = () => {
         setSelectedWords({});
@@ -60,6 +58,8 @@ const useCrossWordPuzzle = () => {
         setIsComplete(false);
         setCompletedWords(new Set());
         setShowWiktionaryCredit(false);
+        setLoadError(false);
+        setLastCheckCorrect(null);
     };
 
     /** Clue senses by accent-stripped word, and the words whose entry comes from Wiktionary. */
@@ -80,12 +80,13 @@ const useCrossWordPuzzle = () => {
     /** Renders the generated layout into grid + clue state in a single pass. */
     const applyGeneratedCrossword = (placed: PlacedWord[], definitions: DefinitionWords, wiktionaryWords: Set<string>) => {
         const matrix = matrixInitialState();
-        const availableColors = [...originalColors];
+        const availableColors = [...CLUE_COLORS];
         const newSelectedWords: SelectedWord = {};
 
-        placed.forEach(({ word, position, direction }) => {
+        placed.forEach(({ word, position, direction }, index) => {
             const colorIndex = Math.floor(Math.random() * availableColors.length);
-            const [color] = availableColors.splice(colorIndex, 1);
+            const [{ background: color, text: textColor }] = availableColors.splice(colorIndex, 1);
+            const number = index + 1;
 
             for (let i = 0; i < word.length; i++) {
                 const row = direction === 'horizontal' ? position.row : position.row + i;
@@ -96,6 +97,8 @@ const useCrossWordPuzzle = () => {
                     char: word[i],
                     color: existing.filled ? '#808080' : color,
                     filled: true,
+                    clues: [...(existing.clues ?? []), { clue: number, position: i + 1 }],
+                    startNumbers: i === 0 ? [...(existing.startNumbers ?? []), number] : existing.startNumbers,
                 };
             }
 
@@ -106,6 +109,8 @@ const useCrossWordPuzzle = () => {
                 position,
                 direction,
                 color,
+                textColor,
+                number,
             };
         });
 
@@ -128,6 +133,7 @@ const useCrossWordPuzzle = () => {
         setIsGenerating(true);
 
         const targetCount = WORDS_PER_LEVEL[gameLevel ?? ''] ?? DEFAULT_WORD_COUNT;
+        let built = false;
 
         try {
             // Each batch fetches definitions for a fresh random set of letters;
@@ -141,11 +147,13 @@ const useCrossWordPuzzle = () => {
                 );
                 if (placed) {
                     applyGeneratedCrossword(placed, definitions, wiktionaryWords);
+                    built = true;
                     return;
                 }
             }
             Logger.error('Crossword generation failed after all batches');
         } finally {
+            setLoadError(!built);
             setIsGenerating(false);
         }
     };
@@ -156,16 +164,20 @@ const useCrossWordPuzzle = () => {
             const newCrossword = crossword.map((row) => [...row]);
             if (value.length === 0) {
                 event.target.style.backgroundColor = '#ff4d4f';
-                newCrossword[i][j] = { ...newCrossword[i][j], isCorrect: false };
+                newCrossword[i][j] = { ...newCrossword[i][j], isCorrect: false, isWrong: false };
+                setLastCheckCorrect(null);
             } else {
-                if (value.toLowerCase() === crossword[i][j].char.toLowerCase()) {
+                const isCorrect = value.toLowerCase() === crossword[i][j].char.toLowerCase();
+                if (isCorrect) {
                     event.target.style.backgroundColor = '#fff';
                     event.target.style.borderColor = '#000';
-                    newCrossword[i][j] = { ...newCrossword[i][j], isCorrect: true, isLocked: true };
+                    newCrossword[i][j] = { ...newCrossword[i][j], isCorrect: true, isLocked: true, isWrong: false };
                 } else {
                     event.target.style.backgroundColor = '#ff4d4f';
-                    newCrossword[i][j] = { ...newCrossword[i][j], isCorrect: false };
+                    newCrossword[i][j] = { ...newCrossword[i][j], isCorrect: false, isWrong: true };
                 }
+                setLastCheckCorrect(isCorrect);
+                setCheckCount((prev) => prev + 1);
             }
             const lockedCrossword = checkCompletedWords(newCrossword);
             setCrossword(lockedCrossword);
@@ -228,6 +240,9 @@ const useCrossWordPuzzle = () => {
         isGenerating,
         isComplete,
         showWiktionaryCredit,
+        loadError,
+        lastCheckCorrect,
+        checkCount,
         checkCellValue,
         handleGameStartClick,
     };
