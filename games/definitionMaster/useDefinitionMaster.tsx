@@ -6,7 +6,7 @@ import { MIN_DEFINITIONS_BY_LEVEL, TOTAL_QUIZ_DEFINITIONS } from '@games/definit
 import { DefinitionWords, QuizDefinition } from '@models/types';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
-import { clueDefinitionsForLevel, getDefinitionForLevel } from '@utils/DefinitionPicker';
+import { buildQuizOptions, clueDefinitionsForLevel, collapseSharedSenses } from '@utils/DefinitionPicker';
 
 type SelectedAnswersType = { [key: string]: boolean };
 
@@ -30,34 +30,6 @@ const useDefinitionMaster = () => {
         return LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter) ?? false;
     };
 
-    const getQuizWords = (arr: DefinitionWords, selectedWord: string): QuizDefinition[] => {
-        const definitions: QuizDefinition[] = [];
-
-        const chosenDefinition = getDefinitionForLevel(arr[selectedWord], gameLevel);
-        definitions.push({
-            isCorrect: true,
-            definition: chosenDefinition.definition,
-            word: selectedWord,
-        });
-
-        const shuffledKeys = Object.keys(arr).sort(() => Math.random() - 0.5);
-
-        shuffledKeys.forEach((key) => {
-            if (key !== selectedWord && definitions.length < TOTAL_QUIZ_DEFINITIONS) {
-                const randomDefinition = getDefinitionForLevel(arr[key], gameLevel);
-                definitions.push({
-                    isCorrect: false,
-                    definition: randomDefinition.definition,
-                    word: key,
-                });
-            }
-        });
-
-        definitions.sort(() => Math.random() - 0.5);
-
-        return definitions;
-    };
-
     const handleLetterClick = async (letter: string) => {
         setIsLoadingLetter(true);
         setLoadError(false);
@@ -70,11 +42,15 @@ const useDefinitionMaster = () => {
             return;
         }
 
+        // Collapse only words with a clue left, so a group whose representative has none still plays another member.
+        const usableWords = Object.fromEntries(
+            Object.entries(words).filter(([key, entry]) => clueDefinitionsForLevel(key, entry.definitions, gameLevel).length > 0),
+        );
+        const candidates = collapseSharedSenses(usableWords, locale);
         const preChosenWords: DefinitionWords = {};
-        setWiktionaryWords(new Set(Object.keys(words).filter((key) => words[key].source === 'wiktionary')));
-        for (const [key, entry] of Object.entries(words)) {
-            const clues = clueDefinitionsForLevel(key, entry.definitions, gameLevel);
-            if (clues.length > 0) preChosenWords[key] = clues;
+        setWiktionaryWords(new Set(Object.keys(candidates).filter((key) => candidates[key].source === 'wiktionary')));
+        for (const [key, entry] of Object.entries(candidates)) {
+            preChosenWords[key] = clueDefinitionsForLevel(key, entry.definitions, gameLevel);
         }
 
         const theChosenWords: DefinitionWords = {};
@@ -163,7 +139,7 @@ const useDefinitionMaster = () => {
             const theQuizWords: QuizDefinition[][] = [];
 
             Object.keys(chosenWords).forEach((word) => {
-                const wordDefinitions = getQuizWords(chosenWords, word);
+                const wordDefinitions = buildQuizOptions(chosenWords, word, gameLevel, TOTAL_QUIZ_DEFINITIONS);
                 theQuizWords.push(wordDefinitions);
             });
 

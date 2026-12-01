@@ -224,3 +224,22 @@ Fase 5 https://github.com/jonaypelluz/jueletrado/pull/71
   - Dejado a propósito: palabras sin rango conservan el nivel de su lista (JUE-0017/0018); `LEVEL_BANDS`
     3000/10000 provisional (JUE-0017); `source` es `rae`, `wiktionary` o `null`.
 - Tras cualquier crawl, importación o edición de listas: `yarn words:audit --fix` y luego `yarn words:build`.
+
+## JUE-0014 — Definiciones: selección y formato en los juegos (done 2026-11-30)
+PR: https://github.com/jonaypelluz/jueletrado/pull/73
+- Toda la lógica nueva está en `utils/DefinitionPicker.ts` (los hooks y `measure.ts` de JUE-0008 la comparten):
+  `definitionKey`, `formatDefinition` por frases, `buildQuizOptions` (sin opciones repetidas),
+  `collapseSharedSenses` (una forma por grupo que comparte la acepción 1: infinitivo > más corta > -o >
+  alfabética) y `mergeCrosswordClues` (junta las acepciones de palabras que colisionan al quitar acentos y
+  conserva el crédito de Wiktionary).
+- definitionMaster y spellingBee filtran primero las palabras con pista usable y luego agrupan, para que un
+  grupo cuyo lema no tiene pista juegue otra forma (abogada). El crucigrama descarta acepciones que revelan la
+  clave sin acentos.
+- `measure.ts`: 0 opciones idénticas (clave independiente sin puntuación), 0 acepciones perdidas en el
+  crucigrama, en es y en. Regenerar el baseline de pools sin `tsx`: un runner con el loader de `run.cjs` más
+  alias `@games/`/`@components/` y `runCli` explícito.
+- Residual (decisión del owner): el Done 3 («las acepciones de menos de 10 letras bajan a la mitad») no se
+  cumple tal cual: la mayoría son cortas en los propios datos; tras el formato bajan es 1.407 → 1.193 (−15 %),
+  en 6.511 → 6.368 (−2 %). Límites conocidos: sinónimos con la misma acepción 1 se agrupan
+  (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
+  (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).

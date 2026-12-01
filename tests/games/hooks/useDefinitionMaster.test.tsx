@@ -2,6 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
 import useDefinitionMaster from '@games/definitionMaster/useDefinitionMaster';
+import { formatDefinition } from '@utils/DefinitionPicker';
 
 jest.mock('@store/WordsContext');
 jest.mock('@services/WordsService', () => ({
@@ -267,6 +268,80 @@ describe('useDefinitionMaster', () => {
             expect(result.current.quizWords.length).toBe(1);
         });
         expect(result.current.showWiktionaryCredit).toBe(expected);
+    });
+
+    test('no question offers two options with the same visible text', async () => {
+        // 0.99: no shuffle swaps, and every random sense pick lands on the last eligible sense («Kilogramo.» for quilo and kilate).
+        const random = jest.spyOn(Math, 'random').mockReturnValue(0.99);
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'intermediate' }));
+        mockGetDefinitions.mockResolvedValue({
+            quilo: { definitions: [{ number: 1, definition: 'Prefijo que significa mil.' }, { number: 2, definition: 'Kilogramo.' }] },
+            kilate: { definitions: [{ number: 1, definition: 'Unidad de pureza del oro.' }, { number: 2, definition: 'kilogramo' }] },
+            koala: { definitions: [{ number: 1, definition: 'Marsupial arborícola.' }, { number: 2, definition: 'Peluche australiano.' }] },
+            kiosco: { definitions: [{ number: 1, definition: 'Puesto de periódicos.' }, { number: 2, definition: 'Templete abierto.' }] },
+            karate: { definitions: [{ number: 1, definition: 'Arte marcial japonés.' }, { number: 2, definition: 'Deporte de combate.' }] },
+        });
+
+        const { result } = renderHook(() => useDefinitionMaster());
+        try {
+            await act(async () => {
+                await result.current.handleLetterClick('k');
+            });
+            await waitFor(() => {
+                expect(result.current.quizWords).toHaveLength(5);
+            });
+        } finally {
+            random.mockRestore();
+        }
+
+        result.current.quizWords.forEach((question) => {
+            const keys = question.map((option) => formatDefinition(option.definition).toLowerCase());
+            expect(new Set(keys).size).toBe(keys.length);
+        });
+    });
+
+    test('beginner quiz asks the infinitive and never its inflected forms that share its sense', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        const opening = 'Descubrir lo que está cerrado u oculto.';
+        mockGetDefinitions.mockResolvedValue({
+            abrió: { definitions: [{ number: 1, definition: opening }] },
+            abrir: { definitions: [{ number: 1, definition: opening }] },
+            abrieron: { definitions: [{ number: 1, definition: opening }] },
+            árbol: { definitions: [{ number: 1, definition: 'Planta perenne de tronco leñoso.' }] },
+        });
+
+        const { result } = renderHook(() => useDefinitionMaster());
+        await act(async () => {
+            await result.current.handleLetterClick('a');
+        });
+        await waitFor(() => {
+            expect(result.current.quizWords.length).toBeGreaterThan(0);
+        });
+
+        const correctWords = result.current.quizWords.map((question) => question.find((o) => o.isCorrect)?.word);
+        const allWords = result.current.quizWords.flat().map((option) => option.word);
+        expect([...correctWords].sort()).toEqual(['abrir', 'árbol']);
+        expect(allWords).not.toContain('abrió');
+        expect(allWords).not.toContain('abrieron');
+    });
+
+    test('asks the other word of a shared-sense group when the representative has no clue left', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        const lawyer = 'Persona que ejerce como abogado.';
+        mockGetDefinitions.mockResolvedValue({
+            abogado: { definitions: [{ number: 1, definition: lawyer }] },
+            abogada: { definitions: [{ number: 1, definition: lawyer }] },
+        });
+
+        const { result } = renderHook(() => useDefinitionMaster());
+        await act(async () => {
+            await result.current.handleLetterClick('a');
+        });
+        await waitFor(() => {
+            expect(result.current.quizWords.length).toBe(1);
+        });
+
+        expect(result.current.quizWords[0].find((o) => o.isCorrect)?.word).toBe('abogada');
     });
 
     test('isLoadingLetter is false initially', () => {

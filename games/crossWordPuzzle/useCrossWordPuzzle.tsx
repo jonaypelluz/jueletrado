@@ -1,7 +1,6 @@
 'use client';
 
 import { ChangeEvent, useState } from 'react';
-import { AccentedVowels } from '@config/AccentRules';
 import { GRID_SIZE, WORDS_PER_LEVEL } from '@games/crossWordPuzzle/config';
 import { ICell } from '@models/interfaces';
 import { DefinitionWords, SelectedWord, WordEntry } from '@models/types';
@@ -9,7 +8,7 @@ import Logger from '@services/Logger';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
 import { PlacedWord, generateCrossword } from '@utils/CrosswordGenerator';
-import { clueDefinitionsForLevel, getDefinitionForLevel } from '@utils/DefinitionPicker';
+import { formatDefinition, getDefinitionForLevel, mergeCrosswordClues } from '@utils/DefinitionPicker';
 
 const GRID_SIZE_PX = 50;
 const LETTERS_PER_BATCH = 6;
@@ -75,20 +74,7 @@ const useCrossWordPuzzle = () => {
             {},
         );
 
-        const wiktionaryWords = new Set<string>();
-        const definitions = Object.entries(mergedDefinitions).reduce<DefinitionWords>((obj, [key, value]) => {
-            const clues = clueDefinitionsForLevel(key, value.definitions, gameLevel);
-            if (clues.length === 0) return obj;
-            const newKey = key
-                .split('')
-                .map((char) => AccentedVowels[char] || char)
-                .join('');
-            obj[newKey] = clues;
-            if (value.source === 'wiktionary') wiktionaryWords.add(newKey);
-            else wiktionaryWords.delete(newKey);
-            return obj;
-        }, {});
-        return { definitions, wiktionaryWords };
+        return mergeCrosswordClues(mergedDefinitions, gameLevel);
     };
 
     /** Renders the generated layout into grid + clue state in a single pass. */
@@ -116,7 +102,7 @@ const useCrossWordPuzzle = () => {
             const wordDefinitions = definitions[word] ?? [];
             newSelectedWords[word] = {
                 definition: wordDefinitions,
-                displayDefinition: getDefinitionForLevel(wordDefinitions, gameLevel)?.definition ?? '',
+                displayDefinition: formatDefinition(getDefinitionForLevel(wordDefinitions, gameLevel)?.definition ?? ''),
                 position,
                 direction,
                 color,
