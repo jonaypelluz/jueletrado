@@ -121,7 +121,19 @@ const UI: React.FC<WordFinderUIProps> = ({
                         </>
                     )}
                     <div aria-live="polite">
-                        {foundWords.length > 0 && (word ? (
+                        {gameEnded ? (
+                            <GameResults
+                                verdict={
+                                    <FormattedMessage
+                                        id="gameWordFinderResult"
+                                        values={{ found: foundWords.filter((f) => f.found).length, total: foundWords.length }}
+                                    />
+                                }
+                                items={foundWords.map((f) => ({ correct: f.found, content: f.word }))}
+                                onPlayAgain={handleGameStartClick}
+                                isLoading={isLoading || !showButton}
+                            />
+                        ) : foundWords.length > 0 && word && (
                             <div className="word-finder-found-words" aria-live="off">
                                 {foundWords.map(
                                     (foundWord: { word: string; found: boolean }, index: number) => (
@@ -136,19 +148,7 @@ const UI: React.FC<WordFinderUIProps> = ({
                                     ),
                                 )}
                             </div>
-                        ) : gameEnded && (
-                            <GameResults
-                                verdict={
-                                    <FormattedMessage
-                                        id="gameWordFinderResult"
-                                        values={{ found: foundWords.filter((f) => f.found).length, total: foundWords.length }}
-                                    />
-                                }
-                                items={foundWords.map((f) => ({ correct: f.found, content: f.word }))}
-                                onPlayAgain={handleGameStartClick}
-                                isLoading={isLoading || !showButton}
-                            />
-                        ))}
+                        )}
                     </div>
                 </div>
             </div>

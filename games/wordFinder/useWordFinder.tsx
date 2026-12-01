@@ -46,9 +46,15 @@ const useWordFinder = () => {
         setAttempts([]);
     };
 
-    /** Ends a running game (time up or out of words) and draws the next game's batch. */
-    const endGame = (): void => {
+    /**
+     * Ends a running game (time up or out of words) and draws the next game's batch.
+     * `unfinishedWord`: the word still on screen when time ran out, recorded as not found.
+     */
+    const endGame = (unfinishedWord?: string): void => {
         if (!playingRef.current) return;
+        if (unfinishedWord) {
+            setFoundWords((prevFoundWords) => [...prevFoundWords, { word: unfinishedWord, found: false }]);
+        }
         stopGame();
         setGameEnded(true);
         setIsLoadingWords(true);
@@ -206,7 +212,7 @@ const useWordFinder = () => {
                 setCountdown((prevCountdown: number) => prevCountdown - 1);
             }, 1000);
         } else if (countdown === 0) {
-            endGame();
+            endGame(word);
         }
 
         return () => clearInterval(interval);

@@ -153,8 +153,13 @@ describe('CrossWordPuzzle UI', () => {
         ['the definitions fail to load', true],
         ['the words cannot be laid out', false],
     ])('when no crossword can be built because %s, a load error shows instead of the grid', async (_case, fetchFails) => {
-        if (fetchFails) mockGetDefinitions.mockResolvedValue(null);
-        mockGenerateCrossword.mockReturnValue(null);
+        if (fetchFails) {
+            mockGetDefinitions.mockResolvedValue(null);
+            // The real generator runs on the empty pool: the fetch failure alone must lead to the error.
+            mockGenerateCrossword.mockImplementation(jest.requireActual('@utils/CrosswordGenerator').generateCrossword);
+        } else {
+            mockGenerateCrossword.mockReturnValue(null);
+        }
         render(
             <IntlProvider locale="es" messages={GeneralTranslations.es} onError={() => {}}>
                 <CrossWordPuzzleGame />

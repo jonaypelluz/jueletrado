@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -89,6 +89,35 @@ describe('WordFinder UI', () => {
         await waitFor(() => expect(screen.getByRole('button', { name: 'Jugar otra vez' })).toBeEnabled());
         fireEvent.click(screen.getByRole('button', { name: 'Jugar otra vez' }));
         expect(await screen.findAllByRole('textbox')).toHaveLength(4);
+    });
+
+    test('when time runs out before any word is solved the results show the on-screen word as not found', async () => {
+        jest.useFakeTimers();
+        try {
+            render(
+                <IntlProvider locale="es" messages={GeneralTranslations.es} onError={() => {}}>
+                    <WordFinderGame />
+                </IntlProvider>,
+            );
+            await waitFor(() => expect(screen.getByRole('button', { name: 'Jugar' })).toBeEnabled());
+            fireEvent.click(screen.getByRole('button', { name: 'Jugar' }));
+            await screen.findAllByRole('textbox');
+
+            for (let second = 0; second < 180; second++) {
+                act(() => {
+                    jest.advanceTimersByTime(1000);
+                });
+            }
+
+            const live = (await screen.findByText('Has encontrado 0 de 1')).closest<HTMLElement>('[aria-live="polite"]');
+            expect(live).not.toBeNull();
+            expect(within(live!).getByRole('listitem')).toHaveTextContent(/gato.*✗.*, incorrecto$/);
+            await waitFor(() => expect(screen.getByRole('button', { name: 'Jugar otra vez' })).toBeEnabled());
+            fireEvent.click(screen.getByRole('button', { name: 'Jugar otra vez' }));
+            expect(await screen.findAllByRole('textbox')).toHaveLength(4);
+        } finally {
+            jest.useRealTimers();
+        }
     });
 
     test('switching level mid-round shows no results verdict', async () => {
