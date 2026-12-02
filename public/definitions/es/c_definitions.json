@@ -54035,7 +54035,7 @@
                 "number": "5",
                 "type": "nombre",
                 "definition": "Reprimenda áspera.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "6",
@@ -54070,7 +54070,7 @@
                 "number": "1",
                 "type": "nombre",
                 "definition": "californiano (‖ natural de California).",
-                "type_extra": "rare, sin verificar",
+                "type_extra": "poco usado, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -54582,13 +54582,13 @@
                 "number": "9",
                 "type": "nombre",
                 "definition": "Cabildo secular.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "10",
                 "type": "nombre",
                 "definition": "Reprensión grave que se da a un religioso en presencia de su comunidad.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -54998,7 +54998,7 @@
                 "number": "24",
                 "type": "verbo",
                 "definition": "morir (‖ llegar al término de la vida).",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -55015,23 +55015,17 @@
             {
                 "number": "26",
                 "type": "verbo",
-                "definition": "caber (‖ ser posible o natural).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Dejar caer algo o a alguien."
             },
             {
                 "number": "27",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Dejar caer algo o a alguien."
-            },
-            {
-                "number": "28",
-                "type": "verbo",
-                "type_extra": "sin verificar",
                 "definition": "Tirar o hacer caer algo o a alguien."
             },
             {
-                "number": "29",
+                "number": "28",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Desconsolarse, afligirse.",
@@ -55041,6 +55035,12 @@
                         "content": "desconsolarse, afligirse, deprimirse."
                     }
                 ]
+            },
+            {
+                "number": "29",
+                "type": "verbo",
+                "definition": "caber (‖ ser posible o natural).",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -55613,7 +55613,7 @@
                 "number": "24",
                 "type": "nombre",
                 "definition": "Abertura, a modo de claraboya, por donde entra luz.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "25",
@@ -55649,7 +55649,7 @@
                 "number": "29",
                 "type": "nombre",
                 "definition": "Espacio corto durante el cual deja de caer el agua del cielo en tiempo lluvioso y hay alguna claridad.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -55821,7 +55821,7 @@
                 "number": "11",
                 "type": "nombre",
                 "definition": "Pretexto, motivo, razón aparente para hacer algo.",
-                "type_extra": "rare, sin verificar",
+                "type_extra": "poco usado, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -56155,7 +56155,7 @@
                 "number": "6",
                 "type": "nombre",
                 "definition": "costilla (‖ hueso).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -56228,7 +56228,7 @@
                 "number": "7",
                 "type": "verbo",
                 "definition": "criar (‖ nutrir).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -56340,7 +56340,7 @@
                 "number": "7",
                 "type": "nombre",
                 "definition": "Examen y juicio que se hace de algo después de haberlo examinado cuidadosamente.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -56420,12 +56420,6 @@
             {
                 "number": "8",
                 "type": "nombre",
-                "definition": "Persona que habla con afectación o pedantería.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Juicio expresado, generalmente de manera pública, sobre un espectáculo, una obra artística, etc.",
                 "definition_extra": [
@@ -56436,25 +56430,25 @@
                 ]
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Conjunto de las críticas."
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Actividad de hacer críticas."
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Conjunto de las personas que, con una misma especialización, ejercen la crítica en los medios de comunicación."
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Ataque verbal o comentario negativo.",
@@ -56468,6 +56462,12 @@
                         "content": "elogio, alabanza."
                     }
                 ]
+            },
+            {
+                "number": "13",
+                "type": "nombre",
+                "definition": "Persona que habla con afectación o pedantería.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -56547,12 +56547,6 @@
             {
                 "number": "8",
                 "type": "nombre",
-                "definition": "Persona que habla con afectación o pedantería.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Juicio expresado, generalmente de manera pública, sobre un espectáculo, una obra artística, etc.",
                 "definition_extra": [
@@ -56563,25 +56557,25 @@
                 ]
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Conjunto de las críticas."
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Actividad de hacer críticas."
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Conjunto de las personas que, con una misma especialización, ejercen la crítica en los medios de comunicación."
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Ataque verbal o comentario negativo.",
@@ -56595,6 +56589,12 @@
                         "content": "elogio, alabanza."
                     }
                 ]
+            },
+            {
+                "number": "13",
+                "type": "nombre",
+                "definition": "Persona que habla con afectación o pedantería.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -56915,7 +56915,7 @@
                 "number": "3",
                 "type": "nombre",
                 "definition": "dinero.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "4",
@@ -56927,13 +56927,13 @@
                 "number": "5",
                 "type": "nombre",
                 "definition": "Hoguera, brasa, centelleo.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "6",
                 "type": "nombre",
                 "definition": "chino (‖ natural de China).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "7",

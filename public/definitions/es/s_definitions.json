@@ -27358,13 +27358,13 @@
                 "number": "35",
                 "type": "verbo",
                 "definition": "Dicho de una cosa: Armonizar con otra.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "36",
                 "type": "verbo",
                 "definition": "Dicho de una cosa: Ajustarse a un modelo establecido.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "37",
@@ -27412,7 +27412,7 @@
                 "number": "41",
                 "type": "verbo",
                 "definition": "Iniciar la intervención en un pleito o una causa como fiscal o como parte.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -27489,7 +27489,7 @@
                 "number": "8",
                 "type": "nombre",
                 "definition": "Carne o pescado salado para que se conserve.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -28801,12 +28801,6 @@
             {
                 "number": "8",
                 "type": "nombre",
-                "definition": "solamente.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Dispersión coloidal de un sólido en un líquido.",
                 "definition_extra": [
@@ -28815,6 +28809,12 @@
                         "content": "coloide."
                     }
                 ]
+            },
+            {
+                "number": "9",
+                "type": "nombre",
+                "definition": "solamente.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -28971,7 +28971,7 @@
                 "number": "2",
                 "type": "adjetivo",
                 "definition": "Superior, extraordinario.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -28983,7 +28983,7 @@
                 "number": "3",
                 "type": "adverbio",
                 "definition": "Superiormente, estupendamente.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -28995,7 +28995,7 @@
                 "number": "4",
                 "type": "nombre",
                 "definition": "supermercado.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",

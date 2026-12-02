@@ -22124,7 +22124,7 @@
                 "number": "9",
                 "type": "nombre",
                 "definition": "Buena o mala calidad o constitución del tiempo.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "10",
@@ -22315,49 +22315,49 @@
                 "number": "18",
                 "type": "verbo",
                 "definition": "Detener, parar.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "19",
-                "type": "verbo",
-                "definition": "Guardar, cuidar, defender algo.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "20",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Ser rica y adinerada."
             },
             {
-                "number": "21",
+                "number": "20",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Afirmarse o asegurarse para no caer."
             },
             {
-                "number": "22",
+                "number": "21",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de un cuerpo: Hacer asiento sobre otro."
             },
             {
-                "number": "23",
+                "number": "22",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Resistir o hacer oposición a alguien en una riña o una pelea."
             },
             {
-                "number": "24",
+                "number": "23",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Atenerse, adherirse, estar por alguien o por algo."
             },
             {
+                "number": "24",
+                "type": "verbo",
+                "definition": "Guardar, cuidar, defender algo.",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "25",
                 "type": "verbo",
                 "definition": "detenerse (‖ pararse).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -22536,49 +22536,49 @@
                 "number": "18",
                 "type": "verbo",
                 "definition": "Detener, parar.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "19",
-                "type": "verbo",
-                "definition": "Guardar, cuidar, defender algo.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "20",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Ser rica y adinerada."
             },
             {
-                "number": "21",
+                "number": "20",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Afirmarse o asegurarse para no caer."
             },
             {
-                "number": "22",
+                "number": "21",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de un cuerpo: Hacer asiento sobre otro."
             },
             {
-                "number": "23",
+                "number": "22",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Resistir o hacer oposición a alguien en una riña o una pelea."
             },
             {
-                "number": "24",
+                "number": "23",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Atenerse, adherirse, estar por alguien o por algo."
             },
             {
+                "number": "24",
+                "type": "verbo",
+                "definition": "Guardar, cuidar, defender algo.",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "25",
                 "type": "verbo",
                 "definition": "detenerse (‖ pararse).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -23097,22 +23097,16 @@
                 "number": "25",
                 "type": "nombre",
                 "definition": "Hora, día o punto preciso de hacer algo.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "26",
                 "type": "nombre",
                 "definition": "Objeto, fin.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "27",
-                "type": "nombre",
-                "definition": "Paraje señalado para algún fin.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "28",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Condiciones con que se plantea un asunto o cuestión, o que se establecen en un contrato.",
@@ -23122,6 +23116,12 @@
                         "content": "condiciones."
                     }
                 ]
+            },
+            {
+                "number": "28",
+                "type": "nombre",
+                "definition": "Paraje señalado para algún fin.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -23225,13 +23225,13 @@
                 "number": "6",
                 "type": "nombre",
                 "definition": "Persona de quien se pondera algo bueno o malo.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "7",
                 "type": "nombre",
                 "definition": "Persona cuyo nombre y condición se ignoran o no se quieren decir.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -23243,25 +23243,25 @@
                 "number": "8",
                 "type": "nombre",
                 "definition": "Persona rústica y grosera.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "9",
                 "type": "nombre",
                 "definition": "como apelativo para designar a un amigo o compañero.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "10",
                 "type": "nombre",
                 "definition": "para potenciar las cualidades del adjetivo o del nombre a que antecede.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "11",
                 "type": "nombre",
                 "definition": "Padrastro y, algunas veces, suegro.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "12",
@@ -23279,7 +23279,7 @@
                 "number": "14",
                 "type": "nombre",
                 "definition": "prostituta.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -23398,7 +23398,7 @@
                 "number": "13",
                 "type": "nombre",
                 "definition": "Rótulo con que se indica el contenido o destino de algo o la dirección de un envío.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -23433,7 +23433,7 @@
                 "number": "4",
                 "type": "interjección",
                 "definition": "para llamar al perro.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -23715,29 +23715,17 @@
             {
                 "number": "31",
                 "type": "verbo",
-                "definition": "Coger o lograr animales cazándolos.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "32",
-                "type": "verbo",
-                "definition": "Hallar o coger a alguien en culpa o delito.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "33",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Resolverse o determinarse a efectuar una acción."
             },
             {
-                "number": "34",
+                "number": "32",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ingerir bebidas alcohólicas."
             },
             {
-                "number": "35",
+                "number": "33",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "emborracharse (‖ beber hasta trastornarse los sentidos).",
@@ -23749,28 +23737,40 @@
                 ]
             },
             {
-                "number": "36",
+                "number": "34",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de la atmósfera: Oscurecerse, cargarse de vapores o de nubes, especialmente por el horizonte."
             },
             {
-                "number": "37",
+                "number": "35",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho propiamente de los metales: Cubrirse de moho u orín."
             },
             {
-                "number": "38",
+                "number": "36",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Reñir o tener contienda o cuestión con alguien."
             },
             {
+                "number": "37",
+                "type": "verbo",
+                "definition": "Coger o lograr animales cazándolos.",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "38",
+                "type": "verbo",
+                "definition": "Hallar o coger a alguien en culpa o delito.",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "39",
                 "type": "verbo",
                 "definition": "Ejecutar algo.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
