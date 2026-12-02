@@ -126,6 +126,8 @@ implicit minimum; `exclude` rejects records whose flag is 1; `minSyllables` need
   only when the filtered pool is empty, and saves back only in-window words.
   Spell tower, words rain and word finder draw a new batch at each game end and on a level or locale change
   (which also ends a running game); words rain shuffles each batch (`utils/Shuffle.ts`).
+  Spell tower and accent fixer draw repeatedly per game (up to 10 draws, `utils/SessionDraw.ts`) until the
+  round target; words rain drops words without a misspelling.
   `getSessionWords(StorageService.WORDS_FINDER, 10, { locale, level, count: 60, minLen: 3, maxLen: 4 }, setError, 20)`
 - `getWordRecords(words, locale)` → `WordRecord[]` in input order, unknown words dropped — for filters on
   record fields after a draw (syllableSplitter re-applies `SYLLABLE_QUERY` + `isPlayable`).

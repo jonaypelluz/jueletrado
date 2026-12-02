@@ -3,6 +3,7 @@ import { getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
 import useWordsRain from '@games/wordsRain/useWordsRain';
+import WordGameProcessor from '@utils/WordGameProcessor';
 
 const mockGetSessionWords = getSessionWords as jest.Mock;
 
@@ -20,6 +21,7 @@ jest.mock('@utils/WordGameProcessor', () =>
 );
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
+const mockWordGameProcessor = WordGameProcessor as unknown as jest.Mock;
 
 const makeContext = (overrides: Partial<ReturnType<typeof useWordsContext>> = {}) => ({
     locale: 'es',
@@ -214,6 +216,27 @@ describe('useWordsRain', () => {
         expect(firstGame.length).toBeGreaterThan(0);
         expect(secondGame.length).toBeGreaterThan(0);
         secondGame.forEach((word) => expect(firstGame).not.toContain(word));
+    });
+
+    test('a word without a misspelling never falls: every correct word that falls has a misspelling', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        mockWordGameProcessor.mockImplementationOnce(() => ({
+            processWord: (word: string) => (word.startsWith('solo') ? [word] : [word, word + 'x']),
+            processWordWithAccent: (word: string) => [word],
+        }));
+        serveBatches(['gato', 'solo1', 'perro', 'solo2', 'mesa', 'solo3']);
+
+        const { result } = renderHook(() => useWordsRain());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        jest.useFakeTimers();
+        const falling = playAndCollect(result);
+
+        expect(falling.length).toBeGreaterThan(0);
+        expect(falling.filter(({ correctWord }) => correctWord.startsWith('solo'))).toEqual([]);
+        const misspelled = new Set(falling.filter(({ correct }) => correct === 'ko').map(({ correctWord }) => correctWord));
+        falling
+            .filter(({ correct }) => correct === 'ok')
+            .forEach(({ word }) => expect(misspelled).toContain(word));
     });
 
     test('a level change during a game ends it and the next game drops only the new level words', async () => {

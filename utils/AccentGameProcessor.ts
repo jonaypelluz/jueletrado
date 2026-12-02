@@ -1,4 +1,4 @@
-import { AccentedVowels } from '@config/AccentRules';
+import { AccentedVowels, NonAccentedVowels } from '@config/AccentRules';
 
 export type AccentChallenge = {
     original: string;
@@ -14,6 +14,15 @@ export function stripAccents(word: string): string {
         .split('')
         .map((char) => AccentedVowels[char] ?? char)
         .join('');
+}
+
+/** `word` with the vowel at `index` accented (case kept); unchanged when that letter takes no accent. */
+export function accentVowelAt(word: string, index: number): string {
+    const char = word[index] ?? '';
+    const accented = NonAccentedVowels[char.toLowerCase()];
+    if (!accented) return word;
+    const replacement = char === char.toLowerCase() ? accented : accented.toUpperCase();
+    return word.slice(0, index) + replacement + word.slice(index + 1);
 }
 
 export function buildChallenge(word: string, fullWordSet: Set<string>): AccentChallenge | null {
