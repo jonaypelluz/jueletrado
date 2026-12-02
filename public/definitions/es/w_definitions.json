@@ -249,5 +249,45 @@
                 "definition": "Perteneciente o relativo a Washington o a los washingtonianos."
             }
         ]
+    },
+    "wakame": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Alga marina comestible, de color verde, sabor suave y textura carnosa, típica de la cocina de Asia oriental."
+            }
+        ]
+    },
+    "wasabi": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Planta herbácea, originaria del Japón, similar al rábano."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Raíz comestible del wasabi, de sabor muy picante."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Pasta de color verde y sabor muy picante, hecha con la raíz del wasabi y usada como condimento en la cocina japonesa."
+            }
+        ]
+    },
+    "won": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad monetaria de Corea del Norte y Corea del Sur."
+            }
+        ]
     }
 }
