@@ -84,42 +84,24 @@
         }
     }
 
-    .words-rain-results {
-        .results-summary {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 16px;
+    // Sits above the falling words but lets clicks through to them; only the results take clicks.
+    .words-rain-live {
+        position: relative;
+        z-index: 2;
+        pointer-events: none;
+
+        .game-results {
+            pointer-events: auto;
         }
+    }
 
-        .results-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 8px;
-            border-left: 4px solid vars.$danger-color;
-
-            .results-wrong {
-                color: vars.$danger-color;
-                font-weight: bold;
-                font-size: 15px;
-                min-width: 90px;
-            }
-
-            .results-arrow {
-                color: #999;
-                flex-shrink: 0;
-            }
-
-            .results-correct {
-                color: vars.$secondary-color-dark;
-                font-weight: bold;
-                font-size: 17px;
-            }
-        }
+    .words-rain-feedback {
+        display: inline-block;
+        margin: 12px 0 0 24px;
+        padding: 4px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.85);
+        font-weight: bold;
     }
 }
 

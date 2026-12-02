@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
+import { GeneralTranslations } from '@config/translations/General';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
@@ -80,5 +81,45 @@ describe('DefinitionMaster UI', () => {
         await waitFor(() => expect(document.querySelector('.definition-master-quiz h2')!.textContent).not.toBe(firstHeading));
         expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
         expect(scrollIntoView.mock.instances.at(-1)).toBe(document.querySelector('.definition-master-quiz h2'));
+    });
+
+    test('at the end the live results show the score and each word marked by its first answer, and Play again goes back to the letters', async () => {
+        // A word unique to each definition, to find its button.
+        const KEYWORD: Record<string, RegExp> = { gato: /miau/, perro: /ladra/, pato: /acuática/ };
+        render(
+            <IntlProvider locale="es" messages={{ ...GeneralTranslations.es, gameQuizWord: '{quizWord}' }} onError={() => {}}>
+                <DefinitionMasterGame />
+            </IntlProvider>,
+        );
+        fireEvent.click(screen.getByRole('button', { name: 'Jugar' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'A' }));
+        await waitFor(() => expect(document.querySelectorAll('.definition-btn').length).toBeGreaterThan(0));
+        const heading = () => document.querySelector('.definition-master-quiz h2')?.textContent;
+        const firstWord = heading()!;
+        const answer = (word: string) => fireEvent.click(screen.getByRole('button', { name: KEYWORD[word] }));
+        const next = async () => {
+            const current = heading();
+            fireEvent.click(screen.getByRole('button', { name: 'Siguiente palabra' }));
+            await waitFor(() => expect(heading()).not.toBe(current));
+        };
+
+        answer(Object.keys(KEYWORD).find((word) => word !== firstWord)!);
+        answer(firstWord);
+        await next();
+        answer(heading()!);
+        await next();
+        answer(heading()!);
+        await next();
+
+        const live = (await screen.findByText(/^¡Acertaste \d+ de 3!$/)).closest<HTMLElement>('[aria-live="polite"]');
+        expect(live).not.toBeNull();
+        const items = within(live!).getAllByRole('listitem');
+        expect(items).toHaveLength(3);
+        items.forEach((item) => {
+            const marked = item.textContent!.startsWith(firstWord) ? /✗.*, incorrecto$/ : /✓.*, correcto$/;
+            expect(item).toHaveTextContent(marked);
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'Jugar otra vez' }));
+        expect(await screen.findByRole('button', { name: 'A' })).toBeInTheDocument();
     });
 });

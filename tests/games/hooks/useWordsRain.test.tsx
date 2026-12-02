@@ -263,4 +263,23 @@ describe('useWordsRain', () => {
         expect(falling.length).toBeGreaterThan(0);
         falling.forEach((word) => expect(SECOND_BATCH).toContain(word));
     });
+
+    test('a game over keeps the seconds survived and flags the game as ended until the next start', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        serveBatches(FIRST_BATCH);
+        // Read loosely: a missing field fails the assertions, not the compile step.
+        type EndState = { gameEnded?: boolean; survivedSeconds?: number };
+        const { result } = renderHook(() => useWordsRain());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        jest.useFakeTimers();
+        playAndCollect(result, 30_000);
+
+        loseGame(result);
+
+        expect(result.current.timer).toBe(0);
+        expect((result.current as EndState).gameEnded).toBe(true);
+        expect((result.current as EndState).survivedSeconds).toBe(30);
+        act(() => { result.current.handleGameStartClick(); });
+        expect((result.current as EndState).gameEnded).toBe(false);
+    });
 });

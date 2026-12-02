@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { useWordsContext } from '@store/WordsContext';
@@ -54,6 +54,52 @@ describe('SpellTower UI', () => {
 
         fireEvent.click(playButton);
 
+        await waitFor(() => {
+            expect(document.querySelectorAll('.variation-btn')).toHaveLength(2);
+        });
+    });
+
+    const startGame = async () => {
+        render(
+            <IntlProvider locale="es" messages={{}} onError={() => {}}>
+                <SpellTowerGame />
+            </IntlProvider>,
+        );
+        await waitFor(() => {
+            expect(screen.getByRole('button', { name: 'gamePlay' })).toBeEnabled();
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'gamePlay' }));
+        await waitFor(() => {
+            expect(document.querySelectorAll('.variation-btn')).toHaveLength(2);
+        });
+    };
+
+    test('a miss marks the clicked variation ✗ and the right one ✓, a hit only ✓, with accessible text', async () => {
+        await startGame();
+
+        fireEvent.click(screen.getByRole('button', { name: 'gatox' }));
+
+        expect(screen.getByRole('button', { name: 'gatox, feedbackIncorrect' })).toHaveTextContent('✗');
+        expect(screen.getByRole('button', { name: 'gato, feedbackCorrect' })).toHaveTextContent('✓');
+        fireEvent.click(await screen.findByRole('button', { name: 'perro' }, { timeout: 2000 }));
+        expect(screen.getByRole('button', { name: 'perro, feedbackCorrect' })).toHaveTextContent('✓');
+        expect(screen.queryByRole('button', { name: /, feedbackIncorrect$/ })).not.toBeInTheDocument();
+    });
+
+    test('at the end the live results show the verdict, the missed word and a working Play again', async () => {
+        await startGame();
+        fireEvent.click(screen.getByRole('button', { name: 'gatox' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'perro' }, { timeout: 2000 }));
+
+        const verdict = await screen.findByText('gameAccentResultFew', {}, { timeout: 2000 });
+
+        const live = verdict.closest<HTMLElement>('[aria-live="polite"]');
+        expect(live).not.toBeNull();
+        const items = within(live!).getAllByRole('listitem');
+        expect(items).toHaveLength(1);
+        expect(items[0]).toHaveTextContent(/gatox.*gato.*✗.*feedbackIncorrect/);
+        await waitFor(() => expect(screen.getByRole('button', { name: 'gamePlayAgain' })).toBeEnabled());
+        fireEvent.click(screen.getByRole('button', { name: 'gamePlayAgain' }));
         await waitFor(() => {
             expect(document.querySelectorAll('.variation-btn')).toHaveLength(2);
         });

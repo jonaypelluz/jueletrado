@@ -48,6 +48,8 @@ export type SelectedWord = {
         position: Position;
         direction: string;
         color: string;
+        textColor: string;
+        number: number;
     };
 };
 

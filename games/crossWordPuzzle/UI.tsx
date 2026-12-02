@@ -1,9 +1,11 @@
 'use client';
 
 import React, { ChangeEvent, FC } from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { ICell } from '@models/interfaces';
 import { GameConfig, SelectedWord } from '@models/types';
+import { useFeedbackLabel } from '@components/FeedbackMark';
+import GameResults from '@components/GameResults';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import WiktionaryCredit from '@components/WiktionaryCredit';
@@ -22,6 +24,9 @@ type CrossWordPuzzleUIProps = {
     isGenerating: boolean;
     isComplete: boolean;
     showWiktionaryCredit?: boolean;
+    loadError: boolean;
+    lastCheckCorrect: boolean | null;
+    checkCount: number;
     checkCellValue: (i: number, j: number) => (event: ChangeEvent<HTMLInputElement>) => void;
     handleGameStartClick: () => void;
 };
@@ -48,9 +53,21 @@ const UI: FC<CrossWordPuzzleUIProps> = ({
     isGenerating,
     isComplete,
     showWiktionaryCredit = false,
+    loadError,
+    lastCheckCorrect,
+    checkCount,
     checkCellValue,
     handleGameStartClick,
 }) => {
+    const intl = useIntl();
+    const feedbackLabel = useFeedbackLabel();
+    /** Clue numbers and letter positions of the cell, plus its ✓/✗ state. */
+    const cellLabel = (cell: ICell): string => {
+        const label = (cell.clues ?? [])
+            .map(({ clue, position }) => intl.formatMessage({ id: 'gameCrossWordCellLabel' }, { clue, position }))
+            .join('; ');
+        return cell.isCorrect || cell.isWrong ? feedbackLabel(label, !!cell.isCorrect) : label;
+    };
     // Phones size cells from the viewport (CrossWordPuzzle.scss sets --crossword-cell); desktop keeps gridSizePixels.
     const cellSize = `var(--crossword-cell, ${gridSizePixels}px)`;
     return (
@@ -78,25 +95,47 @@ const UI: FC<CrossWordPuzzleUIProps> = ({
                 )}
             </Hero>
             <div className="crossword-wrapper">
+            <div className="crossword-live" aria-live="polite">
+                <span key={checkCount} className="visually-hidden">
+                    {lastCheckCorrect !== null && (
+                        <FormattedMessage id={lastCheckCorrect ? 'feedbackCorrect' : 'feedbackIncorrect'} />
+                    )}
+                </span>
+                {isGameStarted && !isGenerating && isComplete && (
+                    <GameResults
+                        verdict={<FormattedMessage id="gameCrossWordComplete" />}
+                        items={Object.entries(selectedWords)
+                            .sort(([, a], [, b]) => a.number - b.number)
+                            .map(([word, data]) => ({
+                                correct: true,
+                                content: `${data.number}. ${word.toUpperCase()} — ${data.displayDefinition}`,
+                            }))}
+                        onPlayAgain={handleGameStartClick}
+                    />
+                )}
+            </div>
             {isGameStarted ? (
                 isGenerating ? (
                     <div className="crossword-loading">
                         <div className="spinner" />
                         <p><FormattedMessage id="gameCrossWordGenerating" /></p>
                     </div>
+                ) : loadError ? (
+                    <p className="load-error">
+                        <FormattedMessage id="gameLoadError" />
+                    </p>
                 ) :
-                <>
-                {isComplete && (
-                    <div className="crossword-complete-message">
-                        <FormattedMessage id="gameCrossWordComplete" />
-                    </div>
-                )}
                 <div className="crossword-container">
                     <div className="crossword-sidebar">
                         <ul>
                             {Object.entries(selectedWords).map(([word, data]) => (
                                 <li key={word} className={completedWords.has(word) ? 'completed' : ''}>
-                                    <span style={{ backgroundColor: data.color }}></span>
+                                    <span
+                                        className="crossword-clue-number"
+                                        style={{ backgroundColor: data.color, color: data.textColor }}
+                                    >
+                                        {data.number}
+                                    </span>
                                     {data.displayDefinition}
                                 </li>
                             ))}
@@ -140,6 +179,7 @@ const UI: FC<CrossWordPuzzleUIProps> = ({
                                         ) : (
                                             <input
                                                 type="text"
+                                                aria-label={cellLabel(cell)}
                                                 maxLength={1}
                                                 disabled={isComplete || !!cell.isLocked}
                                                 onKeyDown={(e) => { if (/\d/.test(e.key)) e.preventDefault(); }}
@@ -164,12 +204,21 @@ const UI: FC<CrossWordPuzzleUIProps> = ({
                                     ) : (
                                         ''
                                     )}
+                                    {cell.startNumbers && (
+                                        <span className="crossword-cell-number" aria-hidden="true">
+                                            {cell.startNumbers.join('/')}
+                                        </span>
+                                    )}
+                                    {!cell.isHint && (cell.isCorrect || cell.isWrong) && (
+                                        <span className="crossword-cell-mark" aria-hidden="true">
+                                            {cell.isCorrect ? '✓' : '✗'}
+                                        </span>
+                                    )}
                                 </div>
                             )),
                         )}
                     </div>
                 </div>
-                </>
             ) : (
                 <GameRules {...gameConfig.gameRules} />
             )}

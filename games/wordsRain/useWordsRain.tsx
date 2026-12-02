@@ -41,6 +41,11 @@ const useWordsRain = () => {
     const [isFreezing, setIsFreezing] = useState<boolean>(false);
     const [isLevelUp, setIsLevelUp] = useState<boolean>(false);
     const [heartsFlash, setHeartsFlash] = useState<boolean>(false);
+    // A game has ended since the last start: the results show until the next one.
+    const [gameEnded, setGameEnded] = useState<boolean>(false);
+    // Seconds the last game lasted, kept before `resetBoard` zeroes the timer.
+    const [survivedSeconds, setSurvivedSeconds] = useState<number>(0);
+    const [lastClick, setLastClick] = useState<{ word: string; correct: boolean } | null>(null);
     // Incremented at each game end: the fetch effect then draws the next game's batch.
     const [round, setRound] = useState(0);
 
@@ -106,6 +111,8 @@ const useWordsRain = () => {
 
     const triggerGameOver = useCallback(() => {
         setGameStarted(false);
+        setGameEnded(true);
+        setSurvivedSeconds(timerRef.current);
         setIsFreezing(true);
         if (freezeTimerRef.current) clearTimeout(freezeTimerRef.current);
         freezeTimerRef.current = setTimeout(() => {
@@ -156,6 +163,8 @@ const useWordsRain = () => {
         setIncorrectWords([]);
         setShowButton(false);
         setGameStarted(true);
+        setGameEnded(false);
+        setLastClick(null);
         timerRef.current = 0;
         clickedKeysRef.current = new Set();
     };
@@ -163,6 +172,7 @@ const useWordsRain = () => {
     const handleWordClick = (key: number, word: RainWordItem): void => {
         if (clickedKeysRef.current.has(key)) return;
         clickedKeysRef.current.add(key);
+        setLastClick({ word: word.word, correct: word.correct === 'ok' });
 
         if (word?.correct === 'ko') {
             triggerHeartsFlash();
@@ -347,6 +357,9 @@ const useWordsRain = () => {
         isLoading: isLoadingWords,
         showButton,
         gameStarted,
+        gameEnded,
+        survivedSeconds,
+        lastClick,
         isFreezing,
         isLevelUp,
         heartsFlash,

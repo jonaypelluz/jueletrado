@@ -61,6 +61,18 @@
         cursor: default;
         transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 
+        // The ✓/✗ sits as a corner badge: the control is too tight for it inline.
+        position: relative;
+
+        .feedback-mark {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1;
+        }
+
         &.vowel {
             cursor: pointer;
             border-color: vars.$main-color;

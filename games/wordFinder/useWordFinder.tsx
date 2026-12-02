@@ -21,6 +21,8 @@ const useWordFinder = () => {
     const [word, setWord] = useState<string | undefined>();
     const [letters, setLetters] = useState<string[]>([]);
     const [foundWords, setFoundWords] = useState<{ word: string; found: boolean }[]>([]);
+    // True only once a game ends on its own (time up or out of words): gates the results.
+    const [gameEnded, setGameEnded] = useState<boolean>(false);
 
     const [enteredLetters, setEnteredLetters] = useState<string[]>([]);
     const [isWordComplete, setIsWordComplete] = useState<boolean>(false);
@@ -36,6 +38,7 @@ const useWordFinder = () => {
     const stopGame = (): void => {
         if (!playingRef.current) return;
         playingRef.current = false;
+        setGameEnded(false);
         setCountdown(0);
         setWord(undefined);
         setLetters([]);
@@ -43,10 +46,17 @@ const useWordFinder = () => {
         setAttempts([]);
     };
 
-    /** Ends a running game (time up or out of words) and draws the next game's batch. */
-    const endGame = (): void => {
+    /**
+     * Ends a running game (time up or out of words) and draws the next game's batch.
+     * `unfinishedWord`: the word still on screen when time ran out, recorded as not found.
+     */
+    const endGame = (unfinishedWord?: string): void => {
         if (!playingRef.current) return;
+        if (unfinishedWord) {
+            setFoundWords((prevFoundWords) => [...prevFoundWords, { word: unfinishedWord, found: false }]);
+        }
         stopGame();
+        setGameEnded(true);
         setIsLoadingWords(true);
         setRound((prev) => prev + 1);
     };
@@ -157,6 +167,7 @@ const useWordFinder = () => {
 
     const handleGameStartClick = (): void => {
         playingRef.current = true;
+        setGameEnded(false);
         // No words left (an empty batch): draw a new one instead of starting a game without a word.
         if (words.length === 0) {
             endGame();
@@ -201,7 +212,7 @@ const useWordFinder = () => {
                 setCountdown((prevCountdown: number) => prevCountdown - 1);
             }, 1000);
         } else if (countdown === 0) {
-            endGame();
+            endGame(word);
         }
 
         return () => clearInterval(interval);
@@ -259,6 +270,7 @@ const useWordFinder = () => {
         inputRefs,
         isWordComplete,
         foundWords,
+        gameEnded,
         attempts,
         countdown,
         getClassForLetter,

@@ -3,6 +3,8 @@
 import React from 'react';
 import { FormattedMessage } from 'react-intl';
 import { GameConfig } from '@models/types';
+import FeedbackMark, { useFeedbackLabel } from '@components/FeedbackMark';
+import GameResults from '@components/GameResults';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import '@styles/Buttons.scss';
@@ -43,6 +45,8 @@ const UI: React.FC<SpellTowerUIProps> = ({
     handleGameStartClick,
     handleWordClick,
 }) => {
+    const feedbackLabel = useFeedbackLabel();
+    const mistakes = incorrectAnswers.length;
     return (
         <>
             <Hero
@@ -80,47 +84,65 @@ const UI: React.FC<SpellTowerUIProps> = ({
                         <div className="spell-tower-game">
                             <div className="spell-tower-game-inner">
                                 <div className="spell-tower-variations">
-                                    {gameStarted ? (
+                                    {gameStarted &&
                                         randomizedVariations.map((variation, index) => {
                                             let className = 'variation-btn';
+                                            let result: boolean | null = null;
                                             if (pendingResult !== null) {
-                                                if (index === pendingResult.correctIndex) className += ' correct-answer';
-                                                else if (index === pendingResult.clickedIndex) className += ' incorrect-answer';
+                                                if (index === pendingResult.correctIndex) result = true;
+                                                else if (index === pendingResult.clickedIndex) result = false;
                                             }
+                                            if (result !== null) className += result ? ' correct-answer' : ' incorrect-answer';
                                             return (
                                                 <button
                                                     key={index}
                                                     className={className}
                                                     disabled={pendingResult !== null}
+                                                    aria-label={result === null ? undefined : feedbackLabel(variation, result)}
                                                     onClick={() => handleWordClick(index)}
                                                 >
                                                     {variation}
+                                                    {result !== null && <FeedbackMark correct={result} />}
                                                 </button>
                                             );
-                                        })
-                                    ) : (
-                                        <div className="results-wrapper">
-                                            {error && (
-                                                <p className="load-error">{error.message}</p>
-                                            )}
-                                            {incorrectAnswers.length > 0 && (
-                                                <div>
-                                                    <em className="results-title">
-                                                        <FormattedMessage id="incorrectWords" />
-                                                    </em>
-                                                    <strong className="results-title text-danger">
-                                                        {incorrectAnswers.length}
-                                                    </strong>
-                                                </div>
-                                            )}
-                                            {incorrectAnswers.map(([wrong, correct]: [string, string], index: number) => (
-                                                <div key={index}>
-                                                    <span className="results-ko text-danger">{wrong}</span>
-                                                    {' → '}
-                                                    <strong className="results-ok text-success">{correct}</strong>
-                                                </div>
-                                            ))}
-                                        </div>
+                                        })}
+                                </div>
+                                <div aria-live="polite">
+                                    {!gameStarted && error && <p className="load-error">{error.message}</p>}
+                                    {!gameStarted && hasBeenPlayed && (
+                                        <GameResults
+                                            verdict={
+                                                mistakes === 0 ? (
+                                                    <FormattedMessage id="gameAccentResultPerfect" />
+                                                ) : mistakes < 5 ? (
+                                                    <FormattedMessage id="gameAccentResultFew" values={{ count: mistakes }} />
+                                                ) : (
+                                                    <FormattedMessage id="gameAccentResultMany" />
+                                                )
+                                            }
+                                            listTitle={
+                                                mistakes > 0 && (
+                                                    <>
+                                                        <em className="results-title">
+                                                            <FormattedMessage id="incorrectWords" />
+                                                        </em>
+                                                        <strong className="results-title text-danger">{mistakes}</strong>
+                                                    </>
+                                                )
+                                            }
+                                            items={incorrectAnswers.map(([wrong, correct]) => ({
+                                                correct: false,
+                                                content: (
+                                                    <>
+                                                        <span className="results-ko text-danger">{wrong}</span>
+                                                        {' → '}
+                                                        <strong className="results-ok text-success">{correct}</strong>
+                                                    </>
+                                                ),
+                                            }))}
+                                            onPlayAgain={handleGameStartClick}
+                                            isLoading={isLoading || !showButton}
+                                        />
                                     )}
                                 </div>
                             </div>
@@ -128,7 +150,7 @@ const UI: React.FC<SpellTowerUIProps> = ({
                     </div>
                     <div className="spell-tower-col-aside">
                         <div className="spell-tower-wrapper">
-                            <div className="spell-tower-top">{correctAnswers}</div>
+                            <div className="spell-tower-top" aria-live="polite">{correctAnswers}</div>
                             <div className="spell-tower-wrapper-inner">
                                 <div className="spell-tower">
                                     {Array.from({ length: correctAnswers }, (_, index) => (
