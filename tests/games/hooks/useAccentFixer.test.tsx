@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { getFullWordSet, getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
@@ -101,6 +101,94 @@ describe('useAccentFixer', () => {
         expect(challenges.filter((c) => c.accentIndex === -1)).toHaveLength(2);
     });
 
+    test('beginner draws again until most of the 10 challenges carry a tilde', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        // Like the real beginner pool: only 2-3 accented words per batch of 30.
+        const batch = (n: number) => {
+            const accented = Array.from({ length: n % 2 ? 2 : 3 }, (_, i) => `pálato${n}${i}`);
+            const unaccented = Array.from({ length: 30 - accented.length }, (_, i) => `mesita${n}${i}`);
+            return [...accented, ...unaccented];
+        };
+        const batches = [0, 1, 2, 3, 4].map(batch);
+        let draw = 0;
+        mockGetSessionWords.mockImplementation(() => Promise.resolve(batches[draw++] ?? []));
+
+        const { result } = renderHook(() => useAccentFixer());
+
+        await act(async () => {
+            await result.current.handleGameStartClick();
+        });
+
+        const challenges = result.current.challenges!;
+        expect(challenges).toHaveLength(10);
+        expect(challenges.filter((c) => c.accentIndex !== -1).length).toBeGreaterThanOrEqual(7);
+    });
+
+    test('a level change while Play is loading discards the old level words and brings Play back', async () => {
+        const context = makeContext({ gameLevel: 'beginner' });
+        mockUseWordsContext.mockImplementation(() => context);
+        let resolveOld: (words: string[]) => void = () => {};
+        mockGetSessionWords.mockImplementation(() => new Promise<string[]>((resolve) => { resolveOld = resolve; }));
+
+        const { result, rerender } = renderHook(() => useAccentFixer());
+
+        let oldLoad: Promise<void> = Promise.resolve();
+        act(() => { oldLoad = result.current.handleGameStartClick(); });
+        await waitFor(() => expect(mockGetSessionWords).toHaveBeenCalledTimes(1));
+
+        context.gameLevel = 'intermediate';
+        rerender();
+        await act(async () => {
+            resolveOld(MIXED_POOL);
+            await oldLoad;
+        });
+
+        expect(result.current.gameStarted).toBe(false);
+        expect(result.current.challenges).toBeNull();
+        expect(result.current.showButton).toBe(true);
+        expect(result.current.isLoading).toBe(false);
+    });
+
+    test('a level change while Play is loading never starts a game with the old level words', async () => {
+        const context = makeContext({ gameLevel: 'beginner' });
+        mockUseWordsContext.mockImplementation(() => context);
+        const pending: Record<string, (words: string[]) => void> = {};
+        // The first draw of each level waits to be resolved by hand; later draws are empty.
+        mockGetSessionWords.mockImplementation((_key, _size, query: { level: string }) =>
+            pending[query.level]
+                ? Promise.resolve([])
+                : new Promise<string[]>((resolve) => { pending[query.level] = resolve; }),
+        );
+
+        const { result, rerender } = renderHook(() => useAccentFixer());
+
+        let oldLoad: Promise<void> = Promise.resolve();
+        act(() => { oldLoad = result.current.handleGameStartClick(); });
+        await waitFor(() => expect(pending.beginner).toBeDefined());
+
+        context.gameLevel = 'intermediate';
+        rerender();
+        let newLoad: Promise<void> = Promise.resolve();
+        act(() => { newLoad = result.current.handleGameStartClick(); });
+        await waitFor(() => expect(pending.intermediate).toBeDefined());
+
+        // The old level's batch arrives while the new load is running: it is discarded and leaves that load alone.
+        await act(async () => {
+            pending.beginner(MIXED_POOL);
+            await oldLoad;
+        });
+        expect(result.current.gameStarted).toBe(false);
+        expect(result.current.challenges).toBeNull();
+        expect(result.current.isLoading).toBe(true);
+
+        await act(async () => {
+            pending.intermediate(UNACCENTED_WORDS);
+            await newLoad;
+        });
+        expect(result.current.gameStarted).toBe(true);
+        result.current.challenges!.forEach((c) => expect(UNACCENTED_WORDS).toContain(c.original));
+    });
+
     test('correct vowel click increments score', async () => {
         mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
         mockGetSessionWords.mockResolvedValue(MIXED_POOL);
@@ -143,7 +231,8 @@ describe('useAccentFixer', () => {
         });
 
         expect(result.current.correctAnswers).toBe(0);
-        expect(result.current.incorrectAnswers).toEqual([[challenge!.displayed, challenge!.original]]);
+        // Math.random 0.5 keeps the order: the first challenge is «canción» and its first wrong vowel is index 1.
+        expect(result.current.incorrectAnswers).toEqual([['cáncion', 'canción']]);
     });
 
     test('"no accent" click is correct when the word has no tilde', async () => {
