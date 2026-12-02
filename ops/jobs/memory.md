@@ -337,3 +337,35 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/75
 - Residual: las palabras sacadas y no usadas se pierden (como antes); una partida de accentFixer principiante
   puede gastar ~90–120 palabras del pool. wordsRain no sobremuestrea: un lote entero sin faltas daría error
   (improbable con 50). El tope de 10 tiradas no tiene test.
+
+## JUE-0022 — SEO: palabras clave, metadatos y tarjetas por página, HTML estático más ligero (done 2026-12-02)
+PR: https://github.com/jonaypelluz/jueletrado/pull/79 · Informe: [spikes/JUE-0022.md](spikes/JUE-0022.md)
+- Línea base reproducible en `ops/jobs/spikes/JUE-0022/`:
+  - `measure_html.py out --md` → `html-weight.md`: peso del HTML, RSC inline y texto/HTML por página;
+  - `run_lighthouse.sh` + `summarize_lighthouse.py` → `lighthouse.md`: móvil, 6 páginas, mediana de 3 pasadas;
+  - `audit_competitors.py` → `competitors.md`: 16 sitios;
+  - `serp.md`: 12 búsquedas con WebSearch (EE. UU.); no hay volúmenes de búsqueda.
+- Hallazgos clave:
+  - las 36 páginas (y la 404) comparten `<title>` y descripción;
+  - `DocumentHeadSync` pisa la descripción tras hidratar;
+  - `/en/` no se puede descubrir: sin enlace `<a>`, sin sitemap ni `hreflang`, y `lang="es"`;
+  - el RSC inline es plantilla del framework (~2 KB gzip): no compensa recortarlo;
+  - el peso real está en las imágenes PNG (LCP de 7–15 s) y en el catálogo `Games.ts` del bundle común.
+- Prototipo en `prototype/`, probado con `output: 'export'`: `page.tsx` de servidor con `metadata` y el juego como
+  componente cliente, más `app/sitemap.ts` y `app/robots.ts` con `force-static`.
+- 7 jobs propuestos (borradores en el informe), en orden 1 → 2 → 3 → (4, 5, 6) → 7:
+  - 1: metadatos por página;
+  - 2: sitemap, robots y enlaces es↔en;
+  - 3: textos «Sobre este juego» y enlaces internos;
+  - 4: imágenes OG y ligeras;
+  - 5: sacar el catálogo de juegos del JS común;
+  - 6: JSON-LD;
+  - 7: Search Console y volver a medir.
+- Quedan de la 3.ª revisión (tope de rondas), para el owner:
+  - el job 5 debe cubrir también `components/Games.tsx` → `createAllGamesConfig`, que lleva el catálogo
+    entero a home, `/juegos/` y `/en/games/`;
+  - la cita `app/layout.tsx:24` debe ser `:23`;
+  - el rango de texto/HTML de los juegos es 8–12 %, no 9–12 %;
+  - el cuerpo del PR dice 39 páginas; son 36.
+- Preguntas abiertas: alta en Search Console, «Wordle» en Buscador de palabras, el slug `deletreo`, las
+  `/en/spelling-rules/*` huérfanas y el DNS de `www`.
