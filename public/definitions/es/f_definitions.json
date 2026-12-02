@@ -11725,7 +11725,7 @@
                 "number": "2",
                 "type": "nombre",
                 "definition": "Persona que hace algo.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "3",
@@ -11779,19 +11779,19 @@
                 "number": "8",
                 "type": "nombre",
                 "definition": "Capataz o persona que administra bienes ajenos.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "9",
                 "type": "nombre",
-                "definition": "Persona que comercia por cuenta ajena.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Representantes de los diferentes órganos de dirección de una empresa o de una institución."
             },
             {
                 "number": "10",
                 "type": "nombre",
-                "type_extra": "sin verificar",
-                "definition": "Representantes de los diferentes órganos de dirección de una empresa o de una institución."
+                "definition": "Persona que comercia por cuenta ajena.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -11934,7 +11934,7 @@
                 "number": "16",
                 "type": "nombre",
                 "definition": "Criado doméstico.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -12081,7 +12081,7 @@
                 "number": "10",
                 "type": "nombre",
                 "definition": "he (‖ para señalar o mostrar).",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -12127,7 +12127,7 @@
                 "number": "3",
                 "type": "nombre",
                 "definition": "festivo.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -12273,7 +12273,7 @@
                 "number": "7",
                 "type": "nombre",
                 "definition": "Mujer del fiscal.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -12488,14 +12488,8 @@
             {
                 "number": "14",
                 "type": "nombre",
-                "definition": "Bebida enfriada con nieve o hielo, pero líquida.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "15",
-                "type": "nombre",
                 "definition": "cerveza.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -12504,10 +12498,16 @@
                 ]
             },
             {
+                "number": "15",
+                "type": "nombre",
+                "definition": "Bebida enfriada con nieve o hielo, pero líquida.",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "16",
                 "type": "nombre",
                 "definition": "frío moderado.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },

@@ -86,16 +86,18 @@ const UI: React.FC<WordBuilderUIProps> = ({
                                         {letter.toUpperCase()}
                                     </span>
                                 ))}
-                                {words && <span className="total-words">{words.length}</span>}
+                                {words && <span className="total-words" aria-live="polite">{words.length}</span>}
                             </div>
                         </div>
                         <div className="word-builder-col-right">
                             <div className={`word-builder-temporary-word${isInvalidWord ? ' word-builder-invalid' : ''}`}>
-                                {isInvalidWord && (
-                                    <p className="word-builder-invalid-msg">
-                                        <FormattedMessage id="gameWordBuilderInvalid" />
-                                    </p>
-                                )}
+                                <div aria-live="polite">
+                                    {isInvalidWord && (
+                                        <p className="word-builder-invalid-msg">
+                                            <FormattedMessage id="gameWordBuilderInvalid" />
+                                        </p>
+                                    )}
+                                </div>
                                 {tempWord && (
                                     <>
                                         <span>{tempWord.toUpperCase()}</span>

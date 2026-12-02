@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { FormattedMessage } from 'react-intl';
 import { GameConfig, QuizDefinition } from '@models/types';
+import GameResults from '@components/GameResults';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import WiktionaryCredit from '@components/WiktionaryCredit';
@@ -24,6 +25,7 @@ type DefinitionMasterUIProps = {
     quizWord: string;
     quizWords: QuizDefinition[][];
     quizScore: number;
+    quizResults: { word: string; correct: boolean }[];
     currentQuizIndex: number;
     selectedAnswers: SelectedAnswersType;
     showWiktionaryCredit?: boolean;
@@ -47,6 +49,7 @@ const UI: React.FC<DefinitionMasterUIProps> = ({
     quizWord,
     quizWords,
     quizScore,
+    quizResults,
     currentQuizIndex,
     selectedAnswers,
     showWiktionaryCredit = false,
@@ -96,19 +99,7 @@ const UI: React.FC<DefinitionMasterUIProps> = ({
                 <div className="definition-master-inner">
                     {isGameStarted ? (
                         <>
-                            {isQuizFinished ? (
-                                <div className="definition-master-summary">
-                                    <h2>
-                                        <FormattedMessage
-                                            id="gameQuizFinishedScore"
-                                            values={{ score: quizScore, total: quizWords.length }}
-                                        />
-                                    </h2>
-                                    <button className="btn-primary game-btn" onClick={handleResetLetterClick}>
-                                        <FormattedMessage id="gameQuizWordChoose" />
-                                    </button>
-                                </div>
-                            ) : (
+                            {!isQuizFinished && (
                                 <>
                                     {loadError && (
                                         <p className="load-error">
@@ -167,6 +158,21 @@ const UI: React.FC<DefinitionMasterUIProps> = ({
                                     )}
                                 </>
                             )}
+                            <div aria-live="polite">
+                                {isQuizFinished && (
+                                    <GameResults
+                                        verdict={
+                                            <FormattedMessage
+                                                id="gameQuizFinishedScore"
+                                                values={{ score: quizScore, total: quizWords.length }}
+                                            />
+                                        }
+                                        items={quizResults.map((result) => ({ correct: result.correct, content: result.word }))}
+                                        onPlayAgain={handleResetLetterClick}
+                                        isLoading={isLoadingLetter}
+                                    />
+                                )}
+                            </div>
                         </>
                     ) : (
                         <GameRules {...gameConfig.gameRules} />

@@ -131,17 +131,19 @@ const UI: React.FC<SpellingBeeUIProps> = ({
                         <FormattedMessage id="gameCheckWord" />
                     </button>
                 </form>
-                {feedback && (
-                    <p className={`spelling-bee-feedback spelling-bee-feedback--${feedback.kind}`}>
-                        <FormattedMessage
-                            id={FEEDBACK_MESSAGE_IDS[feedback.kind]}
-                            values={{
-                                points: feedback.kind === 'correct' ? feedback.points : undefined,
-                                word: feedback.kind === 'revealed' ? feedback.word : undefined,
-                            }}
-                        />
-                    </p>
-                )}
+                <div aria-live="polite">
+                    {feedback && (
+                        <p className={`spelling-bee-feedback spelling-bee-feedback--${feedback.kind}`}>
+                            <FormattedMessage
+                                id={FEEDBACK_MESSAGE_IDS[feedback.kind]}
+                                values={{
+                                    points: feedback.kind === 'correct' ? feedback.points : undefined,
+                                    word: feedback.kind === 'revealed' ? feedback.word : undefined,
+                                }}
+                            />
+                        </p>
+                    )}
+                </div>
                 {isRoundOver && (
                     <button className="btn-primary next-btn" onClick={handleNextClick}>
                         <FormattedMessage id="gameQuizWordNextWord" />
@@ -172,18 +174,7 @@ const UI: React.FC<SpellingBeeUIProps> = ({
                 </div>
             );
         }
-        if (isFinished) {
-            return (
-                <div className="spelling-bee-summary">
-                    <h2>
-                        <FormattedMessage id="gameSpellingBeeFinalScore" values={{ score, total: maxScore }} />
-                    </h2>
-                    <button className="btn-primary game-btn" onClick={handlePlayAgainClick}>
-                        <FormattedMessage id="gameSpellingBeePlayAgain" />
-                    </button>
-                </div>
-            );
-        }
+        if (isFinished) return null;
         return round ? renderRound(round) : null;
     };
 
@@ -205,6 +196,18 @@ const UI: React.FC<SpellingBeeUIProps> = ({
             <div className="spelling-bee-wrapper">
                 <div className="spelling-bee-inner">
                     {isGameStarted ? renderGame() : <GameRules {...gameConfig.gameRules} />}
+                    <div aria-live="polite">
+                        {isGameStarted && !isLoadingLetter && !loadError && isFinished && (
+                            <div className="spelling-bee-summary">
+                                <h2>
+                                    <FormattedMessage id="gameSpellingBeeFinalScore" values={{ score, total: maxScore }} />
+                                </h2>
+                                <button className="btn-primary game-btn" onClick={handlePlayAgainClick}>
+                                    <FormattedMessage id="gameSpellingBeePlayAgain" />
+                                </button>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </>

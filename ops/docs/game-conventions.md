@@ -126,6 +126,8 @@ implicit minimum; `exclude` rejects records whose flag is 1; `minSyllables` need
   only when the filtered pool is empty, and saves back only in-window words.
   Spell tower, words rain and word finder draw a new batch at each game end and on a level or locale change
   (which also ends a running game); words rain shuffles each batch (`utils/Shuffle.ts`).
+  Spell tower and accent fixer draw repeatedly per game (up to 10 draws, `utils/SessionDraw.ts`) until the
+  round target; words rain drops words without a misspelling.
   `getSessionWords(StorageService.WORDS_FINDER, 10, { locale, level, count: 60, minLen: 3, maxLen: 4 }, setError, 20)`
 - `getWordRecords(words, locale)` → `WordRecord[]` in input order, unknown words dropped — for filters on
   record fields after a draw (syllableSplitter re-applies `SYLLABLE_QUERY` + `isPlayable`).
@@ -222,6 +224,9 @@ The definitions/words data behind `WordsService` is produced by the pipeline in 
 - `Hero` (`@components/Hero`) — game header: `image`, `title`, plus children.
 - `GameRules` (`@components/GameRules`) — renders `gameConfig.gameRules` before the game starts.
 - `WiktionaryCredit` (`@components/WiktionaryCredit`) — the CC BY-SA 4.0 §3(a) credit line ("Definiciones de Wikcionario, CC BY-SA 4.0", key `wiktionaryCredit`, linking to es.wiktionary.org and the licence). A game that shows definition text renders it under the definitions while at least one shown definition comes from an entry with `source: 'wiktionary'` (definitionMaster `showWiktionaryCredit`, crossWordPuzzle `showWiktionaryCredit`, spellingBee `clue.source`).
+- `GameResults` (`@components/GameResults`) — shared end screen: `verdict` (rendered as `h2.results-verdict`), optional `listTitle`, `items` (`{ correct, content }`, each shown with a ✓/✗ `FeedbackMark`; the list renders even when empty), a «Jugar otra vez» / «Play again» button (`gamePlayAgain`) calling `onPlayAgain`, disabled by `isLoading`, and an optional root `className`. Used by spellTower, wordsRain, wordFinder, definitionMaster and crossWordPuzzle; show it only after a game has ended, never before the first one.
+- `FeedbackMark` (`@components/FeedbackMark`) — non-colour hit/miss feedback: an `aria-hidden` ✓/✗ plus visually-hidden ", correcto/incorrecto" (`feedbackCorrect`/`feedbackIncorrect`), placed after the text it marks. A control that shows it also gets `aria-label={useFeedbackLabel()(text, correct)}` ("gato, correcto"); a colour class alone never signals a hit or a miss.
+- Live regions: score and result go inside an `aria-live="polite"` element that is mounted before its content changes (an always-mounted wrapper that the results render into, or the score element itself). `GameResults` has no `aria-live` of its own (nested live regions announce twice). Countdown timers are not live.
 - Start-button / countdown / stats overlay: copy from `games/spellTower/UI.tsx` and `games/wordFinder/UI.tsx`.
 
 ## Test conventions

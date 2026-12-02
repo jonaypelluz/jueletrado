@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, useIntl } from 'react-intl';
 import { GameConfig } from '@models/types';
 import { LetterChallenge } from '@utils/LetterMatchProcessor';
+import FeedbackMark, { useFeedbackLabel } from '@components/FeedbackMark';
 import GameRules from '@components/GameRules';
 import Hero from '@components/Hero';
 import Spinner from '@components/Spinner';
@@ -51,7 +52,10 @@ const UI: React.FC<LetterMatcherUIProps> = ({
     handleGameStartClick,
     handleOptionClick,
 }) => {
+    const intl = useIntl();
+    const feedbackLabel = useFeedbackLabel();
     const challenge = challenges?.[currentIndex] ?? null;
+    const isPlaying = gameStarted && challenge !== null;
 
     const gapClassName = (() => {
         let className = 'letter-matcher-gap';
@@ -90,77 +94,94 @@ const UI: React.FC<LetterMatcherUIProps> = ({
                         <GameRules {...gameConfig.gameRules} />
                     ) : isLoading ? (
                         <Spinner label={<FormattedMessage id="gameLoading" />} />
-                    ) : gameStarted && challenge ? (
-                        <div className="letter-matcher-play">
-                            <div className="letter-matcher-score">{correctAnswers}</div>
-                            <p className="letter-matcher-word">
-                                <span>{challenge.prefix}</span>
-                                <span className={gapClassName}>
-                                    {pendingResult === null
-                                        ? '＿'
-                                        : pendingResult.clickedOption}
-                                </span>
-                                <span>{challenge.suffix}</span>
-                            </p>
-                            <div className="letter-matcher-options">
-                                {challenge.options.map((option, index) => {
-                                    let className = 'btn-default letter-matcher-option';
-                                    if (pendingResult !== null) {
-                                        if (option === challenge.gapAnswer) className += ' correct';
-                                        else if (option === pendingResult.clickedOption) className += ' incorrect';
-                                    }
-                                    return (
-                                        <button
-                                            key={index}
-                                            className={className}
-                                            disabled={pendingResult !== null}
-                                            onClick={() => handleOptionClick(option)}
-                                        >
-                                            {optionLabel(option)}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
                     ) : (
-                        <div className="results-wrapper">
-                            {error && <p className="load-error">{error.message}</p>}
-                            {incorrectAnswers.length === 0 ? (
-                                <p className="results-verdict results-verdict--perfect">
-                                    <FormattedMessage id="gameAccentResultPerfect" />
-                                </p>
-                            ) : incorrectAnswers.length < 5 ? (
-                                <p className="results-verdict results-verdict--few">
-                                    <FormattedMessage
-                                        id="gameAccentResultFew"
-                                        values={{ count: incorrectAnswers.length }}
-                                    />
-                                </p>
-                            ) : (
-                                <p className="results-verdict results-verdict--many">
-                                    <FormattedMessage id="gameAccentResultMany" />
-                                </p>
-                            )}
-                            {incorrectAnswers.length > 0 && (
-                                <>
-                                    <div>
-                                        <em className="results-title">
-                                            <FormattedMessage id="incorrectWords" />
-                                        </em>
-                                        <strong className="results-title text-danger">
-                                            {incorrectAnswers.length}
-                                        </strong>
+                        <>
+                            {isPlaying && (
+                                <div className="letter-matcher-play">
+                                    <div className="letter-matcher-score" aria-live="polite">{correctAnswers}</div>
+                                    <p className="letter-matcher-word">
+                                        <span>{challenge.prefix}</span>
+                                        <span className={gapClassName}>
+                                            {pendingResult === null ? (
+                                                '＿'
+                                            ) : (
+                                                <>
+                                                    {pendingResult.clickedOption}
+                                                    <FeedbackMark correct={pendingResult.correct} />
+                                                </>
+                                            )}
+                                        </span>
+                                        <span>{challenge.suffix}</span>
+                                    </p>
+                                    <div className="letter-matcher-options">
+                                        {challenge.options.map((option, index) => {
+                                            let className = 'btn-default letter-matcher-option';
+                                            let result: boolean | null = null;
+                                            if (pendingResult !== null) {
+                                                if (option === challenge.gapAnswer) result = true;
+                                                else if (option === pendingResult.clickedOption) result = false;
+                                            }
+                                            if (result !== null) className += result ? ' correct' : ' incorrect';
+                                            const name = option === '' ? intl.formatMessage({ id: 'gameLetterNothing' }) : option;
+                                            return (
+                                                <button
+                                                    key={index}
+                                                    className={className}
+                                                    disabled={pendingResult !== null}
+                                                    aria-label={result === null ? undefined : feedbackLabel(name, result)}
+                                                    onClick={() => handleOptionClick(option)}
+                                                >
+                                                    {optionLabel(option)}
+                                                    {result !== null && <FeedbackMark correct={result} />}
+                                                </button>
+                                            );
+                                        })}
                                     </div>
-                                    {incorrectAnswers.map(([chosen, correctWord], index) => (
-                                        <div key={index}>
-                                            <span className="results-ko text-danger">{chosen}</span>
-                                            {' → '}
-                                            <strong className="results-ok text-success">{correctWord}</strong>
-                                        </div>
-                                    ))}
-                                </>
+                                </div>
                             )}
-                        </div>
+                            <div aria-live="polite">
+                                {!isPlaying && (
+                                    <div className="results-wrapper">
+                                        {error && <p className="load-error">{error.message}</p>}
+                                        {incorrectAnswers.length === 0 ? (
+                                            <p className="results-verdict results-verdict--perfect">
+                                                <FormattedMessage id="gameAccentResultPerfect" />
+                                            </p>
+                                        ) : incorrectAnswers.length < 5 ? (
+                                            <p className="results-verdict results-verdict--few">
+                                                <FormattedMessage
+                                                    id="gameAccentResultFew"
+                                                    values={{ count: incorrectAnswers.length }}
+                                                />
+                                            </p>
+                                        ) : (
+                                            <p className="results-verdict results-verdict--many">
+                                                <FormattedMessage id="gameAccentResultMany" />
+                                            </p>
+                                        )}
+                                        {incorrectAnswers.length > 0 && (
+                                            <>
+                                                <div>
+                                                    <em className="results-title">
+                                                        <FormattedMessage id="incorrectWords" />
+                                                    </em>
+                                                    <strong className="results-title text-danger">
+                                                        {incorrectAnswers.length}
+                                                    </strong>
+                                                </div>
+                                                {incorrectAnswers.map(([chosen, correctWord], index) => (
+                                                    <div key={index}>
+                                                        <span className="results-ko text-danger">{chosen}</span>
+                                                        {' → '}
+                                                        <strong className="results-ok text-success">{correctWord}</strong>
+                                                    </div>
+                                                ))}
+                                            </>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </>
                     )}
                 </div>
             </div>

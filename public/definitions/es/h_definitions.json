@@ -16166,7 +16166,7 @@
                 "number": "17",
                 "type": "verbo",
                 "definition": "Tener una relación sentimental de noviazgo con otra persona.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "18",
@@ -16242,12 +16242,6 @@
             {
                 "number": "4",
                 "type": "verbo",
-                "definition": "poseer (‖ tener en su poder).",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "5",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "ocurrir (‖ acaecer).",
                 "definition_extra": [
@@ -16258,13 +16252,13 @@
                 ]
             },
             {
-                "number": "6",
+                "number": "5",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Celebrarse, efectuarse."
             },
             {
-                "number": "7",
+                "number": "6",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ser necesario o conveniente aquello que expresa una cláusula posterior introducida por que.",
@@ -16276,13 +16270,13 @@
                 ]
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Estar realmente en alguna parte."
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hallarse o existir real o figuradamente.",
@@ -16294,19 +16288,19 @@
                 ]
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Denota la culminación o cumplimiento de la medida expresada."
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Portarse, proceder bien o mal."
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Hacienda, caudal, conjunto de bienes y derechos pertenecientes a una persona natural o jurídica.",
@@ -16318,7 +16312,7 @@
                 ]
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Cantidad que se devenga periódicamente en retribución de servicios personales.",
@@ -16330,7 +16324,7 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Cualidades positivas o méritos que se consideran en alguien o algo, en oposición a las malas cualidades o desventajas.",
@@ -16342,7 +16336,7 @@
                 ]
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Parte, de las dos en que se divide una cuenta corriente, en la cual se anotan las sumas que se acreditan o abonan al titular.",
@@ -16352,6 +16346,12 @@
                         "content": "debe."
                     }
                 ]
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "poseer (‖ tener en su poder).",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -16681,41 +16681,35 @@
             {
                 "number": "46",
                 "type": "verbo",
-                "definition": "Dicho de una persona: Fingirse lo que no es.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Crecer, aumentarse, adelantarse para llegar al estado de perfección que cada cosa ha de tener."
             },
             {
                 "number": "47",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Crecer, aumentarse, adelantarse para llegar al estado de perfección que cada cosa ha de tener."
+                "definition": "Volverse, transformarse."
             },
             {
                 "number": "48",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Volverse, transformarse."
+                "definition": "Adquirir un grado o una profesión, o abrazar un credo, una ideología, una corriente artística, etc."
             },
             {
                 "number": "49",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Adquirir un grado o una profesión, o abrazar un credo, una ideología, una corriente artística, etc."
+                "definition": "Alardear de la cualidad que expresa el adjetivo con artículo determinado al que precede."
             },
             {
                 "number": "50",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Alardear de la cualidad que expresa el adjetivo con artículo determinado al que precede."
-            },
-            {
-                "number": "51",
-                "type": "verbo",
-                "type_extra": "sin verificar",
                 "definition": "Hallarse, existir, estar situado."
             },
             {
-                "number": "52",
+                "number": "51",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "apartarse (‖ retirarse).",
@@ -16727,34 +16721,40 @@
                 ]
             },
             {
-                "number": "53",
+                "number": "52",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Obtener, apoderarse de algo."
             },
             {
-                "number": "54",
+                "number": "53",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dominar, controlar."
             },
             {
-                "number": "55",
+                "number": "54",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una cosa: Parecerle otra a alguien."
             },
             {
-                "number": "56",
+                "number": "55",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Llegar un determinado momento o pasar el que era oportuno para algo."
             },
             {
-                "number": "57",
+                "number": "56",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ir a parar, resultar, ocurrir, llegar a ser, implicando a veces la inexistencia actual de la persona o cosa a que se refiere la pregunta."
+            },
+            {
+                "number": "57",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Fingirse lo que no es.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -17084,41 +17084,35 @@
             {
                 "number": "46",
                 "type": "verbo",
-                "definition": "Dicho de una persona: Fingirse lo que no es.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Crecer, aumentarse, adelantarse para llegar al estado de perfección que cada cosa ha de tener."
             },
             {
                 "number": "47",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Crecer, aumentarse, adelantarse para llegar al estado de perfección que cada cosa ha de tener."
+                "definition": "Volverse, transformarse."
             },
             {
                 "number": "48",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Volverse, transformarse."
+                "definition": "Adquirir un grado o una profesión, o abrazar un credo, una ideología, una corriente artística, etc."
             },
             {
                 "number": "49",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Adquirir un grado o una profesión, o abrazar un credo, una ideología, una corriente artística, etc."
+                "definition": "Alardear de la cualidad que expresa el adjetivo con artículo determinado al que precede."
             },
             {
                 "number": "50",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Alardear de la cualidad que expresa el adjetivo con artículo determinado al que precede."
-            },
-            {
-                "number": "51",
-                "type": "verbo",
-                "type_extra": "sin verificar",
                 "definition": "Hallarse, existir, estar situado."
             },
             {
-                "number": "52",
+                "number": "51",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "apartarse (‖ retirarse).",
@@ -17130,34 +17124,40 @@
                 ]
             },
             {
-                "number": "53",
+                "number": "52",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Obtener, apoderarse de algo."
             },
             {
-                "number": "54",
+                "number": "53",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dominar, controlar."
             },
             {
-                "number": "55",
+                "number": "54",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una cosa: Parecerle otra a alguien."
             },
             {
-                "number": "56",
+                "number": "55",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Llegar un determinado momento o pasar el que era oportuno para algo."
             },
             {
-                "number": "57",
+                "number": "56",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ir a parar, resultar, ocurrir, llegar a ser, implicando a veces la inexistencia actual de la persona o cosa a que se refiere la pregunta."
+            },
+            {
+                "number": "57",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Fingirse lo que no es.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -17487,41 +17487,35 @@
             {
                 "number": "46",
                 "type": "verbo",
-                "definition": "Dicho de una persona: Fingirse lo que no es.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Crecer, aumentarse, adelantarse para llegar al estado de perfección que cada cosa ha de tener."
             },
             {
                 "number": "47",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Crecer, aumentarse, adelantarse para llegar al estado de perfección que cada cosa ha de tener."
+                "definition": "Volverse, transformarse."
             },
             {
                 "number": "48",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Volverse, transformarse."
+                "definition": "Adquirir un grado o una profesión, o abrazar un credo, una ideología, una corriente artística, etc."
             },
             {
                 "number": "49",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Adquirir un grado o una profesión, o abrazar un credo, una ideología, una corriente artística, etc."
+                "definition": "Alardear de la cualidad que expresa el adjetivo con artículo determinado al que precede."
             },
             {
                 "number": "50",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Alardear de la cualidad que expresa el adjetivo con artículo determinado al que precede."
-            },
-            {
-                "number": "51",
-                "type": "verbo",
-                "type_extra": "sin verificar",
                 "definition": "Hallarse, existir, estar situado."
             },
             {
-                "number": "52",
+                "number": "51",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "apartarse (‖ retirarse).",
@@ -17533,34 +17527,40 @@
                 ]
             },
             {
-                "number": "53",
+                "number": "52",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Obtener, apoderarse de algo."
             },
             {
-                "number": "54",
+                "number": "53",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dominar, controlar."
             },
             {
-                "number": "55",
+                "number": "54",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una cosa: Parecerle otra a alguien."
             },
             {
-                "number": "56",
+                "number": "55",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Llegar un determinado momento o pasar el que era oportuno para algo."
             },
             {
-                "number": "57",
+                "number": "56",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ir a parar, resultar, ocurrir, llegar a ser, implicando a veces la inexistencia actual de la persona o cosa a que se refiere la pregunta."
+            },
+            {
+                "number": "57",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Fingirse lo que no es.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -17655,13 +17655,13 @@
                 "number": "9",
                 "type": "nombre",
                 "definition": "Heredad, patrimonio.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "10",
                 "type": "nombre",
                 "definition": "Usufructo de las rentas de alguna villa o castillo realengos, concedido por el rey a un caballero.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -17684,7 +17684,7 @@
                 "number": "2",
                 "type": "adjetivo",
                 "definition": "Muy feo.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -17700,7 +17700,7 @@
                 "number": "3",
                 "type": "adjetivo",
                 "definition": "Muy intenso o acentuado.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -17712,7 +17712,7 @@
                 "number": "4",
                 "type": "adjetivo",
                 "definition": "Muy malo, pésimo.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Antónimos",
@@ -17747,13 +17747,13 @@
                 "number": "3",
                 "type": "nombre",
                 "definition": "Afable y caritativo con los huéspedes.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "4",
                 "type": "adjetivo",
                 "definition": "Perteneciente o relativo al buen hospedaje.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },

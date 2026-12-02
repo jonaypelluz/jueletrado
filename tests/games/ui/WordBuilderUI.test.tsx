@@ -38,7 +38,7 @@ describe('WordBuilder UI', () => {
         jest.clearAllMocks();
     });
 
-    test('Play button becomes clickable once words load and starting the game renders the letter tiles', async () => {
+    test('Play button becomes clickable once words load and starting the game renders the letter tiles with a live words counter', async () => {
         render(
             <IntlProvider locale="es" messages={{}} onError={() => {}}>
                 <WordBuilderGame />
@@ -55,5 +55,6 @@ describe('WordBuilder UI', () => {
         await waitFor(() => {
             expect(document.querySelectorAll('.letter-tile')).toHaveLength(6);
         });
+        expect(document.querySelector('.total-words')!.closest('[aria-live="polite"]')).not.toBeNull();
     });
 });

@@ -14222,12 +14222,6 @@
             {
                 "number": "8",
                 "type": "adjetivo",
-                "definition": "Que sabe latín.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "adjetivo",
                 "type_extra": "sin verificar",
                 "definition": "latinoamericano.",
                 "definition_extra": [
@@ -14238,10 +14232,16 @@
                 ]
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "adjetivo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Que es de origen latinoamericano o hispánico y vive en los Estados Unidos de América."
+            },
+            {
+                "number": "10",
+                "type": "adjetivo",
+                "definition": "Que sabe latín.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -14351,7 +14351,7 @@
                 "number": "8",
                 "type": "verbo",
                 "definition": "Dicho de un profesor: Enseñar o explicar a sus oyentes alguna materia sobre un texto.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -14406,7 +14406,7 @@
                 "number": "4",
                 "type": "adjetivo",
                 "definition": "Leal o formal en su comportamiento.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -14459,7 +14459,7 @@
                 "number": "6",
                 "type": "nombre",
                 "definition": "puma.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -14671,7 +14671,7 @@
                 "number": "3",
                 "type": "nombre",
                 "definition": "Hombre afeminado, que presume de guapo.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -15021,7 +15021,7 @@
                 "number": "2",
                 "type": "verbo",
                 "definition": "Gozar o disfrutar algo.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "3",
@@ -15180,7 +15180,7 @@
                 "number": "13",
                 "type": "verbo",
                 "definition": "Dicho del viento: Cambiar de dirección hacia la parte que se expresa.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },

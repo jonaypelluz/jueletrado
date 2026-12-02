@@ -281,3 +281,59 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/78 · Informe: [spikes/JUE-00
   - en JUE-0019, `levelCounts.ts` lee el mismo conjunto de letras por nivel que los juegos.
 - Preguntas abiertas del informe: principiante 3000 o 5000; wordBuilder acepta o no palabras válidas fuera
   del nivel; los tiempos son valores de partida, a ajustar jugando.
+
+## JUE-0016 — Feedback accesible, pantalla de resultados común y móvil (done 2026-12-01)
+PR: https://github.com/jonaypelluz/jueletrado/pull/77
+- `components/FeedbackMark.tsx` (✓/✗ `aria-hidden` + texto oculto «, correcto/incorrecto»; `useFeedbackLabel()`
+  para el `aria-label` de controles) y `components/GameResults.tsx` (veredicto `h2`, lista ✓/✗, «Jugar otra vez»;
+  sin `aria-live` propio). Regla: cada juego tiene un wrapper `aria-live="polite"` siempre montado donde se pintan
+  los resultados (documentado en `ops/docs/game-conventions.md`).
+- GameResults solo en spellTower, wordsRain, wordFinder, definitionMaster y crossWordPuzzle; los otros 6 juegos
+  solo recibieron `aria-live`. Resultados solo tras terminar partida (flags `gameEnded` en wordsRain y wordFinder;
+  wordFinder registra la palabra en pantalla como fallada al acabarse el tiempo). wordsRain ya muestra el tiempo
+  aguantado (resuelve el residual de memory).
+- Crucigrama: pistas numeradas en orden `placed`, número en la celda inicial («1/2» si dos palabras empiezan en
+  la misma), `aria-label` «Pista N, letra M» por celda, estado incorrecto en React (`isWrong`), paleta
+  `CLUE_COLORS` en `config.ts` con color de texto AA (test de contraste), `gameLoadError` siempre que no se
+  construye crucigrama. `yarn smoke:mobile` escribe en dos celdas y comprueba que número y marca quedan dentro.
+- Residual: no probado con lector de pantalla real; cosmético para revisar: la ✓ del crucigrama queda pegada a la
+  letra a 375 px, en las listas de resultados la ✗ va tras la palabra correcta, spellTower da veredicto «perfecto»
+  a una ronda sin respuestas. Aplazado: resaltar la pista nueva de spellingBee tras un fallo (confirmar con el owner).
+
+
+## JUE-0015 — Definiciones: datos es (etiquetas inglesas, letras jugables) (done 2026-12-01)
+PR: https://github.com/jonaypelluz/jueletrado/pull/76
+- Las etiquetas de categoría gramatical en inglés ya eran 0 tras JUE-0009 Fase 3. Quedaban 287 etiquetas de uso
+  en inglés en `type_extra` (`obsolete`/`colloquial`/`rare`, con `sin verificar`): pasan a `desusado`/`coloquial`/
+  `poco usado`, y `sin verificar` se mantiene. `mamba` cambia `Reptile` → `Reptil`.
+- Efecto en D9: ahora esas acepciones `desusado` van al final. Se reordenan 54 palabras; la acepción 1 cambia solo
+  en `actor` («autor.» → «Demandante o acusador.»; el owner confirma) y `acostado` (mejora).
+- k/w: entradas RAE para 74 claves k/w (`crawlRAE.ts` → `crawl:merge --replace`). 64 eran Wiktionary y 10 son
+  nuevas. definitionMaster es: k 67/26/17 (P/I/A), w 17/6/5.
+- Residual:
+  - **Para código:** w en intermedio (6) y avanzado (5) no llega a 10 palabras: el DLE tiene pocos lemas con w.
+    Hay ≥ 5 opciones, pero el quiz es corto. Se puede deshabilitar esa combinación.
+  - w listadas sin crawl RAE: `wasabi` (está en RAE), `wafle`, `wakame`, `won`, `warrant`, `wolof`, `watio`.
+  - Se dejan fuera:
+    - `kaki`: solo «V. caqui.».
+    - `kerosén`: RAE da solo «queroseno.»; se queda Wiktionary.
+    - `walkie-talkie`: clave con guion.
+    - `wólfram`: RAE da solo «wolframio.».
+  - No están en RAE: koljós, kópek, kumis, kuna, kwanza, wáter, wu, wapití. `wélter` está en RAE, pero sin acepciones.
+  - Las etiquetas temáticas de Wiktionary (préstamos: `Machine learning`, `Freestyle`, `Skinhead`, `incel`)
+    quedan como están.
+  - Cuota de rae-api: 100 peticiones/día.
+
+## JUE-0013 — Sin rondas gratis ni proporciones rotas (spellTower, wordsRain, accentFixer) (done 2026-12-01)
+PR: https://github.com/jonaypelluz/jueletrado/pull/75
+- `utils/SessionDraw.ts`: `getPlayableOptions` (una palabra sin falta posible es `null`) y `drawUntil` (repite
+  `getSessionWords` con los mismos argumentos hasta el objetivo, un lote vacío, un lote solo de palabras ya vistas
+  o 10 tiradas; sin repetir palabras en la partida). spellTower llega a 15 palabras jugables; accentFixer a ≥ 8
+  con tilde y ≥ 10 retos; wordsRain solo filtra (50 palabras bastan).
+- accentFixer descarta una carga de Play superada por un cambio de nivel/idioma o por otro Play (`scopeRef` +
+  `loadIdRef`); el resultado muestra la vocal marcada («brázo → brazo», `accentVowelAt`).
+- `getSessionWords`: una sola recarga en segundo plano por pool a la vez (antes, tiradas seguidas añadían la
+  misma recarga varias veces).
+- Residual: las palabras sacadas y no usadas se pierden (como antes); una partida de accentFixer principiante
+  puede gastar ~90–120 palabras del pool. wordsRain no sobremuestrea: un lote entero sin faltas daría error
+  (improbable con 50). El tope de 10 tiradas no tiene test.

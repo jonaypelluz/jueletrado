@@ -126,16 +126,18 @@ const UI: React.FC<WordChainUIProps> = ({
                     <FormattedMessage id="gameWordChainSubmit" />
                 </button>
             </form>
-            {rejection && (
-                <p className="word-chain-rejection">
-                    <FormattedMessage id={REJECTION_MESSAGE_IDS[rejection]} values={{ letter: requiredLetter }} />
+            <div aria-live="polite">
+                {rejection && (
+                    <p className="word-chain-rejection">
+                        <FormattedMessage id={REJECTION_MESSAGE_IDS[rejection]} values={{ letter: requiredLetter }} />
+                    </p>
+                )}
+                <p className="word-chain-stats">
+                    <FormattedMessage id="gameWordChainScore" values={{ score }} />
+                    {' · '}
+                    <FormattedMessage id="gameWordChainBest" values={{ best }} />
                 </p>
-            )}
-            <p className="word-chain-stats">
-                <FormattedMessage id="gameWordChainScore" values={{ score }} />
-                {' · '}
-                <FormattedMessage id="gameWordChainBest" values={{ best }} />
-            </p>
+            </div>
         </div>
     );
 
@@ -184,8 +186,7 @@ const UI: React.FC<WordChainUIProps> = ({
             );
         }
         if (!hasBeenPlayed || !gameLevel) return <GameRules {...gameConfig.gameRules} />;
-        if (gameStarted) return renderTurn();
-        return isGameOver ? renderSummary() : null;
+        return gameStarted ? renderTurn() : null;
     };
 
     return (
@@ -197,6 +198,9 @@ const UI: React.FC<WordChainUIProps> = ({
                 <div className="word-chain-inner">
                     {error && <p className="load-error">{error.message}</p>}
                     {renderBody()}
+                    <div aria-live="polite">
+                        {!loadError && hasBeenPlayed && gameLevel && !gameStarted && isGameOver && renderSummary()}
+                    </div>
                 </div>
             </div>
         </>

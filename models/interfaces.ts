@@ -21,6 +21,12 @@ export interface ICell {
     isCorrect: boolean;
     isHint?: boolean;
     isLocked?: boolean;
+    /** Clue number and 1-based letter position of every word crossing this cell. */
+    clues?: { clue: number; position: number }[];
+    /** Clue numbers of the words starting on this cell. */
+    startNumbers?: number[];
+    /** A wrong letter is typed in the cell. */
+    isWrong?: boolean;
 }
 
 export interface GamePreConfig extends Omit<

@@ -24,6 +24,8 @@ const useDefinitionMaster = () => {
     const [quizWords, setQuizWords] = useState<QuizDefinition[][]>([]);
     const [selectedAnswers, setSelectedAnswers] = useState<SelectedAnswersType>({});
     const [quizScore, setQuizScore] = useState<number>(0);
+    // The first answer to each quiz word, in quiz order, for the results list.
+    const [quizResults, setQuizResults] = useState<{ word: string; correct: boolean }[]>([]);
     const [wiktionaryWords, setWiktionaryWords] = useState<Set<string>>(new Set());
 
     const isLetterDisabled = (letter: string): boolean => {
@@ -74,6 +76,7 @@ const useDefinitionMaster = () => {
         setQuizWords([]);
         setSelectedAnswers({});
         setQuizScore(0);
+        setQuizResults([]);
         setLoadError(false);
     };
 
@@ -95,6 +98,9 @@ const useDefinitionMaster = () => {
 
     const handleQuizWordClick = (word: string | undefined, isCorrect: boolean) => {
         if (word === undefined) return;
+        setQuizResults((prev) =>
+            prev.length > currentQuizIndex ? prev : [...prev, { word: quizWord, correct: isCorrect }],
+        );
 
         if (isCorrect) {
             setQuizScore(prev => prev + 1);
@@ -163,6 +169,7 @@ const useDefinitionMaster = () => {
         quizWord,
         quizWords,
         quizScore,
+        quizResults,
         currentQuizIndex,
         selectedAnswers,
         handleLetterClick,

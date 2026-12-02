@@ -143,8 +143,9 @@ const EN_FORM_OF_RE = new RegExp(
     'i',
 );
 /**
- * D9: a sense with this usage label goes after the others. `poco usado`, a lone `desusada` and the legacy English
- * `obsolete`/`rare` are left out: they tag core senses too (alcalde, cierto, actor), so demoting them made sense 1 worse.
+ * D9: a sense with this usage label goes after the others. `poco usado` and a lone `desusada` are left out: they tag
+ * core senses too (alcalde, cierto). JUE-0015 translated the legacy English `obsolete` to `desusado`; demoting those
+ * changed sense 1 of only actor and acostado.
  */
 const SECONDARY_USAGE_RE = /\bdesusado\b/i;
 /** D9: an RAE letter-name sense (`Primera letra del abecedario español…`), secondary to a word's common meaning (a, o, y). */

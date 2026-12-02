@@ -3,6 +3,7 @@ import { getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
 import useWordsRain from '@games/wordsRain/useWordsRain';
+import WordGameProcessor from '@utils/WordGameProcessor';
 
 const mockGetSessionWords = getSessionWords as jest.Mock;
 
@@ -20,6 +21,7 @@ jest.mock('@utils/WordGameProcessor', () =>
 );
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
+const mockWordGameProcessor = WordGameProcessor as unknown as jest.Mock;
 
 const makeContext = (overrides: Partial<ReturnType<typeof useWordsContext>> = {}) => ({
     locale: 'es',
@@ -216,6 +218,27 @@ describe('useWordsRain', () => {
         secondGame.forEach((word) => expect(firstGame).not.toContain(word));
     });
 
+    test('a word without a misspelling never falls: every correct word that falls has a misspelling', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        mockWordGameProcessor.mockImplementationOnce(() => ({
+            processWord: (word: string) => (word.startsWith('solo') ? [word] : [word, word + 'x']),
+            processWordWithAccent: (word: string) => [word],
+        }));
+        serveBatches(['gato', 'solo1', 'perro', 'solo2', 'mesa', 'solo3']);
+
+        const { result } = renderHook(() => useWordsRain());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        jest.useFakeTimers();
+        const falling = playAndCollect(result);
+
+        expect(falling.length).toBeGreaterThan(0);
+        expect(falling.filter(({ correctWord }) => correctWord.startsWith('solo'))).toEqual([]);
+        const misspelled = new Set(falling.filter(({ correct }) => correct === 'ko').map(({ correctWord }) => correctWord));
+        falling
+            .filter(({ correct }) => correct === 'ok')
+            .forEach(({ word }) => expect(misspelled).toContain(word));
+    });
+
     test('a level change during a game ends it and the next game drops only the new level words', async () => {
         const setLoading = jest.fn();
         const context = makeContext({ gameLevel: 'beginner', setLoading });
@@ -239,5 +262,24 @@ describe('useWordsRain', () => {
 
         expect(falling.length).toBeGreaterThan(0);
         falling.forEach((word) => expect(SECOND_BATCH).toContain(word));
+    });
+
+    test('a game over keeps the seconds survived and flags the game as ended until the next start', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        serveBatches(FIRST_BATCH);
+        // Read loosely: a missing field fails the assertions, not the compile step.
+        type EndState = { gameEnded?: boolean; survivedSeconds?: number };
+        const { result } = renderHook(() => useWordsRain());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        jest.useFakeTimers();
+        playAndCollect(result, 30_000);
+
+        loseGame(result);
+
+        expect(result.current.timer).toBe(0);
+        expect((result.current as EndState).gameEnded).toBe(true);
+        expect((result.current as EndState).survivedSeconds).toBe(30);
+        act(() => { result.current.handleGameStartClick(); });
+        expect((result.current as EndState).gameEnded).toBe(false);
     });
 });

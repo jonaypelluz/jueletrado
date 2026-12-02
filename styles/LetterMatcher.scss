@@ -64,6 +64,18 @@
         color: vars.$main-color;
         background: #fff;
 
+        // The ✓/✗ sits as a corner badge: the control is too tight for it inline.
+        position: relative;
+
+        .feedback-mark {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1;
+        }
+
         &.correct {
             border-color: vars.$secondary-color-dark;
             color: vars.$secondary-color-dark;

@@ -28395,13 +28395,13 @@
                 "number": "46",
                 "type": "verbo",
                 "definition": "Accionar cualquier mecanismo u objeto.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "47",
                 "type": "verbo",
                 "definition": "Perseguir a alguien, acosarlo con furia o gritería.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "48",
@@ -28818,13 +28818,13 @@
                 "number": "46",
                 "type": "verbo",
                 "definition": "Accionar cualquier mecanismo u objeto.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "47",
                 "type": "verbo",
                 "definition": "Perseguir a alguien, acosarlo con furia o gritería.",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "48",
@@ -29277,29 +29277,23 @@
             {
                 "number": "17",
                 "type": "verbo",
-                "definition": "perdonar.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Interrumpir una acción."
             },
             {
                 "number": "18",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "Interrumpir una acción."
+                "definition": "como verbo auxiliar, unido a algunos participios pasivos, para explicar una precaución o provisión acerca de lo que el participio significa."
             },
             {
                 "number": "19",
                 "type": "verbo",
                 "type_extra": "sin verificar",
-                "definition": "como verbo auxiliar, unido a algunos participios pasivos, para explicar una precaución o provisión acerca de lo que el participio significa."
-            },
-            {
-                "number": "20",
-                "type": "verbo",
-                "type_extra": "sin verificar",
                 "definition": "como verbo auxiliar, unido a algunos infinitivos, para indicar el modo especial de suceder o ejecutarse lo que significa el verbo que se le une."
             },
             {
-                "number": "21",
+                "number": "20",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "entregarse (‖ ponerse en manos de alguien).",
@@ -29311,7 +29305,7 @@
                 ]
             },
             {
-                "number": "22",
+                "number": "21",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Abandonarse, descuidarse por desánimo o pereza.",
@@ -29325,6 +29319,12 @@
                         "content": "cuidarse."
                     }
                 ]
+            },
+            {
+                "number": "22",
+                "type": "verbo",
+                "definition": "perdonar.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -29376,7 +29376,7 @@
                 "number": "4",
                 "type": "verbo",
                 "definition": "desmandarse (‖ descomedirse).",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -29429,7 +29429,7 @@
                 "number": "4",
                 "type": "verbo",
                 "definition": "Dejar, abandonar la amistad.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -29790,7 +29790,7 @@
                 "number": "9",
                 "type": "nombre",
                 "definition": "Discurso o explicación pesada que se suele repetir con impertinencia.",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -29826,7 +29826,7 @@
                 "number": "13",
                 "type": "nombre",
                 "definition": "discoteca (‖ local público).",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -29936,19 +29936,19 @@
                 "number": "4",
                 "type": "nombre",
                 "definition": "Mujer del doctor.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "5",
                 "type": "nombre",
                 "definition": "Mujer del médico.",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "6",
                 "type": "nombre",
                 "definition": "Mujer que blasona de sabia y entendida.",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },

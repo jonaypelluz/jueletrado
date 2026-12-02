@@ -15,7 +15,8 @@
  * Two more screens: 'keyboard' (portrait, games with a text field): the on-screen keyboard approximated by halving the
  * viewport height with the field focused; the field, the game's timer and wordChain's breadcrumb and prompt must stay
  * in view, below the fixed header and uncovered. 'end' (timed games): the timers are sped up until the round ends; the end screen is audited like the
- * others, then its Play again button must start a new round.
+ * others, then its Play again button must start a new round. 'marks' (crossWordPuzzle, portrait): a letter is typed into the
+ * first two editable cells, then every clue number and ✓/✗ mark must lie inside its cell (and at least one mark must show).
  * Prints a PASS/FAIL line per locale × game × viewport × screen. Exits 1 on any FAIL, 2 without a build or Chromium.
  */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
@@ -85,7 +86,7 @@ const auditScreen = async (page, W, H, scope) =>
                 return false;
             };
             // Native controls plus the games' tappable spans (wordBuilder tiles, crossword hint cells).
-            const CONTROLS = 'button, a, input, select, textarea, [role=button], .letter-tile, .crossword-grid-item span';
+            const CONTROLS = 'button, a, input, select, textarea, [role=button], .letter-tile, .crossword-hint-cell';
             const roots = [...document.querySelectorAll(scope)];
             const controls = new Set();
             for (const root of roots) {
@@ -100,7 +101,7 @@ const auditScreen = async (page, W, H, scope) =>
                 const r = el.getBoundingClientRect();
                 const left = r.left + window.scrollX;
                 const right = r.right + window.scrollX;
-                const cell = el.matches('.crossword-grid-item input, .crossword-grid-item span');
+                const cell = el.matches('.crossword-grid-item input, .crossword-hint-cell');
                 const min = cell ? 24 : 44;
                 const exempt = !cell && el.tagName === 'A' && inProse(el);
                 if (left < -TOL || right > W + TOL) fails.push(fmt(el, r, 'out'));
@@ -156,6 +157,28 @@ const speedTimers = () => {
             intervals.delete(id);
         } else clearT(id);
     };
+};
+
+/**
+ * Crossword round screen: types a letter into the first two editable cells (each gets a ✓ or ✗), then checks every
+ * clue number and mark lies inside its cell. Returns the failures.
+ */
+const crosswordMarksScreen = async (page) => {
+    const inputs = (await page.$$('.crossword-grid-container input:not(:disabled)')).slice(0, 2);
+    for (const input of inputs) await input.type('a');
+    await sleep(300);
+    return page.evaluate(() => {
+        const TOL = 0.5;
+        const fails = [];
+        if (!document.querySelector('.crossword-cell-mark')) fails.push('.crossword-cell-mark[none after typing]');
+        for (const el of document.querySelectorAll('.crossword-cell-number, .crossword-cell-mark')) {
+            const r = el.getBoundingClientRect();
+            const c = el.closest('.crossword-grid-item').getBoundingClientRect();
+            const inside = r.left >= c.left - TOL && r.right <= c.right + TOL && r.top >= c.top - TOL && r.bottom <= c.bottom + TOL;
+            if (!inside) fails.push(`${el.className}[outside its cell](${Math.round(r.width)}x${Math.round(r.height)}@${Math.round(r.left)})`);
+        }
+        return fails;
+    });
 };
 
 /** The visible, enabled restart button of an end screen, or null. */
@@ -310,6 +333,10 @@ const runLocale = async (browserPath, base, locale, ids) => {
                     if (portrait) await shoot(page, `${locale}-${id}-${w}-${tag}.png`);
                     const keyboardFails = portrait && left ? await keyboardScreen(page, w, h) : null;
                     if (keyboardFails) report(id, [w, h], 'keyboard', keyboardFails);
+                    if (id === 'crossWordPuzzle' && portrait && left) {
+                        report(id, [w, h], 'marks', await crosswordMarksScreen(page));
+                        await shoot(page, `${locale}-${id}-${w}-marks-${tag}.png`);
+                    }
                     if (TIMED.has(id) && left) {
                         await page.evaluate((speed) => (window.__auditSpeed = speed), END_SPEED);
                         let again = null;

@@ -33596,7 +33596,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "beginner",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -33607,19 +33607,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "beginner",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "beginner"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -33632,53 +33625,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "beginner"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "beginner"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "beginner"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "beginner"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "beginner",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "beginner"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "beginner"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "beginner",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -33688,22 +33688,9 @@
             {
                 "number": "1",
                 "type": "nombre",
-                "definition": "autor.",
-                "level": "beginner",
-                "definition_extra": [
-                    {
-                        "type": "Sinónimos",
-                        "content": "participante."
-                    }
-                ],
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "2",
-                "type": "nombre",
                 "definition": "Demandante o acusador.",
                 "level": "beginner",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -33712,7 +33699,7 @@
                 ]
             },
             {
-                "number": "3",
+                "number": "2",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Participante en una acción o suceso.",
@@ -33723,6 +33710,19 @@
                         "content": "participante."
                     }
                 ]
+            },
+            {
+                "number": "3",
+                "type": "nombre",
+                "definition": "autor.",
+                "level": "beginner",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "participante."
+                    }
+                ],
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -33846,7 +33846,7 @@
                 "type": "nombre",
                 "definition": "kohl.",
                 "level": "beginner",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -34420,7 +34420,7 @@
                 "type": "verbo",
                 "definition": "Abrumar, agobiar, molestar.",
                 "level": "beginner",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "5",
@@ -34484,7 +34484,7 @@
                 "type": "adjetivo",
                 "definition": "Que tiene como base principal los animales.",
                 "level": "beginner",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "5",
@@ -34675,14 +34675,14 @@
                 "type": "nombre",
                 "definition": "Título honorífico de la persona lega que por derecho de sucesión poseía alguna abadía con frutos secularizados.",
                 "level": "intermediate",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "6",
                 "type": "nombre",
                 "definition": "Cura o beneficiado elegido por sus compañeros para presidirlos en cabildo durante cierto tiempo.",
                 "level": "intermediate",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "7",
@@ -34959,7 +34959,7 @@
                 "type": "nombre",
                 "definition": "Espacio desmontado, claro en un bosque.",
                 "level": "intermediate",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "6",
@@ -36254,7 +36254,7 @@
                 "type": "verbo",
                 "definition": "acaparar.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "7",
@@ -36334,7 +36334,7 @@
                 "type": "verbo",
                 "definition": "acaparar.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "7",
@@ -36415,7 +36415,7 @@
                 "type": "nombre",
                 "definition": "De manera copiosa o abundante.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -36490,7 +36490,7 @@
                 "type": "adjetivo",
                 "definition": "Abyecto, ruin, despreciable.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -36533,14 +36533,14 @@
                 "type": "nombre",
                 "definition": "Humillación, afrenta o bajeza.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "5",
                 "type": "nombre",
                 "definition": "Persona o cosa afrentosa.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -36712,7 +36712,7 @@
                 "type": "nombre",
                 "definition": "Franqueza, lisura en el trato y conversación.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -36936,7 +36936,7 @@
                 "type": "nombre",
                 "definition": "Propio de los antepasados, antiguo, tradicional.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -37088,7 +37088,7 @@
                         "content": "acreditar, garantizar, avalar, respaldar2."
                     }
                 ],
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "3",
@@ -37167,16 +37167,16 @@
             {
                 "number": "9",
                 "type": "verbo",
-                "definition": "Hacer bueno o útil algo, mejorarlo de condición o estado.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "Dicho del tiempo o del mar: Mejorar de estado, por ceder el viento o el oleaje. Era.",
+                "level": "advanced"
             },
             {
                 "number": "10",
                 "type": "verbo",
-                "type_extra": "sin verificar",
-                "definition": "Dicho del tiempo o del mar: Mejorar de estado, por ceder el viento o el oleaje. Era.",
-                "level": "advanced"
+                "definition": "Hacer bueno o útil algo, mejorarlo de condición o estado.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -37214,7 +37214,7 @@
                 "type": "nombre",
                 "definition": "Documento, resguardo o conjunto de entradas que acreditan el derecho que tiene a hacer uso de un servicio quien está abonado a él.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar",
+                "type_extra": "poco usado, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -37637,7 +37637,7 @@
                 "type": "verbo",
                 "definition": "Dicho de una empresa o de un proceso: Fracasar, malograrse.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "5",
@@ -37661,7 +37661,7 @@
                 "type": "verbo",
                 "definition": "Producir o echar de sí algo sumamente imperfecto, extraordinario, monstruoso o abominable.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -38036,14 +38036,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -38133,7 +38133,7 @@
                 "type": "verbo",
                 "definition": "Avergonzar, dejar muy corrido o resentido a alguien con acciones o palabras picantes.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             },
             {
                 "number": "9",
@@ -39020,14 +39020,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -39409,14 +39409,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -39798,14 +39798,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -40187,14 +40187,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -40576,14 +40576,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -40965,14 +40965,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -41354,14 +41354,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -41743,14 +41743,14 @@
                 "type": "verbo",
                 "definition": "Dicho de un caballo: Desviarse de la línea que seguía en la carrera.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "33",
                 "type": "verbo",
                 "definition": "Desistir de algo, volverse atrás, separarse de una compañía o negocio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "34",
@@ -42003,7 +42003,7 @@
                 "type": "verbo",
                 "definition": "sorber.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -42101,7 +42101,7 @@
                 "type": "verbo",
                 "definition": "sorber.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -42237,7 +42237,7 @@
                 "type": "verbo",
                 "definition": "sorber.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -42335,7 +42335,7 @@
                 "type": "verbo",
                 "definition": "sorber.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -42720,26 +42720,12 @@
             {
                 "number": "3",
                 "type": "verbo",
-                "definition": "Exponer, perder o tirar algo, especialmente el tiempo o el dinero malgastado, estimándolo en poco.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "4",
-                "type": "verbo",
-                "definition": "aborrecer (‖ tener aversión).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "5",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Fastidiarse, cansarse de algo.",
                 "level": "advanced"
             },
             {
-                "number": "6",
+                "number": "4",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Sufrir un estado de ánimo producido por falta de estímulos, diversiones o distracciones.",
@@ -42750,6 +42736,20 @@
                         "content": "divertirse, entretenerse."
                     }
                 ]
+            },
+            {
+                "number": "5",
+                "type": "verbo",
+                "definition": "Exponer, perder o tirar algo, especialmente el tiempo o el dinero malgastado, estimándolo en poco.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "6",
+                "type": "verbo",
+                "definition": "aborrecer (‖ tener aversión).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -42890,7 +42890,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -42901,19 +42901,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -42926,53 +42919,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -42984,7 +42984,7 @@
                 "type": "nombre",
                 "definition": "semen (‖ conjunto de espermatozoides).",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar",
+                "type_extra": "poco usado, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -42997,7 +42997,7 @@
                 "type": "nombre",
                 "definition": "orgasmo (‖ culminación del placer sexual).",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar",
+                "type_extra": "poco usado, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43065,7 +43065,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43076,19 +43076,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43101,53 +43094,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -43209,7 +43209,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43220,19 +43220,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43245,53 +43238,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -43353,7 +43353,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43364,19 +43364,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43389,53 +43382,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -43497,7 +43497,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43508,19 +43508,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43533,53 +43526,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -43641,7 +43641,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43652,19 +43652,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43677,53 +43670,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -43785,7 +43785,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43796,19 +43796,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43821,53 +43814,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -43929,7 +43929,7 @@
                 "type": "verbo",
                 "definition": "insultar (‖ ofender).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -43940,19 +43940,12 @@
             {
                 "number": "6",
                 "type": "verbo",
-                "definition": "Alcanzar, conseguir.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "7",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Rematar, terminar, finalizar.",
                 "level": "advanced"
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "morir (‖ llegar al término de la vida).",
@@ -43965,53 +43958,60 @@
                 ]
             },
             {
-                "number": "9",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Extinguirse, aniquilarse.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner fin, destruir, exterminar, aniquilar.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Haber ocurrido poco antes algo.",
                 "level": "advanced"
             },
             {
-                "number": "12",
+                "number": "11",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Lograr algo.",
                 "level": "advanced"
             },
             {
-                "number": "13",
+                "number": "12",
                 "type": "verbo",
                 "definition": "Alcanzar el orgasmo.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
-                "number": "14",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Hablar mal de alguien.",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Tener éxito en una empresa.",
                 "level": "advanced"
+            },
+            {
+                "number": "15",
+                "type": "verbo",
+                "definition": "Alcanzar, conseguir.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -44626,30 +44626,30 @@
             {
                 "number": "3",
                 "type": "verbo",
-                "definition": "Mirar con atención.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "sin verificar",
+                "definition": "recelarse.",
+                "level": "advanced"
             },
             {
                 "number": "4",
                 "type": "verbo",
-                "definition": "Considerar bien algo.",
+                "definition": "Mirar con atención.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "5",
                 "type": "verbo",
-                "definition": "Dicho de una cosa: Tener relación o correspondencia con otra.",
+                "definition": "Considerar bien algo.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             },
             {
                 "number": "6",
                 "type": "verbo",
-                "type_extra": "sin verificar",
-                "definition": "recelarse.",
-                "level": "advanced"
+                "definition": "Dicho de una cosa: Tener relación o correspondencia con otra.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -45067,7 +45067,7 @@
                 "type": "nombre",
                 "definition": "Lugar desde el cual se acecha.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -45143,7 +45143,7 @@
                 "type": "verbo",
                 "definition": "atolondrarse.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -45156,7 +45156,7 @@
                 "type": "verbo",
                 "definition": "Sobreexcitarse o ponerse nervioso.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             }
         ]
     },
@@ -45237,7 +45237,7 @@
                 "type": "nombre",
                 "definition": "Nervioso o excesivamente excitado.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -45261,7 +45261,7 @@
                 "type": "adjetivo",
                 "definition": "Medio ebrio.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             }
         ]
     },
@@ -45373,7 +45373,7 @@
                 "type": "verbo",
                 "definition": "atolondrarse.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -45386,7 +45386,7 @@
                 "type": "verbo",
                 "definition": "Sobreexcitarse o ponerse nervioso.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             }
         ]
     },
@@ -45721,7 +45721,7 @@
                 "type": "nombre",
                 "definition": "aceptación (‖ aprobación).",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -47456,20 +47456,6 @@
             {
                 "number": "11",
                 "type": "verbo",
-                "definition": "Hacer ilustre algo, esclarecerlo. Era.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "12",
-                "type": "verbo",
-                "definition": "Poner menos adusto el semblante.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "13",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho del día, del tiempo o del cielo: Quedar libre de nubes.",
                 "level": "advanced",
@@ -47485,14 +47471,14 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "12",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de la niebla: disiparse (‖ desvanecerse).",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Amanecer, clarear.",
@@ -47505,18 +47491,32 @@
                 ]
             },
             {
-                "number": "16",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Abrirse o declarar a alguien lo que se tenía en secreto.",
                 "level": "advanced"
             },
             {
-                "number": "17",
+                "number": "15",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de un líquido: Purificarse por sedimentación de las partículas sólidas que lleva en suspensión.",
                 "level": "advanced"
+            },
+            {
+                "number": "16",
+                "type": "verbo",
+                "definition": "Hacer ilustre algo, esclarecerlo. Era.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "17",
+                "type": "verbo",
+                "definition": "Poner menos adusto el semblante.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -47636,20 +47636,6 @@
             {
                 "number": "11",
                 "type": "verbo",
-                "definition": "Hacer ilustre algo, esclarecerlo. Era.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "12",
-                "type": "verbo",
-                "definition": "Poner menos adusto el semblante.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "13",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho del día, del tiempo o del cielo: Quedar libre de nubes.",
                 "level": "advanced",
@@ -47665,14 +47651,14 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "12",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de la niebla: disiparse (‖ desvanecerse).",
                 "level": "advanced"
             },
             {
-                "number": "15",
+                "number": "13",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Amanecer, clarear.",
@@ -47685,18 +47671,32 @@
                 ]
             },
             {
-                "number": "16",
+                "number": "14",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Abrirse o declarar a alguien lo que se tenía en secreto.",
                 "level": "advanced"
             },
             {
-                "number": "17",
+                "number": "15",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de un líquido: Purificarse por sedimentación de las partículas sólidas que lleva en suspensión.",
                 "level": "advanced"
+            },
+            {
+                "number": "16",
+                "type": "verbo",
+                "definition": "Hacer ilustre algo, esclarecerlo. Era.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "17",
+                "type": "verbo",
+                "definition": "Poner menos adusto el semblante.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -47814,44 +47814,44 @@
             {
                 "number": "7",
                 "type": "verbo",
-                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "8",
-                "type": "verbo",
-                "definition": "coger (‖ asir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Refugiarse, retirarse, tomar amparo.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Invocar para sí los beneficios y derechos que conceden una disposición legal, un reglamento, una costumbre, etc.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Valerse de algún pretexto para disfrazar o disimular algo.",
                 "level": "advanced"
             },
             {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "coger (‖ asir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "12",
                 "type": "verbo",
                 "definition": "Atenerse a la voluntad o dictamen de alguien.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -47986,44 +47986,44 @@
             {
                 "number": "7",
                 "type": "verbo",
-                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "8",
-                "type": "verbo",
-                "definition": "coger (‖ asir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Refugiarse, retirarse, tomar amparo.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Invocar para sí los beneficios y derechos que conceden una disposición legal, un reglamento, una costumbre, etc.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Valerse de algún pretexto para disfrazar o disimular algo.",
                 "level": "advanced"
             },
             {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "coger (‖ asir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "12",
                 "type": "verbo",
                 "definition": "Atenerse a la voluntad o dictamen de alguien.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -48123,44 +48123,44 @@
             {
                 "number": "7",
                 "type": "verbo",
-                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "8",
-                "type": "verbo",
-                "definition": "coger (‖ asir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Refugiarse, retirarse, tomar amparo.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Invocar para sí los beneficios y derechos que conceden una disposición legal, un reglamento, una costumbre, etc.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Valerse de algún pretexto para disfrazar o disimular algo.",
                 "level": "advanced"
             },
             {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "coger (‖ asir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "12",
                 "type": "verbo",
                 "definition": "Atenerse a la voluntad o dictamen de alguien.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -48260,44 +48260,44 @@
             {
                 "number": "7",
                 "type": "verbo",
-                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "8",
-                "type": "verbo",
-                "definition": "coger (‖ asir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Refugiarse, retirarse, tomar amparo.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Invocar para sí los beneficios y derechos que conceden una disposición legal, un reglamento, una costumbre, etc.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Valerse de algún pretexto para disfrazar o disimular algo.",
                 "level": "advanced"
             },
             {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "coger (‖ asir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "12",
                 "type": "verbo",
                 "definition": "Atenerse a la voluntad o dictamen de alguien.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -48415,44 +48415,44 @@
             {
                 "number": "7",
                 "type": "verbo",
-                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "8",
-                "type": "verbo",
-                "definition": "coger (‖ asir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Refugiarse, retirarse, tomar amparo.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Invocar para sí los beneficios y derechos que conceden una disposición legal, un reglamento, una costumbre, etc.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Valerse de algún pretexto para disfrazar o disimular algo.",
                 "level": "advanced"
             },
             {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "coger (‖ asir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "12",
                 "type": "verbo",
                 "definition": "Atenerse a la voluntad o dictamen de alguien.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -48552,44 +48552,44 @@
             {
                 "number": "7",
                 "type": "verbo",
-                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "8",
-                "type": "verbo",
-                "definition": "coger (‖ asir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Refugiarse, retirarse, tomar amparo.",
                 "level": "advanced"
             },
             {
-                "number": "10",
+                "number": "8",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Invocar para sí los beneficios y derechos que conceden una disposición legal, un reglamento, una costumbre, etc.",
                 "level": "advanced"
             },
             {
-                "number": "11",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Valerse de algún pretexto para disfrazar o disimular algo.",
                 "level": "advanced"
             },
             {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Dejar pastar ganado ajeno en una dehesa propia.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "coger (‖ asir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "12",
                 "type": "verbo",
                 "definition": "Atenerse a la voluntad o dictamen de alguien.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -48665,7 +48665,7 @@
                 "type": "verbo",
                 "definition": "Cometer yerros o malas acciones.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -48765,7 +48765,7 @@
                 "type": "verbo",
                 "definition": "Colocar a alguien en un cargo o un empleo, o concederle un beneficio, por influencia o amistad más que por méritos propios.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "10",
@@ -48874,7 +48874,7 @@
                 "type": "nombre",
                 "definition": "Persona que ha obtenido un cargo, empleo o beneficio por influencia o amistad más que por méritos propios.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             }
         ]
     },
@@ -48937,7 +48937,7 @@
                 "type": "nombre",
                 "definition": "Persona que ha obtenido un cargo, empleo o beneficio por influencia o amistad más que por méritos propios.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             }
         ]
     },
@@ -49037,7 +49037,7 @@
                 "type": "verbo",
                 "definition": "Colocar a alguien en un cargo o un empleo, o concederle un beneficio, por influencia o amistad más que por méritos propios.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "10",
@@ -49159,7 +49159,7 @@
                 "type": "nombre",
                 "definition": "Cargo, empleo o beneficio obtenidos por influencia o amistad más que por méritos propios.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -49272,7 +49272,7 @@
                 "type": "verbo",
                 "definition": "Colocar a alguien en un cargo o un empleo, o concederle un beneficio, por influencia o amistad más que por méritos propios.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar"
+                "type_extra": "coloquial, sin verificar"
             },
             {
                 "number": "10",
@@ -50370,7 +50370,7 @@
                 "type": "nombre",
                 "definition": "Dicho de una cara o de un rostro: Afligido o triste.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -50544,40 +50544,12 @@
             {
                 "number": "8",
                 "type": "verbo",
-                "definition": "Hacer a alguien volver a su juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "caer en la cuenta.",
                 "level": "advanced"
             },
             {
-                "number": "10",
-                "type": "verbo",
-                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "11",
-                "type": "verbo",
-                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "12",
-                "type": "verbo",
-                "definition": "despertar (‖ dejar de dormir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "13",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Recordar o tener en la memoria algo o a alguien.",
@@ -50594,11 +50566,39 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ponerse de acuerdo.",
                 "level": "advanced"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "Hacer a alguien volver a su juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "12",
+                "type": "verbo",
+                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "13",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "14",
+                "type": "verbo",
+                "definition": "despertar (‖ dejar de dormir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -50623,7 +50623,7 @@
                 "type": "adjetivo",
                 "definition": "Cuerdo, sensato, prudente.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar",
+                "type_extra": "poco usado, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -50727,40 +50727,12 @@
             {
                 "number": "8",
                 "type": "verbo",
-                "definition": "Hacer a alguien volver a su juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "caer en la cuenta.",
                 "level": "advanced"
             },
             {
-                "number": "10",
-                "type": "verbo",
-                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "11",
-                "type": "verbo",
-                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "12",
-                "type": "verbo",
-                "definition": "despertar (‖ dejar de dormir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "13",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Recordar o tener en la memoria algo o a alguien.",
@@ -50777,11 +50749,39 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ponerse de acuerdo.",
                 "level": "advanced"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "Hacer a alguien volver a su juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "12",
+                "type": "verbo",
+                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "13",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "14",
+                "type": "verbo",
+                "definition": "despertar (‖ dejar de dormir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -50846,40 +50846,12 @@
             {
                 "number": "8",
                 "type": "verbo",
-                "definition": "Hacer a alguien volver a su juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "caer en la cuenta.",
                 "level": "advanced"
             },
             {
-                "number": "10",
-                "type": "verbo",
-                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "11",
-                "type": "verbo",
-                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "12",
-                "type": "verbo",
-                "definition": "despertar (‖ dejar de dormir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "13",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Recordar o tener en la memoria algo o a alguien.",
@@ -50896,11 +50868,39 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ponerse de acuerdo.",
                 "level": "advanced"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "Hacer a alguien volver a su juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "12",
+                "type": "verbo",
+                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "13",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "14",
+                "type": "verbo",
+                "definition": "despertar (‖ dejar de dormir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -50925,7 +50925,7 @@
                 "type": "nombre",
                 "definition": "chuleta (‖ apunte para copiar en los exámenes).",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -51113,24 +51113,24 @@
         "definitions": [
             {
                 "number": "1",
-                "type": "nombre",
-                "definition": "Que tiene acostamiento2.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "2",
                 "type": "adjetivo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una pieza alargada: Que, en vez de hallarse en su posición propia, que es la vertical, está colocada horizontalmente.",
                 "level": "advanced"
             },
             {
+                "number": "2",
+                "type": "nombre",
+                "definition": "Que tiene acostamiento2.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
                 "number": "3",
                 "type": "adjetivo",
                 "definition": "allegado (‖ cercano en parentesco o amistad).",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -51164,13 +51164,6 @@
             {
                 "number": "3",
                 "type": "verbo",
-                "definition": "arrimar (‖ acercar). Era.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "4",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho principalmente de un edificio: ladearse (‖ inclinarse hacia un lado).",
                 "level": "advanced",
@@ -51182,14 +51175,14 @@
                 ]
             },
             {
-                "number": "5",
+                "number": "4",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una balanza: Pararse en posición en que el fiel no coincida con el punto o señal de equilibrio.",
                 "level": "advanced"
             },
             {
-                "number": "6",
+                "number": "5",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Llegar a la costa.",
@@ -51202,7 +51195,7 @@
                 ]
             },
             {
-                "number": "7",
+                "number": "6",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Mantener relación sexual con otra.",
@@ -51215,11 +51208,18 @@
                 ]
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "definition": "Adherirse, inclinarse.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
+            },
+            {
+                "number": "8",
+                "type": "verbo",
+                "definition": "arrimar (‖ acercar). Era.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -51464,13 +51464,6 @@
             {
                 "number": "9",
                 "type": "verbo",
-                "definition": "Ponerse de acuerdo, convenirse con alguien.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "10",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Poner cotas en los planos topográficos, de arquitectura, croquis, etc.",
                 "level": "advanced",
@@ -51480,6 +51473,13 @@
                         "content": "señalar, cotar."
                     }
                 ]
+            },
+            {
+                "number": "10",
+                "type": "verbo",
+                "definition": "Ponerse de acuerdo, convenirse con alguien.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -51727,7 +51727,7 @@
                 "type": "verbo",
                 "definition": "Atosigar, abrumar, acosar repetidamente a alguien.",
                 "level": "advanced",
-                "type_extra": "colloquial, sin verificar",
+                "type_extra": "coloquial, sin verificar",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -51851,7 +51851,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -51944,7 +51944,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -52055,7 +52055,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -52148,7 +52148,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -52241,7 +52241,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -52334,7 +52334,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -52427,7 +52427,7 @@
                 "type": "verbo",
                 "definition": "Digerir, absorber o asimilar algo que se ingiere.",
                 "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -53429,40 +53429,12 @@
             {
                 "number": "8",
                 "type": "verbo",
-                "definition": "Hacer a alguien volver a su juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "9",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "caer en la cuenta.",
                 "level": "advanced"
             },
             {
-                "number": "10",
-                "type": "verbo",
-                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "11",
-                "type": "verbo",
-                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "12",
-                "type": "verbo",
-                "definition": "despertar (‖ dejar de dormir).",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "13",
+                "number": "9",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Recordar o tener en la memoria algo o a alguien.",
@@ -53479,11 +53451,39 @@
                 ]
             },
             {
-                "number": "14",
+                "number": "10",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Ponerse de acuerdo.",
                 "level": "advanced"
+            },
+            {
+                "number": "11",
+                "type": "verbo",
+                "definition": "Hacer a alguien volver a su juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "12",
+                "type": "verbo",
+                "definition": "Dicho de una cosa: Concordar, conformar, convenir con otra.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "13",
+                "type": "verbo",
+                "definition": "Dicho de una persona: Volver en su acuerdo o juicio.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
+            },
+            {
+                "number": "14",
+                "type": "verbo",
+                "definition": "despertar (‖ dejar de dormir).",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -53517,13 +53517,6 @@
             {
                 "number": "3",
                 "type": "verbo",
-                "definition": "arrimar (‖ acercar). Era.",
-                "level": "advanced",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "4",
-                "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho principalmente de un edificio: ladearse (‖ inclinarse hacia un lado).",
                 "level": "advanced",
@@ -53535,14 +53528,14 @@
                 ]
             },
             {
-                "number": "5",
+                "number": "4",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una balanza: Pararse en posición en que el fiel no coincida con el punto o señal de equilibrio.",
                 "level": "advanced"
             },
             {
-                "number": "6",
+                "number": "5",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Llegar a la costa.",
@@ -53555,7 +53548,7 @@
                 ]
             },
             {
-                "number": "7",
+                "number": "6",
                 "type": "verbo",
                 "type_extra": "sin verificar",
                 "definition": "Dicho de una persona: Mantener relación sexual con otra.",
@@ -53568,11 +53561,18 @@
                 ]
             },
             {
-                "number": "8",
+                "number": "7",
                 "type": "verbo",
                 "definition": "Adherirse, inclinarse.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
+            },
+            {
+                "number": "8",
+                "type": "verbo",
+                "definition": "arrimar (‖ acercar). Era.",
+                "level": "advanced",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     },
@@ -53621,7 +53621,7 @@
                 "type": "verbo",
                 "definition": "Imputar algún delito o culpa.",
                 "level": "advanced",
-                "type_extra": "rare, sin verificar"
+                "type_extra": "poco usado, sin verificar"
             }
         ]
     },
@@ -53867,17 +53867,11 @@
             {
                 "number": "3",
                 "type": "nombre",
-                "definition": "Acto o hecho.",
-                "type_extra": "obsolete, sin verificar"
-            },
-            {
-                "number": "4",
-                "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "Documentos y escritos que recogen las actuaciones de un procedimiento judicial."
             },
             {
-                "number": "5",
+                "number": "4",
                 "type": "nombre",
                 "type_extra": "sin verificar",
                 "definition": "automóvil (‖ coche).",
@@ -53887,6 +53881,12 @@
                         "content": "automóvil, coche1, vehículo, turismo, utilitario, carro1."
                     }
                 ]
+            },
+            {
+                "number": "5",
+                "type": "nombre",
+                "definition": "Acto o hecho.",
+                "type_extra": "desusado, sin verificar"
             }
         ]
     }
