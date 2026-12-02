@@ -314,7 +314,10 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/76
 - Residual:
   - **Para código:** w en intermedio (6) y avanzado (5) no llega a 10 palabras: el DLE tiene pocos lemas con w.
     Hay ≥ 5 opciones, pero el quiz es corto. Se puede deshabilitar esa combinación.
-  - w listadas sin crawl RAE: `wasabi` (está en RAE), `wafle`, `wakame`, `won`, `warrant`, `wolof`, `watio`.
+  - w listadas sin crawl RAE: crawleadas el 2026-12-02 (owner). `wasabi`, `wakame` y `won` pasan a entrada RAE
+    (definitionMaster es w: intermedio 6 → 7, avanzado sigue en 5); `wafle`, `warrant`, `wolof` y `watio` no están
+    en la RAE y se quedan con Wiktionary. En el mismo crawl, `actor` recupera «Persona que interpreta un papel…»
+    como acepción 1.
   - Se dejan fuera:
     - `kaki`: solo «V. caqui.».
     - `kerosén`: RAE da solo «queroseno.»; se queda Wiktionary.
