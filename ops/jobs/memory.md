@@ -272,14 +272,12 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/78 · Informe: [spikes/JUE-00
   - spellingBee, definitionMaster y crossWordPuzzle: palabras de la banda del nivel (campo `wordLevel` que
     escribe el build); wordBuilder: diccionario acumulado ≤ 3000 / ≤ 30.000 / todas;
   - hecho = mediana de rango estrictamente creciente; mediana de longitud no decreciente.
-- Residual (quedó en el tope de 3 revisiones del PR; decide el owner):
-  - los pools de definiciones es de principiante/intermedio del informe cuentan entradas Wiktionary que solo
-    están en `*_definitions_advanced.json`, que solo se descarga en avanzado: intermedio servido ~6,0k (no
-    11.637), definitionMaster ≥ 2 acepciones ≤ 5.158, letras < 5 en intermedio `k w x`. Elegir: mantener la
-    separación principal/avanzado o hacerla seguir `wordLevel` (JUE-0019);
+- Hallazgos de la 3.ª revisión, resueltos antes del merge:
+  - la simulación cuenta una palabra que solo está en `*_definitions_advanced.json` solo en avanzado, como la
+    sirve el juego; se mantiene la separación principal/avanzado. Pools es 2460 / 5910 / 50.374,
+    definitionMaster ≥ 2 acepciones en intermedio 5145, letras < 5 en intermedio `k w x`;
   - `words:import-wiktionary` no nivela entradas por `LEVEL_BANDS` (todas `advanced`); solo decide qué palabras
-    nuevas sin lista entran en la lista avanzada. Corregir la nota de JUE-0018;
-  - en JUE-0019, `levelCounts.ts` debe leer el mismo conjunto de letras por nivel que los juegos (en j/k/l/x/z
-    sí tienen definiciones).
+    nuevas sin lista entran en la lista avanzada. Corregido en JUE-0018 y H7;
+  - en JUE-0019, `levelCounts.ts` lee el mismo conjunto de letras por nivel que los juegos.
 - Preguntas abiertas del informe: principiante 3000 o 5000; wordBuilder acepta o no palabras válidas fuera
   del nivel; los tiempos son valores de partida, a ajustar jugando.

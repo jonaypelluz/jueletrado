@@ -172,73 +172,73 @@ Unranked words by the source lists that contain them (today they stay in every o
 
 ## Definition games if the level is the band of the word (spellingBee, definitionMaster, crossWordPuzzle)
 
-Definition words ≥ 4 letters with at least one usable clue (`isUsableClue` on any sense): 64.493. A word not served in public/words takes its rank from the frequency list. `letters < 10` = first letters with fewer than 10 such words in the level (definitionMaster plays one letter per session, 10 words; < 5 cannot fill its 5 options).
+Definition words ≥ 4 letters with at least one usable clue (`isUsableClue` on any sense): 64.493. A word not served in public/words takes its rank from the frequency list. A word only in a `*_advanced.json` file counts at advanced only (the game fetches that file only there). `letters < 10` = first letters with fewer than 10 such words in the level (definitionMaster plays one letter per session, 10 words; < 5 cannot fill its 5 options).
 
 | bands (B / I) | level | words | median rank | median length | letters < 5 | letters < 10 |
 |---|---|---:|---:|---:|---|---|
-| 3000 / 10.000 | beginner | 2482 | 1547 | 7 | 5: k w x y z | 5: k w x y z |
-| 3000 / 10.000 | intermediate | 4878 | 6209 | 8 | 5: k w x y z | 5: k w x y z |
+| 3000 / 10.000 | beginner | 2460 | 1549 | 7 | 5: k w x y z | 5: k w x y z |
+| 3000 / 10.000 | intermediate | 4236 | 5980 | 8 | 5: k w x y z | 5: k w x y z |
 | 3000 / 10.000 | advanced | 57.133 | unranked | 9 | 0 | 0 |
-| 3000 / 20.000 | beginner | 2482 | 1547 | 7 | 5: k w x y z | 5: k w x y z |
-| 3000 / 20.000 | intermediate | 8807 | 9194 | 8 | 2: w x | 3: k w x |
+| 3000 / 20.000 | beginner | 2460 | 1549 | 7 | 5: k w x y z | 5: k w x y z |
+| 3000 / 20.000 | intermediate | 5680 | 7138 | 8 | 4: k w x y | 5: k w x y z |
 | 3000 / 20.000 | advanced | 53.204 | unranked | 9 | 0 | 0 |
-| 3000 / 30.000 | beginner | 2482 | 1547 | 7 | 5: k w x y z | 5: k w x y z |
-| 3000 / 30.000 | intermediate | 11.637 | 11.851 | 8 | 2: w x | 3: k w x |
+| 3000 / 30.000 | beginner | 2460 | 1549 | 7 | 5: k w x y z | 5: k w x y z |
+| 3000 / 30.000 | intermediate | 5910 | 7332 | 8 | 3: k w x | 4: k w x y |
 | 3000 / 30.000 | advanced | 50.374 | unranked | 9 | 0 | 0 |
-| 5000 / 20.000 | beginner | 4042 | 2448 | 7 | 5: k w x y z | 5: k w x y z |
-| 5000 / 20.000 | intermediate | 7247 | 10.570 | 8 | 3: k w x | 3: k w x |
+| 5000 / 20.000 | beginner | 3931 | 2408 | 7 | 5: k w x y z | 5: k w x y z |
+| 5000 / 20.000 | intermediate | 4209 | 8546 | 8 | 4: k w x y | 5: k w x y z |
 | 5000 / 20.000 | advanced | 53.204 | unranked | 9 | 0 | 0 |
-| 5000 / 30.000 | beginner | 4042 | 2448 | 7 | 5: k w x y z | 5: k w x y z |
-| 5000 / 30.000 | intermediate | 10.077 | 13.695 | 8 | 2: w x | 3: k w x |
+| 5000 / 30.000 | beginner | 3931 | 2408 | 7 | 5: k w x y z | 5: k w x y z |
+| 5000 / 30.000 | intermediate | 4439 | 8769 | 8 | 3: k w x | 4: k w x y |
 | 5000 / 30.000 | advanced | 50.374 | unranked | 9 | 0 | 0 |
-| 5000 / 50.000 | beginner | 4042 | 2448 | 7 | 5: k w x y z | 5: k w x y z |
-| 5000 / 50.000 | intermediate | 14.550 | 20.102 | 8 | 2: w x | 2: w x |
+| 5000 / 50.000 | beginner | 3931 | 2408 | 7 | 5: k w x y z | 5: k w x y z |
+| 5000 / 50.000 | intermediate | 4576 | 8905 | 8 | 3: k w x | 3: k w x |
 | 5000 / 50.000 | advanced | 45.901 | unranked | 9 | 0 | 0 |
 
 definitionMaster with its senses minimum (`MIN_DEFINITIONS_BY_LEVEL` 1 / 2 / 3) on top of the band:
 
 | bands (B / I) | level | words | median rank | letters < 5 |
 |---|---|---:|---:|---|
-| 3000 / 10.000 | beginner | 2482 | 1547 | 5: k w x y z |
-| 3000 / 10.000 | intermediate | 4231 | 6127 | 5: k w x y z |
+| 3000 / 10.000 | beginner | 2460 | 1549 | 5: k w x y z |
+| 3000 / 10.000 | intermediate | 3773 | 5949 | 5: k w x y z |
 | 3000 / 10.000 | advanced | 10.596 | 61.761 | 2: w x |
-| 3000 / 20.000 | beginner | 2482 | 1547 | 5: k w x y z |
-| 3000 / 20.000 | intermediate | 7142 | 8673 | 3: k w x |
+| 3000 / 20.000 | beginner | 2460 | 1549 | 5: k w x y z |
+| 3000 / 20.000 | intermediate | 4971 | 7028 | 4: k w x y |
 | 3000 / 20.000 | advanced | 8557 | 87.569 | 2: w x |
-| 3000 / 30.000 | beginner | 2482 | 1547 | 5: k w x y z |
-| 3000 / 30.000 | intermediate | 8987 | 10.636 | 2: w x |
+| 3000 / 30.000 | beginner | 2460 | 1549 | 5: k w x y z |
+| 3000 / 30.000 | intermediate | 5145 | 7203 | 3: k w x |
 | 3000 / 30.000 | advanced | 7436 | 108.751 | 2: w x |
-| 5000 / 20.000 | beginner | 4042 | 2448 | 5: k w x y z |
-| 5000 / 20.000 | intermediate | 5751 | 10.091 | 3: k w x |
+| 5000 / 20.000 | beginner | 3931 | 2408 | 5: k w x y z |
+| 5000 / 20.000 | intermediate | 3647 | 8438 | 4: k w x y |
 | 5000 / 20.000 | advanced | 8557 | 87.569 | 2: w x |
-| 5000 / 30.000 | beginner | 4042 | 2448 | 5: k w x y z |
-| 5000 / 30.000 | intermediate | 7596 | 12.493 | 3: k w x |
+| 5000 / 30.000 | beginner | 3931 | 2408 | 5: k w x y z |
+| 5000 / 30.000 | intermediate | 3821 | 8643 | 3: k w x |
 | 5000 / 30.000 | advanced | 7436 | 108.751 | 2: w x |
-| 5000 / 50.000 | beginner | 4042 | 2448 | 5: k w x y z |
-| 5000 / 50.000 | intermediate | 10.267 | 17.323 | 2: w x |
+| 5000 / 50.000 | beginner | 3931 | 2408 | 5: k w x y z |
+| 5000 / 50.000 | intermediate | 3936 | 8766 | 3: k w x |
 | 5000 / 50.000 | advanced | 5921 | 148.896 | 2: w x |
 
 Crossword: accent-stripped keys per level, and `generateCrossword` as the game runs it (6 random letters per batch, up to 3 batches, 4 / 6 / 8 words, grid 15), 100 trials per level.
 
 | bands (B / I) | level | keys | median key length | full layout | median placed length |
 |---|---|---:|---:|---:|---:|
-| 3000 / 10.000 | beginner | 2452 | 7 | 100/100 | 7 |
-| 3000 / 10.000 | intermediate | 4873 | 8 | 100/100 | 7 |
+| 3000 / 10.000 | beginner | 2430 | 7 | 100/100 | 7 |
+| 3000 / 10.000 | intermediate | 4235 | 8 | 100/100 | 7 |
 | 3000 / 10.000 | advanced | 56.939 | 9 | 100/100 | 8 |
-| 3000 / 20.000 | beginner | 2452 | 7 | 100/100 | 7 |
-| 3000 / 20.000 | intermediate | 8791 | 8 | 100/100 | 7 |
+| 3000 / 20.000 | beginner | 2430 | 7 | 100/100 | 7 |
+| 3000 / 20.000 | intermediate | 5674 | 8 | 100/100 | 7 |
 | 3000 / 20.000 | advanced | 53.048 | 9 | 100/100 | 8 |
-| 3000 / 30.000 | beginner | 2452 | 7 | 100/100 | 7 |
-| 3000 / 30.000 | intermediate | 11.598 | 8 | 100/100 | 7 |
+| 3000 / 30.000 | beginner | 2430 | 7 | 100/100 | 7 |
+| 3000 / 30.000 | intermediate | 5900 | 8 | 100/100 | 7 |
 | 3000 / 30.000 | advanced | 50.231 | 9 | 100/100 | 8 |
-| 5000 / 20.000 | beginner | 4000 | 7 | 100/100 | 7 |
-| 5000 / 20.000 | intermediate | 7235 | 8 | 100/100 | 7 |
+| 5000 / 20.000 | beginner | 3891 | 7 | 100/100 | 7 |
+| 5000 / 20.000 | intermediate | 4204 | 8 | 100/100 | 7 |
 | 5000 / 20.000 | advanced | 53.048 | 9 | 100/100 | 8 |
-| 5000 / 30.000 | beginner | 4000 | 7 | 100/100 | 7 |
-| 5000 / 30.000 | intermediate | 10.048 | 8 | 100/100 | 7 |
+| 5000 / 30.000 | beginner | 3891 | 7 | 100/100 | 7 |
+| 5000 / 30.000 | intermediate | 4430 | 8 | 100/100 | 8 |
 | 5000 / 30.000 | advanced | 50.231 | 9 | 100/100 | 8 |
-| 5000 / 50.000 | beginner | 4000 | 7 | 100/100 | 7 |
-| 5000 / 50.000 | intermediate | 14.497 | 8 | 100/100 | 7 |
+| 5000 / 50.000 | beginner | 3891 | 7 | 100/100 | 7 |
+| 5000 / 50.000 | intermediate | 4564 | 8 | 100/100 | 8 |
 | 5000 / 50.000 | advanced | 45.791 | 9 | 100/100 | 8 |
 
 ## wordBuilder if the level picks the dictionary (rank ≤ B / rank ≤ I / every word)
@@ -247,24 +247,24 @@ Crossword: accent-stripped keys per level, and `generateCrossword` as the game r
 
 | bands (B / I) | dictionary | median findable words | sets with < 5 words | sets with 0 words | median rank | median length |
 |---|---|---:|---:|---:|---:|---:|
-| 3000 / 10.000 | rank ≤ 3000 | 7 | 123 | 11 | 698 | 3 |
-| 3000 / 10.000 | rank ≤ 10.000 | 15 | 24 | 0 | 3210 | 3 |
-| 3000 / 10.000 | every word | 98 | 0 | 0 | 149.857 | 4 |
-| 3000 / 20.000 | rank ≤ 3000 | 7 | 123 | 11 | 698 | 3 |
-| 3000 / 20.000 | rank ≤ 20.000 | 24 | 0 | 0 | 6854 | 3 |
-| 3000 / 20.000 | every word | 98 | 0 | 0 | 149.857 | 4 |
-| 3000 / 30.000 | rank ≤ 3000 | 7 | 123 | 11 | 698 | 3 |
-| 3000 / 30.000 | rank ≤ 30.000 | 30 | 0 | 0 | 10.057 | 3 |
-| 3000 / 30.000 | every word | 98 | 0 | 0 | 149.857 | 4 |
-| 5000 / 20.000 | rank ≤ 5000 | 10 | 73 | 6 | 1331 | 3 |
-| 5000 / 20.000 | rank ≤ 20.000 | 24 | 0 | 0 | 6854 | 3 |
-| 5000 / 20.000 | every word | 98 | 0 | 0 | 149.857 | 4 |
-| 5000 / 30.000 | rank ≤ 5000 | 10 | 73 | 6 | 1331 | 3 |
-| 5000 / 30.000 | rank ≤ 30.000 | 30 | 0 | 0 | 10.057 | 3 |
-| 5000 / 30.000 | every word | 98 | 0 | 0 | 149.857 | 4 |
-| 5000 / 50.000 | rank ≤ 5000 | 10 | 73 | 6 | 1331 | 3 |
-| 5000 / 50.000 | rank ≤ 50.000 | 39 | 0 | 0 | 14.412 | 3 |
-| 5000 / 50.000 | every word | 98 | 0 | 0 | 149.857 | 4 |
+| 3000 / 10.000 | rank ≤ 3000 | 7 | 114 | 7 | 656 | 3 |
+| 3000 / 10.000 | rank ≤ 10.000 | 15 | 22 | 0 | 3169 | 3 |
+| 3000 / 10.000 | every word | 94 | 0 | 0 | 122.703 | 4 |
+| 3000 / 20.000 | rank ≤ 3000 | 7 | 114 | 7 | 656 | 3 |
+| 3000 / 20.000 | rank ≤ 20.000 | 24 | 1 | 0 | 6738 | 3 |
+| 3000 / 20.000 | every word | 94 | 0 | 0 | 122.703 | 4 |
+| 3000 / 30.000 | rank ≤ 3000 | 7 | 114 | 7 | 656 | 3 |
+| 3000 / 30.000 | rank ≤ 30.000 | 29 | 0 | 0 | 9881 | 3 |
+| 3000 / 30.000 | every word | 94 | 0 | 0 | 122.703 | 4 |
+| 5000 / 20.000 | rank ≤ 5000 | 10 | 73 | 3 | 1275 | 3 |
+| 5000 / 20.000 | rank ≤ 20.000 | 24 | 1 | 0 | 6738 | 3 |
+| 5000 / 20.000 | every word | 94 | 0 | 0 | 122.703 | 4 |
+| 5000 / 30.000 | rank ≤ 5000 | 10 | 73 | 3 | 1275 | 3 |
+| 5000 / 30.000 | rank ≤ 30.000 | 29 | 0 | 0 | 9881 | 3 |
+| 5000 / 30.000 | every word | 94 | 0 | 0 | 122.703 | 4 |
+| 5000 / 50.000 | rank ≤ 5000 | 10 | 73 | 3 | 1275 | 3 |
+| 5000 / 50.000 | rank ≤ 50.000 | 38 | 0 | 0 | 14.352 | 3 |
+| 5000 / 50.000 | every word | 94 | 0 | 0 | 122.703 | 4 |
 
 # EN
 
@@ -397,7 +397,7 @@ Unranked words by the source lists that contain them (today they stay in every o
 
 ## Definition games if the level is the band of the word (spellingBee, definitionMaster, crossWordPuzzle)
 
-Definition words ≥ 4 letters with at least one usable clue (`isUsableClue` on any sense): 37.100. A word not served in public/words takes its rank from the frequency list. `letters < 10` = first letters with fewer than 10 such words in the level (definitionMaster plays one letter per session, 10 words; < 5 cannot fill its 5 options).
+Definition words ≥ 4 letters with at least one usable clue (`isUsableClue` on any sense): 37.100. A word not served in public/words takes its rank from the frequency list. A word only in a `*_advanced.json` file counts at advanced only (the game fetches that file only there). `letters < 10` = first letters with fewer than 10 such words in the level (definitionMaster plays one letter per session, 10 words; < 5 cannot fill its 5 options).
 
 | bands (B / I) | level | words | median rank | median length | letters < 5 | letters < 10 |
 |---|---|---:|---:|---:|---|---|
@@ -449,7 +449,7 @@ Crossword: accent-stripped keys per level, and `generateCrossword` as the game r
 |---|---|---:|---:|---:|---:|
 | 3000 / 10.000 | beginner | 2511 | 6 | 100/100 | 7 |
 | 3000 / 10.000 | intermediate | 5746 | 7 | 100/100 | 7 |
-| 3000 / 10.000 | advanced | 28.843 | 8 | 100/100 | 8 |
+| 3000 / 10.000 | advanced | 28.843 | 8 | 100/100 | 7 |
 | 3000 / 20.000 | beginner | 2511 | 6 | 100/100 | 7 |
 | 3000 / 20.000 | intermediate | 11.239 | 7 | 100/100 | 7 |
 | 3000 / 20.000 | advanced | 23.350 | 8 | 100/100 | 7 |
@@ -458,7 +458,7 @@ Crossword: accent-stripped keys per level, and `generateCrossword` as the game r
 | 3000 / 30.000 | advanced | 19.101 | 8 | 100/100 | 8 |
 | 5000 / 20.000 | beginner | 4190 | 6 | 100/100 | 7 |
 | 5000 / 20.000 | intermediate | 9560 | 7 | 100/100 | 7 |
-| 5000 / 20.000 | advanced | 23.350 | 8 | 100/100 | 8 |
+| 5000 / 20.000 | advanced | 23.350 | 8 | 100/100 | 7 |
 | 5000 / 30.000 | beginner | 4190 | 6 | 100/100 | 7 |
 | 5000 / 30.000 | intermediate | 13.809 | 8 | 100/100 | 7 |
 | 5000 / 30.000 | advanced | 19.101 | 8 | 100/100 | 8 |
@@ -472,22 +472,22 @@ Crossword: accent-stripped keys per level, and `generateCrossword` as the game r
 
 | bands (B / I) | dictionary | median findable words | sets with < 5 words | sets with 0 words | median rank | median length |
 |---|---|---:|---:|---:|---:|---:|
-| 3000 / 10.000 | rank ≤ 3000 | 9 | 49 | 3 | 844 | 3 |
-| 3000 / 10.000 | rank ≤ 10.000 | 23 | 1 | 0 | 4127 | 3 |
-| 3000 / 10.000 | every word | 124 | 0 | 0 | 47.245 | 4 |
-| 3000 / 20.000 | rank ≤ 3000 | 9 | 49 | 3 | 844 | 3 |
-| 3000 / 20.000 | rank ≤ 20.000 | 41 | 0 | 0 | 7972 | 3 |
-| 3000 / 20.000 | every word | 124 | 0 | 0 | 47.245 | 4 |
-| 3000 / 30.000 | rank ≤ 3000 | 9 | 49 | 3 | 844 | 3 |
-| 3000 / 30.000 | rank ≤ 30.000 | 52 | 0 | 0 | 11.172 | 3 |
-| 3000 / 30.000 | every word | 124 | 0 | 0 | 47.245 | 4 |
-| 5000 / 20.000 | rank ≤ 5000 | 14 | 23 | 0 | 1779 | 3 |
-| 5000 / 20.000 | rank ≤ 20.000 | 41 | 0 | 0 | 7972 | 3 |
-| 5000 / 20.000 | every word | 124 | 0 | 0 | 47.245 | 4 |
-| 5000 / 30.000 | rank ≤ 5000 | 14 | 23 | 0 | 1779 | 3 |
-| 5000 / 30.000 | rank ≤ 30.000 | 52 | 0 | 0 | 11.172 | 3 |
-| 5000 / 30.000 | every word | 124 | 0 | 0 | 47.245 | 4 |
-| 5000 / 50.000 | rank ≤ 5000 | 14 | 23 | 0 | 1779 | 3 |
-| 5000 / 50.000 | rank ≤ 50.000 | 68 | 0 | 0 | 15.969 | 3 |
-| 5000 / 50.000 | every word | 124 | 0 | 0 | 47.245 | 4 |
+| 3000 / 10.000 | rank ≤ 3000 | 9 | 48 | 3 | 797 | 3 |
+| 3000 / 10.000 | rank ≤ 10.000 | 23 | 3 | 0 | 4015 | 3 |
+| 3000 / 10.000 | every word | 127 | 0 | 0 | 47.245 | 4 |
+| 3000 / 20.000 | rank ≤ 3000 | 9 | 48 | 3 | 797 | 3 |
+| 3000 / 20.000 | rank ≤ 20.000 | 40 | 0 | 0 | 7954 | 3 |
+| 3000 / 20.000 | every word | 127 | 0 | 0 | 47.245 | 4 |
+| 3000 / 30.000 | rank ≤ 3000 | 9 | 48 | 3 | 797 | 3 |
+| 3000 / 30.000 | rank ≤ 30.000 | 52 | 0 | 0 | 11.178 | 3 |
+| 3000 / 30.000 | every word | 127 | 0 | 0 | 47.245 | 4 |
+| 5000 / 20.000 | rank ≤ 5000 | 13 | 23 | 3 | 1753 | 3 |
+| 5000 / 20.000 | rank ≤ 20.000 | 40 | 0 | 0 | 7954 | 3 |
+| 5000 / 20.000 | every word | 127 | 0 | 0 | 47.245 | 4 |
+| 5000 / 30.000 | rank ≤ 5000 | 13 | 23 | 3 | 1753 | 3 |
+| 5000 / 30.000 | rank ≤ 30.000 | 52 | 0 | 0 | 11.178 | 3 |
+| 5000 / 30.000 | every word | 127 | 0 | 0 | 47.245 | 4 |
+| 5000 / 50.000 | rank ≤ 5000 | 13 | 23 | 3 | 1753 | 3 |
+| 5000 / 50.000 | rank ≤ 50.000 | 69 | 0 | 0 | 15.697 | 3 |
+| 5000 / 50.000 | every word | 127 | 0 | 0 | 47.245 | 4 |
 

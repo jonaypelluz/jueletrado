@@ -79,16 +79,23 @@ const loadRows = (locale: Locale): Row[] => {
 };
 
 type DefEntry = { definitions: { definition?: string; type?: string }[] };
-const loadDefinitionWords = (locale: Locale): Map<string, DefEntry> => {
+/** Every definition word, and the ones only in a `*_advanced.json` file: the game fetches that file at
+ * level advanced only (`services/WordsService.ts:385`), so those words are never served below it. */
+const loadDefinitionWords = (locale: Locale): { all: Map<string, DefEntry>; advancedOnly: Set<string> } => {
     const dir = path.join(ROOT, 'public/definitions', locale);
     const all = new Map<string, DefEntry>();
+    const advancedOnly = new Set<string>();
     // main files first so a word in both keeps the main copy (getDefinitions' merge order)
     const files = fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort((a, b) => Number(a.includes('_advanced')) - Number(b.includes('_advanced')));
     for (const f of files) {
         const file = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Record<string, DefEntry>;
-        for (const [w, e] of Object.entries(file)) if (!all.has(w)) all.set(w, e);
+        for (const [w, e] of Object.entries(file)) {
+            if (all.has(w)) continue;
+            all.set(w, e);
+            if (f.includes('_advanced')) advancedOnly.add(w);
+        }
     }
-    return all;
+    return { all, advancedOnly };
 };
 
 const loadFrequency = (locale: Locale): Map<string, number> => {
@@ -223,14 +230,17 @@ for (const locale of LOCALES) {
     out();
 
     // ---- definition games: level = band of the definition word ----
-    const defs = loadDefinitionWords(locale);
+    const { all: defs, advancedOnly } = loadDefinitionWords(locale);
     const usable = [...defs.entries()].filter(
         ([w, e]) => Array.from(w).length >= 4 && e.definitions?.some((d) => isUsableClue({ word: w, definition: formatDefinition(d.definition ?? ''), type: d.type ?? '' }, locale)),
     );
     const defRank = (w: string) => rankOf.get(w) ?? freq.get(w) ?? UNRANKED;
+    // in the level's band AND served at that level (an advanced-file-only word only at advanced)
+    const inLevel = (w: string, bands: Bands, level: Level) =>
+        levelOfRank(defRank(w), bands) === level && (level === 'advanced' || !advancedOnly.has(w));
     out('## Definition games if the level is the band of the word (spellingBee, definitionMaster, crossWordPuzzle)');
     out();
-    out(`Definition words ≥ 4 letters with at least one usable clue (\`isUsableClue\` on any sense): ${fmt(usable.length)}. A word not served in public/words takes its rank from the frequency list. \`letters < 10\` = first letters with fewer than 10 such words in the level (definitionMaster plays one letter per session, 10 words; < 5 cannot fill its 5 options).`);
+    out(`Definition words ≥ 4 letters with at least one usable clue (\`isUsableClue\` on any sense): ${fmt(usable.length)}. A word not served in public/words takes its rank from the frequency list. A word only in a \`*_advanced.json\` file counts at advanced only (the game fetches that file only there). \`letters < 10\` = first letters with fewer than 10 such words in the level (definitionMaster plays one letter per session, 10 words; < 5 cannot fill its 5 options).`);
     out();
     out('| bands (B / I) | level | words | median rank | median length | letters < 5 | letters < 10 |');
     out('|---|---|---:|---:|---:|---|---|');
@@ -241,7 +251,7 @@ for (const locale of LOCALES) {
     const letters = [...new Set(usable.map(([w]) => baseLetter(w)))].filter((c) => /^[a-z]$/.test(c)).sort();
     for (const bands of CANDIDATES) {
         for (const level of LEVELS) {
-            const ws = usable.map(([w]) => w).filter((w) => levelOfRank(defRank(w), bands) === level);
+            const ws = usable.map(([w]) => w).filter((w) => inLevel(w, bands, level));
             const perLetter = new Map<string, number>();
             ws.forEach((w) => perLetter.set(baseLetter(w), (perLetter.get(baseLetter(w)) ?? 0) + 1));
             const under = (n: number) => letters.filter((c) => (perLetter.get(c) ?? 0) < n);
@@ -260,7 +270,7 @@ for (const locale of LOCALES) {
     out('|---|---|---:|---:|---|');
     for (const bands of CANDIDATES) {
         for (const level of LEVELS) {
-            const ws = usable.filter(([w, e]) => levelOfRank(defRank(w), bands) === level && e.definitions.length >= MIN_SENSES[level]).map(([w]) => w);
+            const ws = usable.filter(([w, e]) => inLevel(w, bands, level) && e.definitions.length >= MIN_SENSES[level]).map(([w]) => w);
             const perLetter = new Map<string, number>();
             ws.forEach((w) => perLetter.set(baseLetter(w), (perLetter.get(baseLetter(w)) ?? 0) + 1));
             const under = letters.filter((c) => (perLetter.get(c) ?? 0) < 5);
@@ -276,7 +286,7 @@ for (const locale of LOCALES) {
     const TARGETS: Record<Level, number> = { beginner: 4, intermediate: 6, advanced: 8 };
     for (const bands of CANDIDATES) {
         for (const level of LEVELS) {
-            const levelWords = usable.map(([w]) => w).filter((w) => levelOfRank(defRank(w), bands) === level);
+            const levelWords = usable.map(([w]) => w).filter((w) => inLevel(w, bands, level));
             const keys = [...new Set(levelWords.map(crosswordKey))];
             const byLetter = new Map<string, string[]>();
             for (const w of levelWords) {
