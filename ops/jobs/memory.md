@@ -279,8 +279,9 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/78 · Informe: [spikes/JUE-00
   - `words:import-wiktionary` no nivela entradas por `LEVEL_BANDS` (todas `advanced`); solo decide qué palabras
     nuevas sin lista entran en la lista avanzada. Corregido en JUE-0018 y H7;
   - en JUE-0019, `levelCounts.ts` lee el mismo conjunto de letras por nivel que los juegos.
-- Preguntas abiertas del informe: principiante 3000 o 5000; wordBuilder acepta o no palabras válidas fuera
-  del nivel; los tiempos son valores de partida, a ajustar jugando.
+- Preguntas del informe, decididas por el owner (2026-12-02): principiante hasta el rango **5000** (no 3000);
+  wordBuilder **acepta y cuenta** cualquier palabra válida fuera del diccionario del nivel. JUE-0018 y JUE-0019
+  actualizados. Los tiempos siguen siendo valores de partida, a ajustar jugando.
 
 ## JUE-0016 — Feedback accesible, pantalla de resultados común y móvil (done 2026-12-01)
 PR: https://github.com/jonaypelluz/jueletrado/pull/77
@@ -313,7 +314,10 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/76
 - Residual:
   - **Para código:** w en intermedio (6) y avanzado (5) no llega a 10 palabras: el DLE tiene pocos lemas con w.
     Hay ≥ 5 opciones, pero el quiz es corto. Se puede deshabilitar esa combinación.
-  - w listadas sin crawl RAE: `wasabi` (está en RAE), `wafle`, `wakame`, `won`, `warrant`, `wolof`, `watio`.
+  - w listadas sin crawl RAE: crawleadas el 2026-12-02 (owner). `wasabi`, `wakame` y `won` pasan a entrada RAE
+    (definitionMaster es w: intermedio 6 → 7, avanzado sigue en 5); `wafle`, `warrant`, `wolof` y `watio` no están
+    en la RAE y se quedan con Wiktionary. En el mismo crawl, `actor` recupera «Persona que interpreta un papel…»
+    como acepción 1.
   - Se dejan fuera:
     - `kaki`: solo «V. caqui.».
     - `kerosén`: RAE da solo «queroseno.»; se queda Wiktionary.
@@ -368,3 +372,23 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/79 · Informe: [spikes/JUE-00
   (redirección meta refresh + canonical); **SEO en los dos idiomas**: las reglas en inglés se posicionan y se
   enlazan desde `/en/` (36 URLs); el CNAME `www` lo añade el owner en el DNS.
 - Jobs abiertos desde el informe: JUE-0023 (metadatos) a JUE-0029 (medir después).
+
+## JUE-0023 — SEO: metadatos por página, canonical, hreflang y tarjetas (done 2026-12-02)
+PR: https://github.com/jonaypelluz/jueletrado/pull/80
+- `config/Seo.ts`: título / descripción / H1 por página y locale (tablas del spike JUE-0022) y
+  `buildPageMetadata` (canonical, `alternates.languages` es/en/x-default, Open Graph, Twitter; todos los campos,
+  porque Next mezcla `metadata` de forma superficial). Solo en ficheros de servidor. Rutas desde `GamesRoutes` /
+  `ContentRoutes`; los juegos solo-es (`corregidor-de-acentos`, `separador-de-silabas`) llevan solo `es` + `x-default`.
+- Patrón con `output: 'export'`: `page.tsx` de servidor con `metadata` que pinta `games/<id>/GamePage.tsx`
+  (cliente, el cuerpo de antes). El 404 es servidor + `NotFoundContent` con `noindex`. `DocumentHeadSync` ya
+  solo pone `lang`.
+- `lang="en"` en el HTML servido de `/en/*`: `yarn build` ejecuta `scripts/seo/setHtmlLang.mjs` tras `next build`
+  (en `next dev`, `/en/*` sale `lang="es"` hasta hidratar).
+- `yarn seo:check` (`scripts/seo/checkPages.mjs`) recorre `out/` en CI (feature + deploy): títulos/descripciones
+  únicos y en límite, canonical propio, og/twitter, `lang`, hreflang con vuelta, 17 pares, 2 solo-es, ningún «wordle».
+- Revisión del owner: la descripción del Corregidor de acentos ya no promete «tilde diacrítica»: `buildChallenge`
+  descarta esas palabras (té/te, monosílabos).
+- Residual: los slugs de puntuación siguen en `deletreo` / `spelling` hasta JUE-0024 (su «Done» comprueba que los
+  canonicals los siguen); `out/404.html` lleva dos metas robots (inofensivo); un `/en/...` desconocido sirve el 404
+  es con un mismatch de hidratación (React #418, ya pasaba en main); la clave intl `gamesAllGames` ya no se usa;
+  la imagen OG es genérica hasta JUE-0026.

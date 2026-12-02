@@ -33687,23 +33687,25 @@
         "definitions": [
             {
                 "number": "1",
-                "type": "nombre",
-                "definition": "Demandante o acusador.",
-                "level": "beginner",
-                "type_extra": "coloquial, sin verificar",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que interpreta un papel en una obra teatral, cinematográfica, radiofónica o televisiva.",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
-                        "content": "demandante, acusador, litigante, querellante."
+                        "content": "intérprete, comediante, comedianta, cómico, cómica, farandulero, farandulera, histrión, histrionisa, figura, galán, dama, artista, figurante, figuranta."
                     }
                 ]
             },
             {
                 "number": "2",
-                "type": "nombre",
-                "type_extra": "sin verificar",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que exagera o finge.",
+                "type_extra": "coloquial"
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino y femenino",
                 "definition": "Participante en una acción o suceso.",
-                "level": "beginner",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
@@ -33712,17 +33714,21 @@
                 ]
             },
             {
-                "number": "3",
-                "type": "nombre",
-                "definition": "autor.",
-                "level": "beginner",
+                "number": "4",
+                "type": "nombre masculino y femenino",
+                "definition": "Demandante o acusador.",
                 "definition_extra": [
                     {
                         "type": "Sinónimos",
-                        "content": "participante."
+                        "content": "demandante, acusador, acusadora, litigante, querellante."
                     }
-                ],
-                "type_extra": "desusado, sin verificar"
+                ]
+            },
+            {
+                "number": "5",
+                "type": "nombre masculino",
+                "definition": "autor.",
+                "type_extra": "desusado"
             }
         ]
     },

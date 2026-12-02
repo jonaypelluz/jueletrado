@@ -1,0 +1,36 @@
+'use client';
+
+import React from 'react';
+import WordFinderUI from '@games/wordFinder/UI';
+import useWordFinder from '@games/wordFinder/useWordFinder';
+import { createGamesConfig } from '@hooks/useGamesConfig';
+import MainLayout from '@layouts/MainLayout';
+import { useWordsContext } from '@store/WordsContext';
+import '@styles/WordFinder.scss';
+
+interface WordFinderPageProps {
+    h1: string;
+    routeLocale: 'es' | 'en';
+}
+
+// The hero shows the route's SEO H1 (config/Seo.ts, passed by the server page); once the context locale differs
+// from the route's (a returning user switched by WordsContext), it falls back to the localised game name.
+const WordFinderPage: React.FC<WordFinderPageProps> = ({ h1, routeLocale }) => {
+    const { locale } = useWordsContext();
+
+    const gameLogic = useWordFinder();
+    const gameConfig = createGamesConfig(locale, 'wordFinder');
+
+    return (
+        <MainLayout>
+            {gameConfig && (
+                <WordFinderUI
+                    gameConfig={locale === routeLocale ? { ...gameConfig, title: h1 } : gameConfig}
+                    {...gameLogic}
+                />
+            )}
+        </MainLayout>
+    );
+};
+
+export default WordFinderPage;

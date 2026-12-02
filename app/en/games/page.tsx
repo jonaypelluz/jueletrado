@@ -1,15 +1,15 @@
 import React from 'react';
-import { GeneralTranslations } from '@config/translations/General';
+import { buildPageMetadata, getSeo } from '@config/Seo';
 import Games from '@components/Games';
 import Hero from '@components/Hero';
 import MainLayout from '@layouts/MainLayout';
 
-const EnAllGamesPage: React.FC = () => {
-    const { gamesAllGames } = GeneralTranslations.en;
+export const metadata = buildPageMetadata('games', 'en');
 
+const EnAllGamesPage: React.FC = () => {
     return (
         <MainLayout>
-            <Hero title={gamesAllGames} />
+            <Hero title={getSeo('games', 'en').h1} />
             <Games />
         </MainLayout>
     );

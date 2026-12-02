@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import SyllableSplitterPage from '@games/syllableSplitter/GamePage';
 
-import React from 'react';
-import SyllableSplitterUI from '@games/syllableSplitter/UI';
-import useSyllableSplitter from '@games/syllableSplitter/useSyllableSplitter';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/SyllableSplitter.scss';
+export const metadata = buildPageMetadata('syllableSplitter', 'es');
 
-const SyllableSplitterPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useSyllableSplitter();
-    const gameConfig = createGamesConfig(locale, 'syllableSplitter');
-
-    return (
-        <MainLayout>
-            {gameConfig && <SyllableSplitterUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default SyllableSplitterPage;
+export default function Page() {
+    return <SyllableSplitterPage h1={getSeo('syllableSplitter', 'es').h1} routeLocale="es" />;
+}

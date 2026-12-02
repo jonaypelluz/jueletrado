@@ -1,8 +1,11 @@
 import React from 'react';
+import { buildPageMetadata, getSeo } from '@config/Seo';
 import { createContentConfig } from '@hooks/useContentConfig';
 import Hero from '@components/Hero';
 import MainLayout from '@layouts/MainLayout';
 import '@styles/SpellingRules.scss';
+
+export const metadata = buildPageMetadata('accentuation', 'en');
 
 const Accentuation: React.FC = () => {
     const ContentConfig = createContentConfig('en', 'accentuation');
@@ -12,7 +15,7 @@ const Accentuation: React.FC = () => {
             {ContentConfig && (
                 <Hero
                     image={ContentConfig.imgSrc}
-                    title={ContentConfig.title}
+                    title={getSeo('accentuation', 'en').h1}
                     subtitle={ContentConfig.description}
                 />
             )}

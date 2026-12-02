@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import AccentFixerPage from '@games/accentFixer/GamePage';
 
-import React from 'react';
-import AccentFixerUI from '@games/accentFixer/UI';
-import useAccentFixer from '@games/accentFixer/useAccentFixer';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/AccentFixer.scss';
+export const metadata = buildPageMetadata('accentFixer', 'es');
 
-const AccentFixerPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useAccentFixer();
-    const gameConfig = createGamesConfig(locale, 'accentFixer');
-
-    return (
-        <MainLayout>
-            {gameConfig && <AccentFixerUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default AccentFixerPage;
+export default function Page() {
+    return <AccentFixerPage h1={getSeo('accentFixer', 'es').h1} routeLocale="es" />;
+}

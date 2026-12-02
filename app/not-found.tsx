@@ -1,21 +1,16 @@
-'use client';
+import type { Metadata } from 'next';
+import { getSeo } from '@config/Seo';
+import NotFoundContent from '@components/NotFoundContent';
 
-import React from 'react';
-import { useIntl } from 'react-intl';
-import Hero from '@components/Hero';
-import MainLayout from '@layouts/MainLayout';
+const { title, description } = getSeo('notFound', 'es');
 
-const NotFound: React.FC = () => {
-    const intl = useIntl();
-
-    return (
-        <MainLayout>
-            <Hero
-                title={intl.formatMessage({ id: 'errorTitle' })}
-                subtitle={intl.formatMessage({ id: 'errorDescription' })}
-            />
-        </MainLayout>
-    );
+// Own title and description, kept out of the index; no canonical or alternates (not a page of the site).
+export const metadata: Metadata = {
+    title,
+    description,
+    robots: { index: false, follow: true },
 };
 
-export default NotFound;
+export default function NotFound() {
+    return <NotFoundContent />;
+}

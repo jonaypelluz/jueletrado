@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import CrossWordPuzzlePage from '@games/crossWordPuzzle/GamePage';
 
-import React from 'react';
-import CrossWordPuzzleUI from '@games/crossWordPuzzle/UI';
-import useCrossWordPuzzle from '@games/crossWordPuzzle/useCrossWordPuzzle';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/CrossWordPuzzle.scss';
+export const metadata = buildPageMetadata('crossWordPuzzle', 'en');
 
-const CrossWordPuzzlePage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useCrossWordPuzzle();
-    const gameConfig = createGamesConfig(locale, 'crossWordPuzzle');
-
-    return (
-        <MainLayout>
-            {gameConfig && <CrossWordPuzzleUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default CrossWordPuzzlePage;
+export default function Page() {
+    return <CrossWordPuzzlePage h1={getSeo('crossWordPuzzle', 'en').h1} routeLocale="en" />;
+}

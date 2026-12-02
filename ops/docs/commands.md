@@ -99,7 +99,22 @@ Renders `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (art insi
 `apple-touch-icon.png` from inline SVG with Chrome/Chromium (`scripts/icons/buildIcons.mjs`). Run it after changing
 the icon design, and commit the PNGs.
 
+### `yarn og:build`
+
+Renders the generic social card `public/images/og/default.png` (1200×630, < 150 KB) from inline SVG with
+Chrome/Chromium (`scripts/og/buildOgImage.mjs`). Run it after changing the design, and commit the PNG. See
+[seo.md](seo.md).
+
 The browser scripts share `scripts/smoke/lib.mjs` (browser finder, `./out` server, level loading, Play button).
+
+## SEO check of the built site
+
+### `yarn seo:check`
+
+Checks the head of every `out/**/index.html` (`scripts/seo/checkPages.mjs`): own title and description within
+limits and unique, canonical, hreflang both ways, Open Graph, Twitter card and `<html lang>`. Run it after
+`yarn build`; CI runs it after the build. `yarn build` itself is `next build && node scripts/seo/setHtmlLang.mjs`
+(sets `lang="en"` on `out/en/**`). Details in [seo.md](seo.md).
 
 ## Definitions crawlers
 
