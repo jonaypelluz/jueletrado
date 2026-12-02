@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import WordBuilderPage from '@games/wordBuilder/GamePage';
 
-import React from 'react';
-import WordBuilderUI from '@games/wordBuilder/UI';
-import useWordBuilder from '@games/wordBuilder/useWordBuilder';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/WordBuilder.scss';
+export const metadata = buildPageMetadata('wordBuilder', 'es');
 
-const WordBuilderPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useWordBuilder();
-    const gameConfig = createGamesConfig(locale, 'wordBuilder');
-
-    return (
-        <MainLayout>
-            {gameConfig && <WordBuilderUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default WordBuilderPage;
+export default function Page() {
+    return <WordBuilderPage h1={getSeo('wordBuilder', 'es').h1} routeLocale="es" />;
+}

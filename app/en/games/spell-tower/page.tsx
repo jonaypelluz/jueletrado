@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import SpellTowerPage from '@games/spellTower/GamePage';
 
-import React from 'react';
-import SpellTowerUI from '@games/spellTower/UI';
-import useSpellTower from '@games/spellTower/useSpellTower';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/SpellTower.scss';
+export const metadata = buildPageMetadata('spellTower', 'en');
 
-const SpellTowerPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useSpellTower();
-    const gameConfig = createGamesConfig(locale, 'spellTower');
-
-    return (
-        <MainLayout>
-            {gameConfig && <SpellTowerUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default SpellTowerPage;
+export default function Page() {
+    return <SpellTowerPage h1={getSeo('spellTower', 'en').h1} routeLocale="en" />;
+}

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@config/Seo';
 import Providers from '@components/Providers';
 import { INSTALL_PROMPT_SCRIPT } from '@store/InstallPromptStore';
 import '../styles/globals.scss';
 
+// Fallback for any page without its own metadata; metadataBase makes the pages' relative URLs absolute.
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: 'Jueletrado',
     description: 'Donde jugar y aprender a escribir bien van de la mano',
     icons: {

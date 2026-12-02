@@ -1,0 +1,69 @@
+# SEO — per-page metadata, hreflang, lang, social card
+
+Every indexable page (36: 19 es, 17 en) exports static Next `metadata` from its server `page.tsx`; the exported HTML
+in `out/` carries its own title, description, canonical, hreflang, Open Graph and Twitter tags, and hydration does
+not overwrite them.
+
+## `config/Seo.ts`
+
+- `SeoPages[locale][pageId]` = `{ title, description, h1 }`. Page ids are the existing ones: game ids
+  (`GamesRoutes`, `config/translations/Games.ts`), `ContentRoutes` ids (`home`, `games`, `spellingRules`, `spelling`,
+  `accentuation`, `orthography`, `privacy`, `cookies`, `config/translations/Content.ts`) and `notFound`. Source of the
+  copy: spike `ops/jobs/spikes/JUE-0022.md`, «Títulos, descripciones y H1 propuestos». Never name «Wordle».
+- Limits: title ≤ 60, description ≤ 155 characters; both unique across pages.
+- `getSeo(pageId, locale)` returns the row; throws `No SEO entry for <id> (<locale>)` when it is missing (the build
+  fails).
+- `buildPageMetadata(pageId, locale)` returns the full `Metadata`: `title`, `description`, `alternates.canonical`,
+  `alternates.languages` (`es`, `en`, `x-default` = es), `openGraph` (`website`, `Jueletrado`, `es_ES` / `en_GB`, url,
+  title, description, the OG image) and `twitter` (`summary_large_image`). It always sets every field: Next merges
+  metadata shallowly per segment, so a missing one would inherit the root layout's.
+- Paths come from `GamesRoutes` / `ContentRoutes` with one trailing slash; `metadataBase` (`SITE_URL`, root
+  `app/layout.tsx`) makes them absolute. A page whose en route equals its es route (ES-only game) gets no `en`
+  alternate.
+- **Import it only from server files** (`app/**/page.tsx`, `app/not-found.tsx`, `app/layout.tsx`). A `'use client'`
+  import would ship every row to the browser. Pages pass the `h1` down as a prop.
+
+## Adding a page or a game
+
+1. Add the `es` row and, when the page has an English route, the `en` row to `SeoPages` (an ES-only game has no `en`
+   row).
+2. In the server `page.tsx`: `export const metadata = buildPageMetadata('<id>', '<locale>')` and pass
+   `getSeo('<id>', '<locale>').h1` to the hero (a game: to `games/<gameId>/GamePage.tsx`, see
+   [game-conventions.md](game-conventions.md)).
+3. `yarn build && yarn seo:check`; update `EXPECTED_PAGES` / `EXPECTED_PAIRS` / `ES_ONLY` in
+   `scripts/seo/checkPages.mjs`.
+
+Hero H1: the game pages and `HomeContent` show the Seo `h1` while the context locale equals the route's
+(`routeLocale` prop); when a returning user's stored locale differs, `WordsContext` switches the UI and the hero falls
+back to the localised name (`gameConfig.title`, intl `mainTitle`). The 404 keeps its intl H1 (`errorTitle`); its
+metadata is inline in `app/not-found.tsx` (`notFound` row, `robots: noindex, follow`, no canonical or alternates).
+
+## `<html lang>`
+
+The root layout writes `<html lang="es">` on every page. `yarn build` runs `next build && node
+scripts/seo/setHtmlLang.mjs`, which rewrites it to `lang="en"` in every `out/en/**/*.html` (idempotent; exits 1 when
+`out/en/` is missing or a file has neither tag, e.g. Next changed how it writes `<html>`). `next dev` does not run it:
+`/en/*` is served with `lang="es"` until hydration, when `DocumentHeadSync` (`components/IntlProviderClient.tsx`) sets
+`lang` from the locale. `DocumentHeadSync` no longer touches the title or the description.
+
+## OG image
+
+`public/images/og/default.png`, 1200×630, the `og:image` and `twitter:image` of every page: the «Jueletrado» wordmark
+on the brand's slanted blue band over black, no language text. `yarn og:build` (`scripts/og/buildOgImage.mjs`)
+renders it with Chrome/Chromium like `yarn icons:build`; it exits 1 when the PNG reaches 150 KB. Commit the PNG.
+One image per game is JUE-0026.
+
+## `yarn seo:check`
+
+`scripts/seo/checkPages.mjs` walks `out/**/index.html` after `yarn build` (exits 2 without `out/`):
+
+- every file: no «wordle» (case-insensitive);
+- pages with robots `noindex` (the 404) are skipped otherwise;
+- per indexable page: non-empty title ≤ 60 and description ≤ 155; absolute canonical = the page's own URL;
+  `og:title`, `og:description`, `og:url` (= canonical), `og:image` on `https://jueletrado.com`,
+  `twitter:card=summary_large_image`; `<html lang>` `en` under `/en/`, else `es`; `x-default` = the `es` alternate;
+  its own-locale alternate = its own URL; every alternate is an indexable page in `out/` that links back;
+- across pages: unique titles and descriptions, 36 pages, 17 es/en pairs, exactly the 2 es-only games.
+
+One line per failure and exit 1; `OK: 36 pages` when clean. CI runs it after `yarn build` in
+`.github/workflows/feature.yml` and `deploy.yml` (not a Jest test: the test job has no `out/`).

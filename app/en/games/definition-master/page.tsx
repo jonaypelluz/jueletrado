@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import DefinitionMasterPage from '@games/definitionMaster/GamePage';
 
-import React from 'react';
-import DefinitionMasterUI from '@games/definitionMaster/UI';
-import useDefinitionMaster from '@games/definitionMaster/useDefinitionMaster';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/DefinitionMaster.scss';
+export const metadata = buildPageMetadata('definitionMaster', 'en');
 
-const DefinitionMasterPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useDefinitionMaster();
-    const gameConfig = createGamesConfig(locale, 'definitionMaster');
-
-    return (
-        <MainLayout>
-            {gameConfig && <DefinitionMasterUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default DefinitionMasterPage;
+export default function Page() {
+    return <DefinitionMasterPage h1={getSeo('definitionMaster', 'en').h1} routeLocale="en" />;
+}

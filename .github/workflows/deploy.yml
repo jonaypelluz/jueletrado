@@ -50,6 +50,8 @@ jobs:
         run: cp ops/docker/app/.env.production .env.production
       - name: Build with Next.js
         run: yarn build
+      - name: SEO check of out/
+        run: yarn seo:check
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

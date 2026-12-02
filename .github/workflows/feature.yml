@@ -43,6 +43,10 @@ jobs:
       - name: Build
         run: yarn build
 
+      # Every exported page has its own title, description, canonical, hreflang, Open Graph and lang (scripts/seo).
+      - name: SEO check of out/
+        run: yarn seo:check
+
       # Every game, es and en, starts a round with real words and no JavaScript error (scripts/smoke).
       - name: Smoke-play every game
         run: yarn smoke

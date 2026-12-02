@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import WordChainPage from '@games/wordChain/GamePage';
 
-import React from 'react';
-import WordChainUI from '@games/wordChain/UI';
-import useWordChain from '@games/wordChain/useWordChain';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/WordChain.scss';
+export const metadata = buildPageMetadata('wordChain', 'es');
 
-const WordChainPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useWordChain();
-    const gameConfig = createGamesConfig(locale, 'wordChain');
-
-    return (
-        <MainLayout>
-            {gameConfig && <WordChainUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default WordChainPage;
+export default function Page() {
+    return <WordChainPage h1={getSeo('wordChain', 'es').h1} routeLocale="es" />;
+}

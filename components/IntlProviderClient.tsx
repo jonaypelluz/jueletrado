@@ -1,28 +1,20 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { IntlProvider, useIntl } from 'react-intl';
+import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
 import { Translation } from '@models/types';
 import { useWordsContext } from '@store/WordsContext';
 
+// Title and description come from each page's server metadata (config/Seo.ts); only <html lang> follows the
+// locale here (the served /en/* HTML already says "en" after the post-build rewrite, scripts/seo/setHtmlLang.mjs).
 const DocumentHeadSync: React.FC = () => {
-    const intl = useIntl();
     const { locale } = useWordsContext();
 
     useEffect(() => {
         if (typeof document === 'undefined') return;
         document.documentElement.lang = locale;
-        document.title = intl.formatMessage({ id: 'mainTitle' });
-
-        const metaDescription = document.querySelector('meta[name="description"]');
-        if (metaDescription) {
-            metaDescription.setAttribute(
-                'content',
-                intl.formatMessage({ id: 'mainDescription' }),
-            );
-        }
-    }, [locale, intl]);
+    }, [locale]);
 
     return null;
 };

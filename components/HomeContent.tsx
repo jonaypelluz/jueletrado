@@ -20,7 +20,14 @@ const mainImageArray: string[] = [
     '/images/home/Jueletrado_5.png',
 ];
 
-const HomeContent: React.FC = () => {
+interface HomeContentProps {
+    h1: string;
+    routeLocale: 'es' | 'en';
+}
+
+// The hero shows the route's SEO H1 (config/Seo.ts, passed by the server page); once the context locale differs
+// from the route's (a returning user switched by WordsContext), it falls back to the localised mainTitle.
+const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale }) => {
     const intl = useIntl();
     const { error, gameLevel, locale, isLoading, hydrated, generalLoading } = useWordsContext();
     const { selectLevel, loadAllLevels } = useLevelLoader();
@@ -67,7 +74,7 @@ const HomeContent: React.FC = () => {
             <Hero
                 image={currentImage}
                 className="home-hero"
-                title={intl.formatMessage({ id: 'mainTitle' })}
+                title={locale === routeLocale ? h1 : intl.formatMessage({ id: 'mainTitle' })}
                 subtitle={intl.formatMessage({ id: 'mainDescription' })}
                 styles={{ border: '1px solid #000' }}
             />

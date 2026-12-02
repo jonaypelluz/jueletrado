@@ -19,12 +19,14 @@ are in the [index](README.md#reglas-del-repo) — not repeated here. This doc is
 |---|---|
 | `games/<gameId>/use<GameId>.tsx` | `'use client'` hook with all state + logic |
 | `games/<gameId>/UI.tsx` | `'use client'` render component, props = gameConfig + hook output |
-| `app/juegos/<spanish-slug>/page.tsx` | ES route: `'use client'`, calls hook + `createGamesConfig(locale, '<gameId>')`, wraps in `MainLayout`, imports the game's SCSS |
-| `app/en/games/<english-slug>/page.tsx` | EN route, identical component (locale from URL via `IntlProviderClient`) |
+| `games/<gameId>/GamePage.tsx` | `'use client'` page body shared by both routes: calls hook + `createGamesConfig(locale, '<gameId>')`, wraps in `MainLayout`, imports the game's SCSS, shows the SEO H1 |
+| `app/juegos/<spanish-slug>/page.tsx` | ES route: server file, exports `metadata` and renders `GamePage` (see [seo.md](seo.md)) |
+| `app/en/games/<english-slug>/page.tsx` | EN route, same server wrapper with `'en'` (locale from URL via `IntlProviderClient`) |
 | `styles/<GameId>.scss` | game styles (PascalCase file name, e.g. `SpellTower.scss`) |
 | `public/images/games/<gameId>.png` | card/hero image (placeholder copy if no asset yet) |
 
-Page template (exact shape used by all existing games — see `app/juegos/la-torre-de-la-ortografia/page.tsx`):
+Page template (exact shape used by all existing games — see `games/spellTower/GamePage.tsx` and
+`app/juegos/la-torre-de-la-ortografia/page.tsx`). The client body, `games/<gameId>/GamePage.tsx`:
 
 ```tsx
 'use client';
@@ -36,19 +38,51 @@ import MainLayout from '@layouts/MainLayout';
 import { useWordsContext } from '@store/WordsContext';
 import '@styles/<GameId>.scss';
 
-const <GameId>Page: React.FC = () => {
+interface <GameId>PageProps {
+    h1: string;
+    routeLocale: 'es' | 'en';
+}
+
+const <GameId>Page: React.FC<<GameId>PageProps> = ({ h1, routeLocale }) => {
     const { locale } = useWordsContext();
     const gameLogic = use<GameId>();
     const gameConfig = createGamesConfig(locale, '<gameId>');
-    return <MainLayout>{gameConfig && <GameUI gameConfig={gameConfig} {...gameLogic} />}</MainLayout>;
+    return (
+        <MainLayout>
+            {gameConfig && (
+                <GameUI
+                    gameConfig={locale === routeLocale ? { ...gameConfig, title: h1 } : gameConfig}
+                    {...gameLogic}
+                />
+            )}
+        </MainLayout>
+    );
 };
 export default <GameId>Page;
 ```
+
+The route, a server file (never `'use client'`: it owns the metadata and keeps `config/Seo.ts` out of the bundle):
+
+```tsx
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import <GameId>Page from '@games/<gameId>/GamePage';
+
+export const metadata = buildPageMetadata('<gameId>', '<locale>');
+
+export default function Page() {
+    return <<GameId>Page h1={getSeo('<gameId>', '<locale>').h1} routeLocale="<locale>" />;
+}
+```
+
+The hero H1 is the Seo `h1` (it overrides `gameConfig.title`, used only by the `Hero` in `UI.tsx`); the cards keep
+the game name. When the context locale differs from the route's, the hero falls back to `gameConfig.title`.
 
 ## Registration in `config/translations/Games.ts`
 
 1. `GamesRoutes`: add `<gameId>: '/juegos/<spanish-slug>'` under `es` and `<gameId>: '/en/games/<english-slug>'` under `en`.
 2. `GamesTranslations`: append a `GamePreConfig`: `id`, `imgSrc: '/images/games/<gameId>.png'`, `title`, `description`, `subtitle`, `gameRules` (`gameGoal`, `howToPlay[]`, `additionalRules[]`, `tips[]`) — ALL with `en` + `es` variants.
+3. `config/Seo.ts`: add the game's `es` row and its `en` row (`title`, `description`, `h1`; see [seo.md](seo.md)),
+   then update the counts in `scripts/seo/checkPages.mjs`.
 
 The home page game list is generated from `GamesTranslations` via `createAllGamesConfig` (`hooks/useGamesConfig.ts`) — no extra registration needed.
 
@@ -61,7 +95,7 @@ page's `gameConfig &&` guards direct URL access).
 
 For a new ES-only game:
 - Set `availableLocales: ['es']` on its `GamePreConfig` entry.
-- Create NO `app/en/...` route.
+- Create NO `app/en/...` route, and no `en` row in `config/Seo.ts` (the es route gets only `es` + `x-default`).
 - Still provide `en` strings in the catalog (type requires them; keeps `tests/translations/keyParity.test.ts` passing).
 - Point the `GamesRoutes.en` entry to the ES route so the type stays total; it is unreachable from UI due to the filter.
 

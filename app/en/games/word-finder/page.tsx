@@ -1,24 +1,8 @@
-'use client';
+import { buildPageMetadata, getSeo } from '@config/Seo';
+import WordFinderPage from '@games/wordFinder/GamePage';
 
-import React from 'react';
-import WordFinderUI from '@games/wordFinder/UI';
-import useWordFinder from '@games/wordFinder/useWordFinder';
-import { createGamesConfig } from '@hooks/useGamesConfig';
-import MainLayout from '@layouts/MainLayout';
-import { useWordsContext } from '@store/WordsContext';
-import '@styles/WordFinder.scss';
+export const metadata = buildPageMetadata('wordFinder', 'en');
 
-const WordFinderPage: React.FC = () => {
-    const { locale } = useWordsContext();
-
-    const gameLogic = useWordFinder();
-    const gameConfig = createGamesConfig(locale, 'wordFinder');
-
-    return (
-        <MainLayout>
-            {gameConfig && <WordFinderUI gameConfig={gameConfig} {...gameLogic} />}
-        </MainLayout>
-    );
-};
-
-export default WordFinderPage;
+export default function Page() {
+    return <WordFinderPage h1={getSeo('wordFinder', 'en').h1} routeLocale="en" />;
+}

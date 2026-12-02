@@ -1,16 +1,17 @@
 import React from 'react';
+import { buildPageMetadata, getSeo } from '@config/Seo';
 import { LegalContent } from '@config/translations/Legal';
-import { GeneralTranslations } from '@config/translations/General';
 import Hero from '@components/Hero';
 import MainLayout from '@layouts/MainLayout';
 
+export const metadata = buildPageMetadata('privacy', 'en');
+
 const EnPrivacyPage: React.FC = () => {
-    const { privacyTitle } = GeneralTranslations.en;
     const { privacyContent } = LegalContent.en;
 
     return (
         <MainLayout>
-            <Hero title={privacyTitle} />
+            <Hero title={getSeo('privacy', 'en').h1} />
             <div dangerouslySetInnerHTML={{ __html: privacyContent }} />
         </MainLayout>
     );

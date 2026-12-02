@@ -1,16 +1,19 @@
 import React from 'react';
+import { buildPageMetadata, getSeo } from '@config/Seo';
 import { GeneralTranslations } from '@config/translations/General';
 import Content from '@components/Content';
 import Hero from '@components/Hero';
 import MainLayout from '@layouts/MainLayout';
 import '@styles/SpellingRules.scss';
 
+export const metadata = buildPageMetadata('spellingRules', 'es');
+
 const SpellingRules: React.FC = () => {
-    const { headerRules, headerRulesDescription } = GeneralTranslations.es;
+    const { headerRulesDescription } = GeneralTranslations.es;
 
     return (
         <MainLayout>
-            <Hero title={headerRules} subtitle={headerRulesDescription} />
+            <Hero title={getSeo('spellingRules', 'es').h1} subtitle={headerRulesDescription} />
             <Content />
         </MainLayout>
     );
