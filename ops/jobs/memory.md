@@ -361,11 +361,10 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/79 · Informe: [spikes/JUE-00
   - 5: sacar el catálogo de juegos del JS común;
   - 6: JSON-LD;
   - 7: Search Console y volver a medir.
-- Quedan de la 3.ª revisión (tope de rondas), para el owner:
-  - el job 5 debe cubrir también `components/Games.tsx` → `createAllGamesConfig`, que lleva el catálogo
-    entero a home, `/juegos/` y `/en/games/`;
-  - la cita `app/layout.tsx:24` debe ser `:23`;
-  - el rango de texto/HTML de los juegos es 8–12 %, no 9–12 %;
-  - el cuerpo del PR dice 39 páginas; son 36.
-- Preguntas abiertas: alta en Search Console, «Wordle» en Buscador de palabras, el slug `deletreo`, las
-  `/en/spelling-rules/*` huérfanas y el DNS de `www`.
+- Hallazgos de la 3.ª revisión, corregidos antes del merge: el job 5 cubre también `components/Games.tsx`
+  → `createAllGamesConfig`; cita `app/layout.tsx:23`; texto/HTML de los juegos 8–12 %; el PR dice 36 páginas.
+- Respuestas del owner (2026-12-02): Search Console y Bing ya dados de alta; **no nombrar «Wordle»** en ningún
+  texto; **mover ya** `/reglas-de-ortografia/deletreo/` y `/en/spelling-rules/spelling/` a slugs de puntuación
+  (redirección meta refresh + canonical); **SEO en los dos idiomas**: las reglas en inglés se posicionan y se
+  enlazan desde `/en/` (36 URLs); el CNAME `www` lo añade el owner en el DNS.
+- Jobs abiertos desde el informe: JUE-0023 (metadatos) a JUE-0029 (medir después).
