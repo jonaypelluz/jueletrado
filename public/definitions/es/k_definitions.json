@@ -82,5 +82,1109 @@
                 "definition": "Sonido que representa la letra k."
             }
         ]
+    },
+    "ka": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Letra k y sonido que representa."
+            }
+        ]
+    },
+    "kafkiano": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Franz Kafka, escritor checo, o a su obra."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Que tiene rasgos característicos de la obra de Kafka."
+            },
+            {
+                "number": "3",
+                "type": "adjetivo",
+                "definition": "Dicho de una situación, absurda, angustiosa."
+            }
+        ]
+    },
+    "káiser": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Emperador de Alemania y Austria.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "emperador, césar, soberano."
+                    }
+                ]
+            }
+        ]
+    },
+    "kamikaze": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "En la Segunda Guerra Mundial, piloto suicida japonés que tripulaba un avión con explosivos con el que se lanzaba contra un objetivo."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Avión pilotado por un kamikaze."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que realiza una acción temeraria con propósito suicida o con riesgo de su vida.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "suicida."
+                    }
+                ]
+            },
+            {
+                "number": "4",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que lleva a cabo un atentado suicida.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "suicida."
+                    }
+                ]
+            },
+            {
+                "number": "5",
+                "type": "adjetivo",
+                "definition": "Propio de un kamikaze.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "suicida."
+                    }
+                ]
+            }
+        ]
+    },
+    "kan": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Entre los tártaros, príncipe o jefe.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "jefe, caudillo, príncipe."
+                    }
+                ]
+            }
+        ]
+    },
+    "kantiano": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Immanuel Kant, filósofo alemán, o a su obra."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Que tiene rasgos característicos de la obra de Kant."
+            },
+            {
+                "number": "3",
+                "type": "adjetivo",
+                "definition": "Seguidor de la doctrina filosófica de Kant."
+            }
+        ]
+    },
+    "kantismo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Sistema filosófico creado por Immanuel Kant a fines del siglo xviii, que se funda en la crítica de la sensibilidad, del entendimiento y de la razón."
+            }
+        ]
+    },
+    "kappa": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Décima letra del alfabeto griego (Κ, κ), que corresponde a la k del latino, y que en esa lengua y en los idiomas neolatinos se ha sustituido en general por la c; p. ej., centro, cripta."
+            }
+        ]
+    },
+    "karaoke": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Diversión consistente en interpretar una canción sobre un fondo musical grabado, mientras se sigue la letra que aparece en una pantalla."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Equipo técnico compuesto por amplificador de sonido, micrófono, etc., que se usa para el karaoke."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Local público con instalaciones para el karaoke."
+            }
+        ]
+    },
+    "karate": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Modalidad de lucha japonesa, basada en golpes secos realizados con el borde de la mano, los codos o los pies, y que es fundamentalmente un arte de defensa."
+            }
+        ]
+    },
+    "karma": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "En algunas religiones de la India, energía derivada de los actos de un individuo durante su vida, que condiciona cada una de sus sucesivas reencarnaciones, hasta que alcanza la perfección."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "En algunas creencias, fuerza espiritual."
+            }
+        ]
+    },
+    "karst": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Paisaje de relieve accidentado, con grietas y crestas agudas, originado por la erosión química en terrenos calcáreos."
+            }
+        ]
+    },
+    "kárstico": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Dicho de una formación caliza, producida por la acción erosiva o disolvente del agua."
+            }
+        ]
+    },
+    "kart": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Coche de carreras de pequeño tamaño y poca cilindrada, sin carrocería, caja de cambios ni suspensión."
+            }
+        ]
+    },
+    "katiuska": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Bota de material impermeable, de caña alta, para proteger del agua."
+            }
+        ]
+    },
+    "kayak": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Canoa de pesca usada por los esquimales, tradicionalmente fabricada con piel de foca, cuya cubierta solo tiene una abertura, cerrada con un material impermeable que se ajusta al tronco del tripulante."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Embarcación semejante al kayak de los esquimales, en la que uno, dos o cuatro tripulantes sentados utilizan remos de dos palas."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Prueba de velocidad realizada con kayak."
+            }
+        ]
+    },
+    "kazajo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Kazajistán, país de Asia.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kazako, kazaka."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Kazajistán o a los kazajos.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kazako, kazaka."
+                    }
+                ]
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Lengua túrcica que se habla en Kazajistán y también en zonas de China y Mongolia.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kazako."
+                    }
+                ]
+            },
+            {
+                "number": "4",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al kazajo.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kazako, kazaka."
+                    }
+                ]
+            }
+        ]
+    },
+    "kebab": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Masa de carne picada que, ensartada en una varilla, se asa haciéndose girar ante una fuente de calor."
+            }
+        ]
+    },
+    "kéfir": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Leche fermentada artificialmente y que contiene ácido láctico, alcohol y ácido carbónico."
+            }
+        ]
+    },
+    "kelvin": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de temperatura termodinámica del sistema internacional, definida en función de constantes universales de la naturaleza (Símb. K).",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "grado Kelvin."
+                    }
+                ]
+            }
+        ]
+    },
+    "kendo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Arte marcial de origen japonés, en el que se utiliza una armadura y un sable de bambú."
+            }
+        ]
+    },
+    "keniano": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Kenia, país de África.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "keniata."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Kenia o a los kenianos.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "keniata."
+                    }
+                ]
+            }
+        ]
+    },
+    "keniata": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Kenia, país de África.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "keniano, keniana."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Kenia o a los keniatas.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "keniano, keniana."
+                    }
+                ]
+            }
+        ]
+    },
+    "kermés": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Fiesta popular, al aire libre, con bailes, rifas, concursos, etc."
+            },
+            {
+                "number": "2",
+                "type": "nombre femenino",
+                "definition": "Lugar donde se celebra una kermés."
+            },
+            {
+                "number": "3",
+                "type": "nombre femenino",
+                "definition": "Pintura o tapiz flamenco, generalmente del siglo xvii, que representaba fiestas populares."
+            }
+        ]
+    },
+    "keroseno": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Fracción del petróleo natural, obtenida por refinación y destilación, usada en el alumbrado y como combustible en los propulsores de chorro.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "canfín, luz brillante, querosén, querosene, querosín."
+                    }
+                ]
+            }
+        ]
+    },
+    "kétchup": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Salsa de tomate condimentada con vinagre, azúcar y especias."
+            }
+        ]
+    },
+    "kibutz": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "En Israel, colonia agrícola de producción y consumo comunitarios."
+            }
+        ]
+    },
+    "kif": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "En jerga, hachís.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "chocolate, costo, hachís."
+                    }
+                ]
+            }
+        ]
+    },
+    "kilogramo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de masa del sistema internacional, definida en función de constantes universales de la naturaleza (Símb. kg).",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kilo."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Cantidad de alguna materia que pesa un kilogramo."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Pesa de un kilogramo."
+            },
+            {
+                "number": "4",
+                "type": "nombre masculino",
+                "definition": "kilogramo fuerza.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kilogramo fuerza, kilopondio."
+                    }
+                ]
+            }
+        ]
+    },
+    "kilohercio": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de frecuencia equivalente a 1000 hercios (Símb. kHz).",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kilociclo, kilociclo por segundo."
+                    }
+                ]
+            }
+        ]
+    },
+    "kilolitro": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de volumen equivalente a 1000 litros, es decir, 1 metro cúbico (Símb. kl, kL)."
+            }
+        ]
+    },
+    "kilometrar": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "verbo transitivo",
+                "definition": "Señalar las distancias medidas en kilómetros con postes, mojones, etc."
+            }
+        ]
+    },
+    "kilómetro": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de longitud equivalente a 1000 metros (Símb. km)."
+            }
+        ]
+    },
+    "kilotón": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de energía liberada por un explosivo, equivalente a la energía de la explosión de 1000 toneladas de trinitrotolueno (Símb. kt)."
+            }
+        ]
+    },
+    "kilovatio": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de potencia equivalente a 1000 vatios (Símb. kW)."
+            }
+        ]
+    },
+    "kilovoltio": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Unidad de potencial y de fuerza electromotriz que equivale a 1000 voltios (Símb. kV)."
+            }
+        ]
+    },
+    "kimono": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Túnica de origen japonés, de mangas anchas y largas, abierta por delante y que se ciñe, cruzándola, mediante un cinturón.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "túnica."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Vestimenta utilizada para practicar las artes marciales."
+            }
+        ]
+    },
+    "kínder": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Colegio de párvulos.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "jardín de infancia, kindergarten."
+                    }
+                ]
+            }
+        ]
+    },
+    "kinésica": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Conjunto de gestos, posturas y movimientos corporales que forman parte del lenguaje no verbal.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "cinésica, kinesia."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "nombre femenino",
+                "definition": "Estudio de la kinésica.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "cinésica, kinesia."
+                    }
+                ]
+            },
+            {
+                "number": "3",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a la kinésica.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "cinésico, cinésica."
+                    }
+                ]
+            }
+        ]
+    },
+    "kinesiología": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Conjunto de los procedimientos terapéuticos encaminados a restablecer la normalidad de los movimientos del cuerpo humano."
+            },
+            {
+                "number": "2",
+                "type": "nombre femenino",
+                "definition": "Conocimiento científico de la kinesiología."
+            }
+        ]
+    },
+    "kinesiólogo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona experta en kinesiología."
+            }
+        ]
+    },
+    "kinesioterapia": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Método terapéutico por medio de movimientos activos o pasivos de todo el cuerpo o de alguna de sus partes.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "cinesiterapia, kinesiterapia."
+                    }
+                ]
+            }
+        ]
+    },
+    "kiosquero": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que trabaja en un quiosco, especialmente de periódicos."
+            }
+        ]
+    },
+    "kipá": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Casquete redondo, generalmente de tela, usado por los judíos para cubrirse la coronilla, especialmente en los actos religiosos."
+            }
+        ]
+    },
+    "kirguís": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Kirguistán, país de Asia.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kirguiso, kirguisa, kirguiz, kirguizio, kirguizia, kirguizo, kirguiza."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Kirguistán o a los kirguises.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kirguiso, kirguisa, kirguiz, kirguizio, kirguizia, kirguizo, kirguiza."
+                    }
+                ]
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Lengua túrcica que se habla en el Kirguistán.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kirguiso, kirguiz, kirguizio, kirguizo."
+                    }
+                ]
+            },
+            {
+                "number": "4",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al kirguís.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kirguiso, kirguisa, kirguiz, kirguizio, kirguizia, kirguizo, kirguiza."
+                    }
+                ]
+            }
+        ]
+    },
+    "kirie": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Invocación que se hace a Dios, al principio de la misa, tras el introito.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kirieleisón."
+                    }
+                ]
+            }
+        ]
+    },
+    "kit": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Conjunto de productos y utensilios suficientes para conseguir un determinado fin, que se comercializan como una unidad."
+            }
+        ]
+    },
+    "kitsch": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Estética pretenciosa, pasada de moda y considerada de mal gusto."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al kitsch."
+            }
+        ]
+    },
+    "kiwi": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Ave apterigiforme, del tamaño de una gallina, que habita en Nueva Zelanda.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kivi."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Arbusto trepador originario de China, de hojas alternas y redondeadas y flores blancas o amarillas, con cinco pétalos.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kivi."
+                    }
+                ]
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Fruto comestible del kiwi, de piel ligeramente vellosa y pulpa de color verde.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "kivi."
+                    }
+                ]
+            }
+        ]
+    },
+    "koala": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Mamífero marsupial arborícola parecido a un oso pequeño, propio de los eucaliptales australianos (Phascolarctos cinereus)."
+            }
+        ]
+    },
+    "koiné": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Lengua común que resulta de la unificación de ciertas variedades idiomáticas."
+            },
+            {
+                "number": "2",
+                "type": "nombre femenino",
+                "definition": "Lengua griega común, derivada del ático, que fue de uso general en el mundo helénico tras las conquistas de Alejandro Magno."
+            }
+        ]
+    },
+    "kosovar": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Kosovo, provincia autónoma de Serbia."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Kosovo o a los kosovares."
+            }
+        ]
+    },
+    "krausismo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Sistema filosófico ideado por el alemán Friedrich Krause a principios del siglo xix, que tuvo larga influencia en España e inspiró la Institución Libre de Enseñanza."
+            }
+        ]
+    },
+    "krausista": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al krausismo."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Seguidor del krausismo."
+            }
+        ]
+    },
+    "kriptón": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Elemento químico de núm. atóm. 36, perteneciente al grupo de los gases nobles, raro en la atmósfera terrestre, presente en los gases volcánicos y en algunas aguas termales, y que se usa en la fabricación de lámparas de fluorescencia (Símb. Kr)."
+            }
+        ]
+    },
+    "kurdo": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural del Kurdistán, pueblo o nación repartido entre los estados de Turquía, Irán, Irak, Siria, Armenia y Azerbaiyán."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al Kurdistán o a los kurdos."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "Lengua irania occidental que hablan los kurdos."
+            },
+            {
+                "number": "4",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al kurdo."
+            }
+        ]
+    },
+    "kuwaití": {
+        "level": "advanced",
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Natural de Kuwait, país de Asia, o de su capital."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo a Kuwait o a los kuwaitíes."
+            }
+        ]
+    },
+    "kárate": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Modalidad de lucha japonesa, basada en golpes secos realizados con el borde de la mano, los codos o los pies, y que es fundamentalmente un arte de defensa."
+            }
+        ]
+    },
+    "karateca": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino y femenino",
+                "definition": "Persona que practica el kárate."
+            }
+        ]
+    },
+    "kermes": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Insecto hemíptero parecido a la cochinilla, que vive en la coscoja y cuya hembra forma las agallitas que dan el color de grana.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "alquermes, carmes, grana."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Compuesto de antimonio que se empleaba como medicamento en las enfermedades respiratorias."
+            }
+        ]
+    },
+    "kilocaloría": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre femenino",
+                "definition": "Unidad de energía equivalente a 1000 calorías (Símb. kcal)."
+            }
+        ]
+    },
+    "kilometraje": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Distancia en kilómetros."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Acción de kilometrar."
+            }
+        ]
+    },
+    "kilométrico": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "adjetivo",
+                "definition": "Perteneciente o relativo al kilómetro."
+            },
+            {
+                "number": "2",
+                "type": "adjetivo",
+                "definition": "De muy larga extensión o duración.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "largo, larga, enorme, extenso, extensa, vasto, vasta, interminable, inacabable, infinito, infinita."
+                    }
+                ]
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
+                "definition": "billete kilométrico.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "billete kilométrico."
+                    }
+                ]
+            }
+        ]
+    },
+    "kiosco": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Construcción pequeña que se instala en la calle u otro lugar público para vender en ella periódicos, flores, etc.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "puesto, tenderete, estanquillo."
+                    }
+                ]
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "definition": "Templete o pabellón en parques o jardines, generalmente abierto por todos sus lados, que entre otros usos ha servido tradicionalmente para celebrar conciertos populares.",
+                "definition_extra": [
+                    {
+                        "type": "Sinónimos",
+                        "content": "templete, pabellón, cenador, pérgola, glorieta."
+                    }
+                ]
+            }
+        ]
+    },
+    "kirsch": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Aguardiente de cerezas."
+            }
+        ]
+    },
+    "kril": {
+        "definitions": [
+            {
+                "number": "1",
+                "type": "nombre masculino",
+                "definition": "Banco de crustáceos planctónicos semejantes al camarón, que constituye el alimento principal de las ballenas."
+            }
+        ]
     }
 }
