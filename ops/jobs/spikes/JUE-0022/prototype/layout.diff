@@ -1,0 +1,12 @@
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 20057f4..e5eef11 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -4,6 +4,7 @@ import { INSTALL_PROMPT_SCRIPT } from '@store/InstallPromptStore';
+ import '../styles/globals.scss';
+ 
+ export const metadata: Metadata = {
++    metadataBase: new URL('https://jueletrado.com'),
+     title: 'Jueletrado',
+     description: 'Donde jugar y aprender a escribir bien van de la mano',
+     icons: {
