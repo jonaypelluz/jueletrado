@@ -259,6 +259,29 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/73
   (efectividad/eficacia); «vitamina C. Se usa…» no se corta; formas sin lema en los datos siguen saliendo
   (alude, acotó); K es intermedio tiene una pregunta de 1 opción (JUE-0015).
 
+## JUE-0017 — Curva de dificultad: qué significa cada nivel (done 2026-12-02)
+PR: https://github.com/jonaypelluz/jueletrado/pull/78 · Informe: [spikes/JUE-0017.md](spikes/JUE-0017.md)
+- Simulación reproducible: `node ops/jobs/spikes/JUE-0017/run.cjs` (determinista, ~1,5 min) → `results.md`;
+  re-banda las filas servidas con bandas candidatas y aplica los filtros reales de cada juego.
+- Criterios fijados (los recogen JUE-0018 y JUE-0019):
+  - bandas es y en: principiante rango ≤ 3000, intermedio 3001–30.000, avanzado > 30.000 o sin rango;
+  - el solape I∩A del 91 % lo causa solo la regla temporal «sin rango → todas sus listas» (`levelsFor`);
+    sin rango → avanzado lo deja en 0 %; umbral I∩A / I < 1 %;
+  - tiempo: intermedio = valor de hoy, principiante ×1,5, avanzado ×0,75 (proporción de wordChain);
+    wordsRain velocidad inicial 1 / 6 / 11; la pausa de feedback fuera del reloj;
+  - spellingBee, definitionMaster y crossWordPuzzle: palabras de la banda del nivel (campo `wordLevel` que
+    escribe el build); wordBuilder: diccionario acumulado ≤ 3000 / ≤ 30.000 / todas;
+  - hecho = mediana de rango estrictamente creciente; mediana de longitud no decreciente.
+- Hallazgos de la 3.ª revisión, resueltos antes del merge:
+  - la simulación cuenta una palabra que solo está en `*_definitions_advanced.json` solo en avanzado, como la
+    sirve el juego; se mantiene la separación principal/avanzado. Pools es 2460 / 5910 / 50.374,
+    definitionMaster ≥ 2 acepciones en intermedio 5145, letras < 5 en intermedio `k w x`;
+  - `words:import-wiktionary` no nivela entradas por `LEVEL_BANDS` (todas `advanced`); solo decide qué palabras
+    nuevas sin lista entran en la lista avanzada. Corregido en JUE-0018 y H7;
+  - en JUE-0019, `levelCounts.ts` lee el mismo conjunto de letras por nivel que los juegos.
+- Preguntas abiertas del informe: principiante 3000 o 5000; wordBuilder acepta o no palabras válidas fuera
+  del nivel; los tiempos son valores de partida, a ajustar jugando.
+
 ## JUE-0016 — Feedback accesible, pantalla de resultados común y móvil (done 2026-12-01)
 PR: https://github.com/jonaypelluz/jueletrado/pull/77
 - `components/FeedbackMark.tsx` (✓/✗ `aria-hidden` + texto oculto «, correcto/incorrecto»; `useFeedbackLabel()`
