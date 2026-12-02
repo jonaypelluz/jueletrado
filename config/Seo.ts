@@ -29,7 +29,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
         accentFixer: {
             title: 'Juego de tildes: agudas, llanas y esdrújulas | Jueletrado',
             description:
-                'Pon la tilde donde va: elige la vocal acentuada o indica que no lleva. Practica agudas, llanas, esdrújulas y la tilde diacrítica jugando.',
+                'Pon la tilde donde va: elige la vocal acentuada o indica que no lleva. Practica la tilde en agudas, llanas y esdrújulas jugando.',
             h1: 'Corregidor de acentos: juego de tildes',
         },
         syllableSplitter: {

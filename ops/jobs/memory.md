@@ -372,3 +372,23 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/79 · Informe: [spikes/JUE-00
   (redirección meta refresh + canonical); **SEO en los dos idiomas**: las reglas en inglés se posicionan y se
   enlazan desde `/en/` (36 URLs); el CNAME `www` lo añade el owner en el DNS.
 - Jobs abiertos desde el informe: JUE-0023 (metadatos) a JUE-0029 (medir después).
+
+## JUE-0023 — SEO: metadatos por página, canonical, hreflang y tarjetas (done 2026-12-02)
+PR: https://github.com/jonaypelluz/jueletrado/pull/80
+- `config/Seo.ts`: título / descripción / H1 por página y locale (tablas del spike JUE-0022) y
+  `buildPageMetadata` (canonical, `alternates.languages` es/en/x-default, Open Graph, Twitter; todos los campos,
+  porque Next mezcla `metadata` de forma superficial). Solo en ficheros de servidor. Rutas desde `GamesRoutes` /
+  `ContentRoutes`; los juegos solo-es (`corregidor-de-acentos`, `separador-de-silabas`) llevan solo `es` + `x-default`.
+- Patrón con `output: 'export'`: `page.tsx` de servidor con `metadata` que pinta `games/<id>/GamePage.tsx`
+  (cliente, el cuerpo de antes). El 404 es servidor + `NotFoundContent` con `noindex`. `DocumentHeadSync` ya
+  solo pone `lang`.
+- `lang="en"` en el HTML servido de `/en/*`: `yarn build` ejecuta `scripts/seo/setHtmlLang.mjs` tras `next build`
+  (en `next dev`, `/en/*` sale `lang="es"` hasta hidratar).
+- `yarn seo:check` (`scripts/seo/checkPages.mjs`) recorre `out/` en CI (feature + deploy): títulos/descripciones
+  únicos y en límite, canonical propio, og/twitter, `lang`, hreflang con vuelta, 17 pares, 2 solo-es, ningún «wordle».
+- Revisión del owner: la descripción del Corregidor de acentos ya no promete «tilde diacrítica»: `buildChallenge`
+  descarta esas palabras (té/te, monosílabos).
+- Residual: los slugs de puntuación siguen en `deletreo` / `spelling` hasta JUE-0024 (su «Done» comprueba que los
+  canonicals los siguen); `out/404.html` lleva dos metas robots (inofensivo); un `/en/...` desconocido sirve el 404
+  es con un mismatch de hidratación (React #418, ya pasaba en main); la clave intl `gamesAllGames` ya no se usa;
+  la imagen OG es genérica hasta JUE-0026.
