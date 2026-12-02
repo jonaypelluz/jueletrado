@@ -3,6 +3,7 @@ import { getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
 import useSpellTower from '@games/spellTower/useSpellTower';
+import WordGameProcessor from '@utils/WordGameProcessor';
 
 jest.mock('@store/WordsContext');
 jest.mock('@services/WordsService', () => ({
@@ -18,6 +19,13 @@ jest.mock('@utils/WordGameProcessor', () => {
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetSessionWords = getSessionWords as jest.Mock;
+const mockWordGameProcessor = WordGameProcessor as unknown as jest.Mock;
+
+/** Serves the batches in order through getSessionWords, then empty batches. */
+const serveDraws = (...batches: string[][]) => {
+    let draw = 0;
+    mockGetSessionWords.mockImplementation(() => Promise.resolve(batches[draw++] ?? []));
+};
 
 const makeContext = (overrides: Partial<ReturnType<typeof useWordsContext>> = {}) => ({
     locale: 'es',
@@ -150,6 +158,55 @@ describe('useSpellTower', () => {
             expect(result.current.incorrectAnswers.length).toBe(1);
         });
     });
+
+    test('stops drawing when a draw brings no new word and never repeats a word', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        mockGetSessionWords.mockResolvedValue(['gato', 'perro']);
+
+        const { result } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+
+        expect((result.current.words ?? []).map(([correct]) => correct)).toEqual(['gato', 'perro']);
+        expect(mockGetSessionWords).toHaveBeenCalledTimes(2);
+    });
+
+    test('draws until it has 15 words with a misspelling and drops the words without one (en)', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ locale: 'en', gameLevel: 'beginner' }));
+        // As in English: no accent variant, so a word without a spelling variant has a single option.
+        mockWordGameProcessor.mockImplementationOnce(() => ({
+            processWord: (word: string) => (word.startsWith('solo') ? [word] : [word, word + 'x']),
+            processWordWithAccent: (word: string) => [word],
+        }));
+        const batch = (from: number) => [
+            ...Array.from({ length: 7 }, (_, i) => `ok${from + i}`),
+            ...Array.from({ length: 8 }, (_, i) => `solo${from + i}`),
+        ];
+        serveDraws(batch(0), batch(7), batch(14));
+
+        const { result } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+
+        const words = result.current.words ?? [];
+        expect(words).toHaveLength(15);
+        words.forEach((options) => {
+            expect(options.length).toBeGreaterThanOrEqual(2);
+            expect(options[0]).toMatch(/^ok/);
+        });
+    });
+
+    test('a draw of new words that all lack a misspelling does not stop the drawing', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ locale: 'en', gameLevel: 'beginner' }));
+        mockWordGameProcessor.mockImplementationOnce(() => ({
+            processWord: (word: string) => (word.startsWith('solo') ? [word] : [word, word + 'x']),
+            processWordWithAccent: (word: string) => [word],
+        }));
+        serveDraws(['ok0', 'solo0'], ['solo1', 'solo2'], ['ok1', 'ok2']);
+
+        const { result } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+
+        expect((result.current.words ?? []).map(([correct]) => correct)).toEqual(['ok0', 'ok1', 'ok2']);
+    });
 });
 
 describe('useSpellTower across games', () => {
@@ -173,15 +230,14 @@ describe('useSpellTower across games', () => {
 
     test('the second game plays a new batch of words, none from the first game', async () => {
         mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
-        mockGetSessionWords
-            .mockResolvedValueOnce(['gato', 'perro'])
-            .mockResolvedValue(['mesa', 'silla']);
+        // Each game's draws end with an empty batch.
+        serveDraws(['gato', 'perro'], [], ['mesa', 'silla']);
 
         const { result } = renderHook(() => useSpellTower());
         await waitFor(() => expect(result.current.showButton).toBe(true));
         await playThrough(result);
 
-        await waitFor(() => expect(mockGetSessionWords).toHaveBeenCalledTimes(2));
+        await waitFor(() => expect(mockGetSessionWords).toHaveBeenCalledTimes(4));
         await waitFor(() => expect(result.current.showButton).toBe(true));
         act(() => { result.current.handleGameStartClick(); });
 

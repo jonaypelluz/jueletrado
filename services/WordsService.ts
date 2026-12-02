@@ -272,6 +272,9 @@ const inLengthWindow = (word: string, { minLen, maxLen }: WordQuery): boolean =>
  * If the filtered pool is empty (first visit or expired), fetches synchronously and
  * returns `sessionSize` words immediately.
  */
+/** Pools with a background top-up in flight. */
+const refetchingPools = new Set<string>();
+
 const getSessionWords = async (
     key: StorageKey,
     sessionSize: number,
@@ -283,12 +286,17 @@ const getSessionWords = async (
     const storageKey = poolKey(key, query.locale, query.level);
 
     const refetchInBackground = () => {
-        getWords(query, setError).then((newWords) => {
-            if (newWords.length) {
-                const latest = StorageService.getItem<string[]>(storageKey) ?? [];
-                StorageService.setItem(storageKey, [...latest, ...newWords]);
-            }
-        });
+        // Back-to-back draws (a game drawing until its round target) top the pool up once.
+        if (refetchingPools.has(storageKey)) return;
+        refetchingPools.add(storageKey);
+        getWords(query, setError)
+            .then((newWords) => {
+                if (newWords.length) {
+                    const latest = StorageService.getItem<string[]>(storageKey) ?? [];
+                    StorageService.setItem(storageKey, [...latest, ...newWords]);
+                }
+            })
+            .finally(() => refetchingPools.delete(storageKey));
     };
 
     let pool = (StorageService.getItem<string[]>(storageKey) ?? []).filter((word) => inLengthWindow(word, query));

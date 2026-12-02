@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AccentChallenge, buildChallenge } from '@utils/AccentGameProcessor';
+import { AccentChallenge, accentVowelAt, buildChallenge } from '@utils/AccentGameProcessor';
+import { drawUntil } from '@utils/SessionDraw';
 import { CHALLENGE_COUNT, LEVEL_FETCH_OPTIONS } from '@games/accentFixer/config';
 import Logger from '@services/Logger';
 import { fetchConfig } from '@config/WordGroupConfig';
@@ -50,6 +51,11 @@ const useAccentFixer = () => {
     const gameStartedRef = useRef(gameStarted);
     const pendingRef = useRef(false);
     useEffect(() => { gameStartedRef.current = gameStarted; }, [gameStarted]);
+    // Level and locale a Play load was started for; a load whose scope changed is discarded.
+    const scopeRef = useRef(`${locale}:${gameLevel}`);
+    useEffect(() => { scopeRef.current = `${locale}:${gameLevel}`; }, [locale, gameLevel]);
+    // Latest Play load: a discarded load leaves the loading UI to a newer one.
+    const loadIdRef = useRef(0);
 
     const endGame = () => {
         setGameStarted(false);
@@ -66,7 +72,7 @@ const useAccentFixer = () => {
         if (index === challenge.accentIndex) {
             setCorrectAnswers((prev) => prev + 1);
         } else {
-            setIncorrectAnswers((prev) => [...prev, [challenge.displayed, challenge.original]]);
+            setIncorrectAnswers((prev) => [...prev, [accentVowelAt(challenge.displayed, index), challenge.original]]);
             setCorrectAnswers((prev) => Math.max(0, prev - 1));
         }
 
@@ -125,23 +131,38 @@ const useAccentFixer = () => {
         setShowButton(false);
         setIsLoadingWords(true);
 
+        const scope = scopeRef.current;
+        const loadId = ++loadIdRef.current;
+        const isStale = () => scopeRef.current !== scope || loadIdRef.current !== loadId;
+        const abandon = () => {
+            if (loadIdRef.current !== loadId) return;
+            setIsLoadingWords(false);
+            setShowButton(true);
+        };
+
         const fullWordSet = await getFullWordSet(locale, setError, setLoadingProgress);
+        if (isStale()) return abandon();
         const levelOptions = LEVEL_FETCH_OPTIONS[gameLevel ?? 'beginner'];
 
         // No level: report it as the word service does for an invalid level and draw nothing.
         if (!gameLevel) setError(new Error('Invalid level specified'));
-        const sessionWords = gameLevel
-            ? await getSessionWords(
-                  StorageService.WORDS_ACCENT,
-                  30,
-                  { locale, level: gameLevel, count: fetchConfig(StorageService.WORDS_ACCENT).count, ...levelOptions },
-                  setError,
+        const builtChallenges = gameLevel
+            ? await drawUntil(
+                  () =>
+                      getSessionWords(
+                          StorageService.WORDS_ACCENT,
+                          30,
+                          { locale, level: gameLevel, count: fetchConfig(StorageService.WORDS_ACCENT).count, ...levelOptions },
+                          setError,
+                      ),
+                  (word) => buildChallenge(word, fullWordSet),
+                  (items) =>
+                      items.length >= CHALLENGE_COUNT &&
+                      items.filter((c) => c.accentIndex !== -1).length >= Math.round(CHALLENGE_COUNT * ACCENTED_RATIO),
+                  isStale,
               )
             : [];
-
-        const builtChallenges = sessionWords
-            .map((word) => buildChallenge(word, fullWordSet))
-            .filter((challenge): challenge is AccentChallenge => challenge !== null);
+        if (builtChallenges === null || isStale()) return abandon();
 
         const selected = selectChallenges(builtChallenges, CHALLENGE_COUNT);
 

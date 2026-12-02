@@ -13,7 +13,7 @@ jest.mock('@services/WordsService', () => ({
 }));
 jest.mock('@utils/WordGameProcessor', () => {
     return jest.fn().mockImplementation(() => ({
-        processWord: (word: string) => [word],
+        processWord: (word: string) => [word, word + 'x'],
         processWordWithAccent: (word: string) => [word],
     }));
 });
