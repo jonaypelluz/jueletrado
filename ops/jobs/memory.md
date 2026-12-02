@@ -279,8 +279,9 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/78 · Informe: [spikes/JUE-00
   - `words:import-wiktionary` no nivela entradas por `LEVEL_BANDS` (todas `advanced`); solo decide qué palabras
     nuevas sin lista entran en la lista avanzada. Corregido en JUE-0018 y H7;
   - en JUE-0019, `levelCounts.ts` lee el mismo conjunto de letras por nivel que los juegos.
-- Preguntas abiertas del informe: principiante 3000 o 5000; wordBuilder acepta o no palabras válidas fuera
-  del nivel; los tiempos son valores de partida, a ajustar jugando.
+- Preguntas del informe, decididas por el owner (2026-12-02): principiante hasta el rango **5000** (no 3000);
+  wordBuilder **acepta y cuenta** cualquier palabra válida fuera del diccionario del nivel. JUE-0018 y JUE-0019
+  actualizados. Los tiempos siguen siendo valores de partida, a ajustar jugando.
 
 ## JUE-0016 — Feedback accesible, pantalla de resultados común y móvil (done 2026-12-01)
 PR: https://github.com/jonaypelluz/jueletrado/pull/77
