@@ -34,6 +34,17 @@ code {
         text-align: right;
     }
 
+    // Link to the same page in the other language, styled like the footer links.
+    .locale-link {
+        font-size: 14px;
+        color: #999;
+        text-decoration: none;
+
+        &:hover, &:focus {
+            text-decoration: underline;
+        }
+    }
+
     // The button is a .btn-primary; only its touch size and the steps' layout are set here.
     .install-app-wrapper {
         display: flex;
@@ -106,6 +117,12 @@ code {
         }
 
         .locale-select {
+            min-height: 44px;
+        }
+
+        .locale-link {
+            display: inline-flex;
+            align-items: center;
             min-height: 44px;
         }
 
