@@ -392,3 +392,19 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/80
   canonicals los siguen); `out/404.html` lleva dos metas robots (inofensivo); un `/en/...` desconocido sirve el 404
   es con un mismatch de hidratación (React #418, ya pasaba en main); la clave intl `gamesAllGames` ya no se usa;
   la imagen OG es genérica hasta JUE-0026.
+
+## JUE-0024 — SEO: sitemap, robots, enlaces es↔en y slugs de puntuación (done 2026-12-04)
+PR: https://github.com/jonaypelluz/jueletrado/pull/81
+- `config/routes.ts` (cliente y servidor): única fuente de rutas con barra final, regla solo-es (ruta en = ruta es),
+  alternates, `INDEXABLE_PAGES` (36), `localeFromPath` y `otherLanguageHref`. Lo usan `Seo.ts`, `app/sitemap.ts`,
+  `Footer` y `Providers`.
+- `app/sitemap.ts` (`force-static`) → `out/sitemap.xml` con 36 `<url>` y hreflang; `public/robots.txt` con la línea
+  `Sitemap:` (no `app/robots.ts`: choca con `public/robots.txt`).
+- Footer: enlace `.locale-link` a la misma página en el otro idioma (solo-es → `/en/games/`, desconocida → home del
+  otro idioma); `setLocale` solo en clic normal (borra storage como el select, incluido el consentimiento de cookies).
+- Puntuación movida a `/reglas-de-ortografia/signos-de-puntuacion/` y `/en/spelling-rules/punctuation/` (id `spelling`
+  igual). Las URLs viejas son páginas de redirección: meta refresh + canonical + `noindex` (GitHub Pages no hace 301).
+- Menú en inglés muestra «Spelling Rules».
+- Los tests `tests/config/{routes,sitemap}.test.ts` fijan 36 / 17 / 2: al añadir una página hay que subirlos.
+- Residual (owner, fuera del repo): CNAME `www → jonaypelluz.github.io`; enviar `https://jueletrado.com/sitemap.xml`
+  en Search Console y Bing cuando esté publicado.

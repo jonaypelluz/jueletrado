@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { ContentRoutes } from '@config/translations/Content';
-import { GamesRoutes } from '@config/translations/Games';
+import { pageAlternates, pagePath } from '@config/routes';
 
 // SEO copy per page and locale (spike JUE-0022, «Títulos, descripciones y H1 propuestos»). Server files only:
 // importing it from a 'use client' file ships every row to the browser. See ops/docs/seo.md.
@@ -110,7 +109,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
                 'Reglas de uso de las letras en español: b y v, g y j, h, ll e y, c, z, q, r y rr, mayúsculas. Con ejemplos y juegos para practicar.',
             h1: 'Reglas de uso de las letras',
         },
-        // Punctuation marks, still at the old /deletreo/ route (JUE-0024 moves the slug).
+        // Punctuation marks, at /signos-de-puntuacion/ since JUE-0024 (the old /deletreo/ redirects there).
         spelling: {
             title: 'Signos de puntuación: reglas y ejemplos | Jueletrado',
             description:
@@ -221,7 +220,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
                 'How to use the letters in Spanish: b and v, g and j, h, ll and y, c, z, q, r and rr, capital letters. With examples.',
             h1: 'Spanish letter rules',
         },
-        // Punctuation marks, still at the old /spelling/ route (JUE-0024 moves the slug).
+        // Punctuation marks, at /punctuation/ since JUE-0024 (the old /spelling/ redirects there).
         spelling: {
             title: 'Spanish Punctuation Marks: Rules and Examples',
             description:
@@ -247,13 +246,6 @@ export const getSeo = (pageId: string, locale: string): SeoEntry => {
     return entry;
 };
 
-/** The page's route with exactly one trailing slash, e.g. /juegos/crucigramas/ (same route merge as WordsContext). */
-const pagePath = (pageId: string, locale: string): string => {
-    const route = { ...ContentRoutes[locale], ...GamesRoutes[locale] }[pageId];
-    if (!route) throw new Error(`No route for ${pageId} (${locale})`);
-    return route.endsWith('/') ? route : `${route}/`;
-};
-
 /**
  * Full metadata of an indexable page: every field set, since Next merges metadata shallowly per segment and a
  * missing one would inherit the layout's. An ES-only page (its en route is the es one) gets no `en` alternate.
@@ -261,16 +253,11 @@ const pagePath = (pageId: string, locale: string): string => {
 export const buildPageMetadata = (pageId: string, locale: string): Metadata => {
     const { title, description } = getSeo(pageId, locale);
     const url = pagePath(pageId, locale);
-    const esUrl = pagePath(pageId, 'es');
-    const enUrl = pagePath(pageId, 'en');
-    const languages: Record<string, string> = { es: esUrl };
-    if (enUrl !== esUrl) languages.en = enUrl;
-    languages['x-default'] = esUrl;
 
     return {
         title,
         description,
-        alternates: { canonical: url, languages },
+        alternates: { canonical: url, languages: pageAlternates(pageId) },
         openGraph: {
             type: 'website',
             siteName: 'Jueletrado',

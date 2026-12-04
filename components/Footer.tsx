@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useIntl } from 'react-intl';
 import LocalesConfig from '@config/LocaleConfig';
+import { otherLanguageHref } from '@config/routes';
 import { LocaleConfig } from '@models/types';
 import { useWordsContext } from '@store/WordsContext';
 import CookieConsent from './CookieConsent';
@@ -14,6 +15,9 @@ const Foot: React.FC = () => {
     const intl = useIntl();
     const { locale, setLocale, currentRoutes } = useWordsContext();
     const router = useRouter();
+    const other = otherLanguageHref(usePathname() ?? '/');
+    const otherName = LocalesConfig.find((loc: LocaleConfig) => loc.lang === other.locale)?.name;
+    if (!otherName) throw new Error(`No LocalesConfig entry for ${other.locale}`);
 
     const [showModal, setShowModal] = useState(true);
 
@@ -52,6 +56,18 @@ const Foot: React.FC = () => {
                     </option>
                 ))}
             </select>
+            <Link
+                className="locale-link"
+                href={other.href}
+                hrefLang={other.locale}
+                onClick={(e) => {
+                    // A modified click opens a new tab: keep this tab's locale and storage.
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    setLocale(other.locale);
+                }}
+            >
+                {otherName}
+            </Link>
             <InstallAppButton />
             <div className="footer-links">
                 <p>
