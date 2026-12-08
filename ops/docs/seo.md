@@ -17,11 +17,44 @@ not overwrite them.
   `alternates.languages` (`es`, `en`, `x-default` = es), `openGraph` (`website`, `Jueletrado`, `es_ES` / `en_GB`, url,
   title, description, the OG image) and `twitter` (`summary_large_image`). It always sets every field: Next merges
   metadata shallowly per segment, so a missing one would inherit the root layout's.
-- Paths come from `GamesRoutes` / `ContentRoutes` with one trailing slash; `metadataBase` (`SITE_URL`, root
-  `app/layout.tsx`) makes them absolute. A page whose en route equals its es route (ES-only game) gets no `en`
-  alternate.
+- Paths come from `config/routes.ts` (`pagePath`, `pageAlternates`, built from `GamesRoutes` / `ContentRoutes`) with
+  one trailing slash; `metadataBase` (`SITE_URL`, root `app/layout.tsx`) makes them absolute. A page whose en route
+  equals its es route (ES-only game) gets no `en` alternate.
 - **Import it only from server files** (`app/**/page.tsx`, `app/not-found.tsx`, `app/layout.tsx`). A `'use client'`
   import would ship every row to the browser. Pages pass the `h1` down as a prop.
+
+## `config/routes.ts`
+
+Client-safe (no SEO copy, no React), so `Footer` and `Providers` import it too. `routesOf(locale)` merges
+`ContentRoutes` and `GamesRoutes`; `pagePath(id, locale)` (throws `No route for <id> (<locale>)`); `isEsOnly(id)` (en
+route = es route); `pageAlternates(id)` (relative `es`, `en` unless ES-only, `x-default` = es); `INDEXABLE_PAGES` (36:
+es entry per id, en entry unless ES-only); `localeFromPath(pathname)` (`/en`, `/en/…` = `en`, else `es`);
+`otherLanguageHref(pathname)` (see Language link).
+
+The punctuation page lives at `/reglas-de-ortografia/signos-de-puntuacion/` and `/en/spelling-rules/punctuation/`
+(page id `spelling`).
+
+## Sitemap and robots
+
+`app/sitemap.ts` (`force-static`) writes `out/sitemap.xml` from `INDEXABLE_PAGES`: one `<url>` per indexable page
+(36) with its absolute `xhtml:link` alternates, the same as its `<head>` (`pageAlternates`). No `lastmod`,
+`changefreq` or `priority`. Redirect pages and the 404 are not listed. `public/robots.txt` ends with
+`Sitemap: https://jueletrado.com/sitemap.xml`.
+
+## Language link
+
+The footer shows a link to the same page in the other language (`a.locale-link`, `hrefLang`, the `LocalesConfig`
+name; a missing entry throws), next to the language `<select>`, which stays. `otherLanguageHref(pathname)`: a paired
+page links to its partner, an ES-only game to `/en/games/`, an unknown path to the other language's home. Clicking it
+also calls `setLocale`. The header shows Games and Spelling rules in both languages.
+
+## Moved pages
+
+Static export has no 301s. The old URL keeps a server `page.tsx` (no `MainLayout`) with `metadata` = the target's
+title, `robots: { index: false, follow: true }`, `alternates.canonical` = the new path (no languages), and renders
+`<meta httpEquiv="refresh" content="0;url=<new path>">` (hoisted into `<head>`) plus a `<p>` with a plain `<a>` to
+the new page. Example: `app/reglas-de-ortografia/deletreo/page.tsx`, `app/en/spelling-rules/spelling/page.tsx`.
+`yarn seo:check` skips them (noindex).
 
 ## Adding a page or a game
 
@@ -32,6 +65,9 @@ not overwrite them.
    [game-conventions.md](game-conventions.md)).
 3. `yarn build && yarn seo:check`; update `EXPECTED_PAGES` / `EXPECTED_PAIRS` / `ES_ONLY` in
    `scripts/seo/checkPages.mjs`.
+4. The sitemap entry and the footer language link come from the route tables, nothing to add. But
+   `tests/config/routes.test.ts` and `tests/config/sitemap.test.ts` hardcode the counts (36 pages, 17 pairs, the 2
+   ES-only games): bump them.
 
 Hero H1: the game pages and `HomeContent` show the Seo `h1` while the context locale equals the route's
 (`routeLocale` prop); when a returning user's stored locale differs, `WordsContext` switches the UI and the hero falls

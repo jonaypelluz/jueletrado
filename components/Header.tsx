@@ -15,8 +15,7 @@ import '@styles/Header.scss';
 const Head: React.FC = () => {
     const intl = useIntl();
     const pathname = usePathname() ?? '/';
-    const { locale, wordOfTheDay, gameLevel, currentRoutes, generalLoading, isLoading } =
-        useWordsContext();
+    const { wordOfTheDay, gameLevel, currentRoutes, generalLoading, isLoading } = useWordsContext();
     useDailyWord();
     const { selectLevel, loadAllLevels } = useLevelLoader();
     const [navOpen, setNavOpen] = useState(false);
@@ -24,7 +23,7 @@ const Head: React.FC = () => {
 
     const navItems = [
         { href: currentRoutes.games, labelId: 'headerGames' },
-        ...(locale === 'es' ? [{ href: currentRoutes.spellingRules, labelId: 'headerRules' }] : []),
+        { href: currentRoutes.spellingRules, labelId: 'headerRules' },
     ];
 
     const levelTranslations: Record<string, string> = {
