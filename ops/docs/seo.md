@@ -92,7 +92,7 @@ and en share it). The other pages (`games`, `spellingRules`, `cookies`, `privacy
 `public/images/og/default.png`: the wordmark on the band over black.
 
 `yarn og:build` (`scripts/og/buildOgImage.mjs`) renders all of them with Chrome/Chromium like `yarn icons:build`,
-stepping the JPEG quality down (85 → 45) until under 150 KB; it exits 1 when a card stays over or its art did not
+stepping the JPEG quality down (85 → 35) until under 150 KB (1 KB = 1000 bytes); it exits 1 when a card stays over or its art did not
 load. Commit the images (`default.png` only when its design changed: a re-render differs byte-wise).
 
 ## `yarn seo:check`

@@ -13,8 +13,8 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const STYLES_DIR = path.join(ROOT_DIR, 'styles');
 const OG_IMAGES_JSON = path.join(ROOT_DIR, 'config', 'ogImages.json');
 
-const CARD_MAX_BYTES = 80 * 1024;
-const BG_MAX_BYTES = 150 * 1024;
+const CARD_MAX_BYTES = 80_000;
+const BG_MAX_BYTES = 150_000;
 
 const publicFile = (src: string) => path.join(PUBLIC_DIR, src.replace(/^\//, ''));
 

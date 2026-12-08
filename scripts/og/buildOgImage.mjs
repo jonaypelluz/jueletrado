@@ -20,10 +20,10 @@ const MAIN_COLOR = '#3399ff'; // $main-color in styles/variables.scss
 const BACKGROUND = '#000000'; // header colour, the manifests' theme_color
 const WIDTH = 1200;
 const HEIGHT = 630;
-const MAX_BYTES = 150 * 1024;
+const MAX_BYTES = 150_000;
 const OG_DIR = path.join(ROOT, 'public', 'images', 'og');
 const FILE = path.join(OG_DIR, 'default.png');
-const JPEG_QUALITIES = [85, 75, 65, 55, 45];
+const JPEG_QUALITIES = [85, 75, 65, 55, 45, 35];
 const OG_IMAGES = JSON.parse(readFileSync(path.join(ROOT, 'config', 'ogImages.json'), 'utf8'));
 const ART = HEIGHT; // the art square's side, left of the wordmark panel
 
@@ -72,8 +72,8 @@ const renderPage = async (page, pageId, art) => {
     const shot = await screenshotUnder(page, { type: 'jpeg', maxBytes: MAX_BYTES, qualities: JPEG_QUALITIES, omitBackground: false });
     const file = path.join(OG_DIR, `${pageId}.jpg`);
     writeFileSync(file, shot.buffer);
-    console.log(`${path.relative(ROOT, file)} ${WIDTH}x${HEIGHT} ${Math.round(shot.buffer.length / 1024)} KB q${shot.quality}`);
-    return shot.over ? `${pageId}: over ${MAX_BYTES / 1024} KB at quality ${shot.quality}` : null;
+    console.log(`${path.relative(ROOT, file)} ${WIDTH}x${HEIGHT} ${Math.round(shot.buffer.length / 1000)} KB q${shot.quality}`);
+    return shot.over ? `${pageId}: over ${MAX_BYTES / 1000} KB at quality ${shot.quality}` : null;
 };
 
 const main = async () => {
@@ -98,9 +98,9 @@ const main = async () => {
         await browser.close();
     }
     const { size } = statSync(FILE);
-    console.log(`${path.relative(ROOT, FILE)} ${WIDTH}x${HEIGHT} ${Math.round(size / 1024)} KB`);
+    console.log(`${path.relative(ROOT, FILE)} ${WIDTH}x${HEIGHT} ${Math.round(size / 1000)} KB`);
     if (size >= MAX_BYTES) {
-        console.error(`Larger than ${MAX_BYTES / 1024} KB: simplify the art.`);
+        console.error(`Larger than ${MAX_BYTES / 1000} KB: simplify the art.`);
         process.exit(1);
     }
     if (problems.length) {

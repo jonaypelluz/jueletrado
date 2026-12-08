@@ -14,9 +14,9 @@ import puppeteer from 'puppeteer-core';
 import { ROOT, findChrome, screenshotUnder } from '../smoke/lib.mjs';
 
 const PUBLIC = path.join(ROOT, 'public');
-const QUALITIES = [80, 70, 60, 50, 40, 30];
-const CARD = { size: 480, maxBytes: 80 * 1024 };
-const BG = { width: 1024, maxBytes: 150 * 1024 };
+const QUALITIES = [80, 70, 60, 50, 40, 30, 20];
+const CARD = { size: 480, maxBytes: 80_000 };
+const BG = { width: 1024, maxBytes: 150_000 };
 const RULES_ART = ['Accentuation.png', 'Orthography.png', 'Spelling.png']; // imgSrc in config/translations/Content.ts
 
 const pngsIn = (dir, filter = () => true) =>
@@ -69,7 +69,7 @@ const main = async () => {
             const shot = await screenshotUnder(page, { type: 'webp', maxBytes, qualities: QUALITIES, omitBackground: true });
             const out = file.replace(/\.png$/, '.webp');
             writeFileSync(out, shot.buffer);
-            console.log(`${path.relative(ROOT, out)} ${width}x${height} ${Math.round(shot.buffer.length / 1024)} KB q${shot.quality}`);
+            console.log(`${path.relative(ROOT, out)} ${width}x${height} ${Math.round(shot.buffer.length / 1000)} KB q${shot.quality}`);
             if (shot.over) over.push(path.relative(ROOT, out));
         }
     } finally {

@@ -103,14 +103,14 @@ the icon design, and commit the PNGs.
 
 Renders the social cards from inline SVG with Chrome/Chromium (`scripts/og/buildOgImage.mjs`): the generic
 `public/images/og/default.png` and one `public/images/og/<pageId>.jpg` per entry of `config/ogImages.json` (1200×630,
-< 150 KB). Run it after changing the design or `config/ogImages.json`, and commit the images. Exits 1 when a card
+< 150 KB, 1 KB = 1000 bytes). Run it after changing the design or `config/ogImages.json`, and commit the images. Exits 1 when a card
 is over budget or its art did not load, 2 without a browser. See [seo.md](seo.md).
 
 ### `yarn images:build`
 
 Writes the WebP the pages reference next to each source PNG (`scripts/images/buildImages.mjs`, Chrome/Chromium):
 `public/images/games/*.png`, `public/images/home/*.png` and the rules cards `public/images/*.png` at 480×480
-(< 80 KB); the game backgrounds `public/games/*Bg.png` 1024 wide (< 150 KB). Each steps its quality down (80 → 30)
+(< 80 KB, 1 KB = 1000 bytes); the game backgrounds `public/games/*Bg.png` 1024 wide (< 150 KB). Each steps its quality down (80 → 20)
 until it fits; prints `path WxH KB q`. Exits 1 listing the images still over budget, 2 without a browser. Run it
 after adding or changing a source PNG, and commit the WebP. `tests/config/images.test.ts` checks every referenced
 image is a WebP under its budget.

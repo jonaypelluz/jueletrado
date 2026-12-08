@@ -25,7 +25,7 @@ const MAX_TITLE = 60;
 const MAX_DESCRIPTION = 155;
 const EXPECTED_PAGES = 36;
 const EXPECTED_PAIRS = 17;
-const MAX_OG_IMAGE_BYTES = 150 * 1024;
+const MAX_OG_IMAGE_BYTES = 150_000;
 const OG_IMAGES = JSON.parse(readFileSync(path.join(ROOT, 'config', 'ogImages.json'), 'utf8'));
 const ES_ONLY = ['/juegos/corregidor-de-acentos/', '/juegos/separador-de-silabas/'].map((p) => SITE_URL + p);
 
