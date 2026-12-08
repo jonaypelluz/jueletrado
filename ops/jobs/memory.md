@@ -408,3 +408,19 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/81
 - Los tests `tests/config/{routes,sitemap}.test.ts` fijan 36 / 17 / 2: al añadir una página hay que subirlos.
 - Residual (owner, fuera del repo): CNAME `www → jonaypelluz.github.io`; enviar `https://jueletrado.com/sitemap.xml`
   en Search Console y Bing cuando esté publicado.
+
+## JUE-0026 — SEO: imagen OG por juego e imágenes de tarjeta y fondo ligeras (done 2026-12-08)
+PR: https://github.com/jonaypelluz/jueletrado/pull/83
+- `config/ogImages.json` (pageId → arte PNG) es la única lista de tarjetas OG: la lee `yarn og:build` (JPEG 1200×630
+  por página, < 150 KB) y la importa `config/Seo.ts` (`ogImageOf`); páginas fuera de la lista siguen con `default.png`
+  (games, spellingRules, cookies, privacy). 15 tarjetas: 11 juegos, home y las 3 subpáginas de reglas.
+- `yarn images:build` (`scripts/images/buildImages.mjs`, Chrome/puppeteer, no sharp) genera WebP junto a cada PNG:
+  tarjetas/héroes 480² < 80 KB, fondos `*Bg.webp` 1024 de ancho < 150 KB. Las imágenes generadas se commitean; CI
+  no corre los generadores. Presupuestos en KB decimales (1 KB = 1000 B) en scripts, test y `seo:check`.
+- 480 px y no ~600: a 600² `definitionMaster` no baja de 80 KB. Tarjetas algo blandas en escritorio DPR-2.
+- `seo:check` comprueba que el fichero og:image existe en `out/`, pesa < 150 KB y se declara 1200×630.
+- LCP móvil: de 7–15 s a 2.1–2.9 s en las 6 URLs del spike JUE-0022; CLS ≤ 0.03.
+- Residual: fondos de nivel `public/images/levels/*Bg.png` (2.2–2.5 MB) sin convertir (cargan con la lista de niveles
+  abierta de un visitante que vuelve); el héroe de home cambia a imagen aleatoria tras montar (segunda descarga, TBT
+  de `/` 864 ms); `og:build` re-renderiza `default.png` (diff solo de bytes: revertir); los PNG fuente siguen en
+  `public/` y se copian a `out/` sin referencias; `orthography.jpg` (149 440 B) roza el límite.
