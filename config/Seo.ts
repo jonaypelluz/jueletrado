@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageAlternates, pagePath } from '@config/routes';
+import ogImages from '@config/ogImages.json';
 
 // SEO copy per page and locale (spike JUE-0022, «Títulos, descripciones y H1 propuestos»). Server files only:
 // importing it from a 'use client' file ships every row to the browser. See ops/docs/seo.md.
@@ -7,6 +8,10 @@ import { pageAlternates, pagePath } from '@config/routes';
 export const SITE_URL = 'https://jueletrado.com';
 
 const OG_IMAGE = { url: '/images/og/default.png', width: 1200, height: 630 };
+// A page listed in config/ogImages.json has its own card (yarn og:build); the rest share the default one.
+const ogImageOf = (pageId: string) =>
+    Object.hasOwn(ogImages, pageId) ? { ...OG_IMAGE, url: `/images/og/${pageId}.jpg` } : OG_IMAGE;
+
 const OG_LOCALES: Record<string, string> = { es: 'es_ES', en: 'en_GB' };
 
 type SeoEntry = { title: string; description: string; h1: string };
@@ -253,6 +258,7 @@ export const getSeo = (pageId: string, locale: string): SeoEntry => {
 export const buildPageMetadata = (pageId: string, locale: string): Metadata => {
     const { title, description } = getSeo(pageId, locale);
     const url = pagePath(pageId, locale);
+    const image = ogImageOf(pageId);
 
     return {
         title,
@@ -265,8 +271,8 @@ export const buildPageMetadata = (pageId: string, locale: string): Metadata => {
             url,
             title,
             description,
-            images: [OG_IMAGE],
+            images: [image],
         },
-        twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
+        twitter: { card: 'summary_large_image', title, description, images: [image.url] },
     };
 };

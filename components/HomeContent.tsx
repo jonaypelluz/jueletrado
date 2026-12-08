@@ -6,19 +6,12 @@ import Games from '@components/Games';
 import Hero from '@components/Hero';
 import LevelList from '@components/LevelList';
 import LoadingScreen from '@components/LoadingScreen';
+import { HOME_HERO_IMAGES } from '@config/HomeConfig';
 import MainLayout from '@layouts/MainLayout';
 import useLevelLoader from '@hooks/useLevelLoader';
 import { areWordGroupsCached } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
 import '@styles/HomeContent.scss';
-
-const mainImageArray: string[] = [
-    '/images/home/Jueletrado_1.png',
-    '/images/home/Jueletrado_2.png',
-    '/images/home/Jueletrado_3.png',
-    '/images/home/Jueletrado_4.png',
-    '/images/home/Jueletrado_5.png',
-];
 
 interface HomeContentProps {
     h1: string;
@@ -34,9 +27,9 @@ const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale }) => {
     // Keep the random hero image stable across renders. Picking it inside a
     // useState initializer would re-randomize between server and client; this
     // effect picks it once after mount to avoid hydration mismatch.
-    const [currentImage, setCurrentImage] = useState<string>(mainImageArray[0]);
+    const [currentImage, setCurrentImage] = useState<string>(HOME_HERO_IMAGES[0]);
     useEffect(() => {
-        setCurrentImage(mainImageArray[Math.floor(Math.random() * mainImageArray.length)]);
+        setCurrentImage(HOME_HERO_IMAGES[Math.floor(Math.random() * HOME_HERO_IMAGES.length)]);
     }, []);
 
     const handlePopulateDBClick = (level: string) => {
