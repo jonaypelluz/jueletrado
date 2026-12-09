@@ -24,7 +24,13 @@ const GamesList: React.FC = () => {
                         <Link href={game.link}>
                             <div className="card">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img alt={game.title} src={game.imgSrc} />
+                                <img
+                                    alt={game.title}
+                                    src={game.imgSrc}
+                                    width={480}
+                                    height={480}
+                                    loading={index >= 4 ? 'lazy' : 'eager'}
+                                />
                                 <div className="card-meta">
                                     <h3>{game.title}</h3>
                                     <p>{game.subtitle}</p>

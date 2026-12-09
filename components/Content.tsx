@@ -19,7 +19,7 @@ const ContentList: React.FC = () => {
                         <Link href={content.link}>
                             <div className="card">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img alt={content.title} src={content.imgSrc} />
+                                <img alt={content.title} src={content.imgSrc} width={480} height={480} loading="eager" />
                                 <div className="card-meta">
                                     <h3>{content.title}</h3>
                                     <p>{content.subtitle}</p>

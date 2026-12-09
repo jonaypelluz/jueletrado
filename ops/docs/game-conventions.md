@@ -23,7 +23,8 @@ are in the [index](README.md#reglas-del-repo) — not repeated here. This doc is
 | `app/juegos/<spanish-slug>/page.tsx` | ES route: server file, exports `metadata` and renders `GamePage` (see [seo.md](seo.md)) |
 | `app/en/games/<english-slug>/page.tsx` | EN route, same server wrapper with `'en'` (locale from URL via `IntlProviderClient`) |
 | `styles/<GameId>.scss` | game styles (PascalCase file name, e.g. `SpellTower.scss`) |
-| `public/images/games/<gameId>.png` | card/hero image (placeholder copy if no asset yet) |
+| `public/images/games/<gameId>.png` | card/hero source image (placeholder copy if no asset yet); the pages reference the `.webp` from `yarn images:build` |
+| `public/games/<gameId>Bg.png` | game background source; `styles/<GameId>.scss` references the `<gameId>Bg.webp` from `yarn images:build` |
 
 Page template (exact shape used by all existing games — see `games/spellTower/GamePage.tsx` and
 `app/juegos/la-torre-de-la-ortografia/page.tsx`). The client body, `games/<gameId>/GamePage.tsx`:
@@ -80,9 +81,11 @@ the game name. When the context locale differs from the route's, the hero falls 
 ## Registration in `config/translations/Games.ts`
 
 1. `GamesRoutes`: add `<gameId>: '/juegos/<spanish-slug>'` under `es` and `<gameId>: '/en/games/<english-slug>'` under `en`.
-2. `GamesTranslations`: append a `GamePreConfig`: `id`, `imgSrc: '/images/games/<gameId>.png'`, `title`, `description`, `subtitle`, `gameRules` (`gameGoal`, `howToPlay[]`, `additionalRules[]`, `tips[]`) — ALL with `en` + `es` variants.
+2. `GamesTranslations`: append a `GamePreConfig`: `id`, `imgSrc: '/images/games/<gameId>.webp'`, `title`, `description`, `subtitle`, `gameRules` (`gameGoal`, `howToPlay[]`, `additionalRules[]`, `tips[]`) — ALL with `en` + `es` variants.
 3. `config/Seo.ts`: add the game's `es` row and its `en` row (`title`, `description`, `h1`; see [seo.md](seo.md)),
    then update the counts in `scripts/seo/checkPages.mjs`.
+4. Images: run `yarn images:build` (card and background WebP), add `"<gameId>": "images/games/<gameId>.png"` to
+   `config/ogImages.json`, run `yarn og:build` (its OG card), and commit the generated images.
 
 The home page game list is generated from `GamesTranslations` via `createAllGamesConfig` (`hooks/useGamesConfig.ts`) — no extra registration needed.
 

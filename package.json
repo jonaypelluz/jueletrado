@@ -14,6 +14,7 @@
         "seo:check": "node scripts/seo/checkPages.mjs",
         "icons:build": "node scripts/icons/buildIcons.mjs",
         "og:build": "node scripts/og/buildOgImage.mjs",
+        "images:build": "node scripts/images/buildImages.mjs",
         "test:watch": "jest --watch",
         "words:build": "tsx scripts/words/buildWordData.ts",
         "words:merge": "tsx scripts/words/mergeWords.ts",

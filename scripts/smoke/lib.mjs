@@ -1,6 +1,7 @@
 /**
- * Shared helpers of the browser scripts (smoke, mobile audit, install check, icons): browser finder, static server of
- * ./out, game pages, level loading and the Play button. Importing this module runs nothing.
+ * Shared helpers of the browser scripts (smoke, mobile audit, install check, icons, OG and WebP images): browser finder,
+ * static server of ./out, game pages, level loading, the Play button and the size-budgeted screenshot. Importing this
+ * module runs nothing.
  */
 import { createServer } from 'node:http';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -40,7 +41,20 @@ export const findChrome = () => {
     }
 };
 
-export const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.woff2': 'font/woff2' };
+export const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.woff2': 'font/woff2' };
+
+/**
+ * Screenshots `page` as `type` (jpeg or webp) at each quality in turn, highest first, and returns the first buffer
+ * under `maxBytes` with its quality; when none fits, the last one with `over: true`.
+ */
+export const screenshotUnder = async (page, { type, maxBytes, qualities, omitBackground }) => {
+    let shot;
+    for (const quality of qualities) {
+        shot = { buffer: Buffer.from(await page.screenshot({ type, quality, omitBackground })), quality };
+        if (shot.buffer.length < maxBytes) return shot;
+    }
+    return { ...shot, over: true };
+};
 
 /** Serves ./out like the static host does (a folder serves its index.html). */
 export const serveOut = () =>

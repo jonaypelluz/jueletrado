@@ -34,7 +34,7 @@ const GamesRoutes: Translations = {
 const GamesTranslations: GamePreConfig[] = [
     {
         id: 'spellTower',
-        imgSrc: '/images/games/spellTower.png',
+        imgSrc: '/images/games/spellTower.webp',
         title: {
             en: 'The Spelling Tower',
             es: 'La torre de la ortografía',
@@ -88,7 +88,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'wordsRain',
-        imgSrc: '/images/games/wordsRain.png',
+        imgSrc: '/images/games/wordsRain.webp',
         title: {
             en: 'Word Rain',
             es: 'Lluvia de palabras',
@@ -140,7 +140,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'wordBuilder',
-        imgSrc: '/images/games/wordBuilder.png',
+        imgSrc: '/images/games/wordBuilder.webp',
         title: {
             en: 'Word Builder',
             es: 'Constructor de palabras',
@@ -193,7 +193,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'wordFinder',
-        imgSrc: '/images/games/wordFinder.png',
+        imgSrc: '/images/games/wordFinder.webp',
         title: {
             en: 'Word Finder',
             es: 'Buscador de palabras',
@@ -246,7 +246,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'definitionMaster',
-        imgSrc: '/images/games/definitionMaster.png',
+        imgSrc: '/images/games/definitionMaster.webp',
         title: {
             en: 'Master of Definitions',
             es: 'Maestro de las definiciones',
@@ -298,7 +298,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'crossWordPuzzle',
-        imgSrc: '/images/games/crossWordPuzzle.png',
+        imgSrc: '/images/games/crossWordPuzzle.webp',
         title: {
             en: 'Crossword Puzzle',
             es: 'Crucigramas',
@@ -352,7 +352,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'accentFixer',
-        imgSrc: '/images/games/accentFixer.png',
+        imgSrc: '/images/games/accentFixer.webp',
         availableLocales: ['es'],
         title: {
             en: 'Accent Fixer',
@@ -407,7 +407,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'letterMatcher',
-        imgSrc: '/images/games/letterMatcher.png',
+        imgSrc: '/images/games/letterMatcher.webp',
         title: {
             en: 'Letter Master',
             es: 'Maestro de letras',
@@ -457,7 +457,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'syllableSplitter',
-        imgSrc: '/images/games/syllableSplitter.png',
+        imgSrc: '/images/games/syllableSplitter.webp',
         availableLocales: ['es'],
         title: {
             en: 'Syllable Splitter',
@@ -510,7 +510,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'spellingBee',
-        imgSrc: '/images/games/spellingBee.png',
+        imgSrc: '/images/games/spellingBee.webp',
         title: {
             en: 'Spelling Bee',
             es: 'Abeja deletreadora',
@@ -558,7 +558,7 @@ const GamesTranslations: GamePreConfig[] = [
     },
     {
         id: 'wordChain',
-        imgSrc: '/images/games/wordChain.png',
+        imgSrc: '/images/games/wordChain.webp',
         title: {
             en: 'Word Chain',
             es: 'Cadena de palabras',

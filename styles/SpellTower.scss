@@ -38,7 +38,7 @@ $spell-tower-background-borders: vars.$main-color-dark, vars.$secondary-color-da
 
     &::before {
         opacity: 0.3;
-        background-image: url('/games/spellTowerBg.png');
+        background-image: url('/games/spellTowerBg.webp');
     }
 
     .spell-tower-top {
@@ -102,6 +102,6 @@ $spell-tower-background-borders: vars.$main-color-dark, vars.$secondary-color-da
 
     &::before {
         opacity: 0.2;
-        background-image: url('/games/spellTowerBg.png');
+        background-image: url('/games/spellTowerBg.webp');
     }
 }
