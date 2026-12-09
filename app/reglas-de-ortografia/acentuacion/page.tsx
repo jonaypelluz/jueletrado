@@ -1,5 +1,6 @@
 import React from 'react';
 import { buildPageMetadata, getSeo } from '@config/Seo';
+import PracticeLinks from '@components/PracticeLinks';
 import { createContentConfig } from '@hooks/useContentConfig';
 import Hero from '@components/Hero';
 import MainLayout from '@layouts/MainLayout';
@@ -76,6 +77,7 @@ const Accentuation: React.FC = () => {
                     </div>
                 </div>
             </div>
+            <PracticeLinks ruleId="accentuation" locale="es" />
         </MainLayout>
     );
 };

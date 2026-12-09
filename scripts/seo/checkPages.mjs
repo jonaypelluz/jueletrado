@@ -13,6 +13,10 @@
  * titles and descriptions, 17 es/en pairs, exactly the 2 es-only games and every page of config/ogImages.json using its
  * own card (/images/og/<pageId>.jpg) on at least one page.
  *
+ * Body links (JUE-0025): every game page has a `.game-about` block with a 120–200 word paragraph and at least 2
+ * links to other games; every spelling rule page links to at least 1 game from its `.game-about` block; the home
+ * pages have a non-empty `.game-about` paragraph. Every linked game must be an indexable page in out/.
+ *
  * Prints one line per failure and exits 1; prints `OK: N pages` and exits 0 when clean; exits 2 without out/.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -28,6 +32,10 @@ const EXPECTED_PAIRS = 17;
 const MAX_OG_IMAGE_BYTES = 150_000;
 const OG_IMAGES = JSON.parse(readFileSync(path.join(ROOT, 'config', 'ogImages.json'), 'utf8'));
 const ES_ONLY = ['/juegos/corregidor-de-acentos/', '/juegos/separador-de-silabas/'].map((p) => SITE_URL + p);
+const GAME_PAGE = /^\/(juegos|en\/games)\/[^/]+\/$/;
+const RULE_PAGE = /^\/(reglas-de-ortografia|en\/spelling-rules)\//;
+const HOME_PAGE = /^\/(en\/)?$/;
+const ABOUT_WORDS = [120, 200];
 
 if (!existsSync(OUT)) {
     console.error(`No ${OUT}: run yarn build first.`);
@@ -129,7 +137,30 @@ for (const file of walk(OUT)) {
         fail(url, `x-default ${alternates.get('x-default')} differs from es alternate ${alternates.get('es')}`);
     if (alternates.get(locale) !== url) fail(url, `own ${locale} alternate ${alternates.get(locale)} is not the page's own URL`);
 
-    pages.set(url, { title, description, alternates });
+    // Body: the about block and its links to games.
+    const pagePath = url.slice(SITE_URL.length);
+    const about = root.querySelector('.game-about');
+    const aboutText = (about?.querySelector('p')?.text ?? '').trim();
+    const gameLinks = (about?.querySelectorAll('a') ?? [])
+        .map((a) => attr(a, 'href') ?? '')
+        .filter((href) => GAME_PAGE.test(href) && SITE_URL + href !== url);
+    if (GAME_PAGE.test(pagePath)) {
+        const words = aboutText ? aboutText.split(/\s+/).length : 0;
+        if (words < ABOUT_WORDS[0] || words > ABOUT_WORDS[1])
+            fail(url, `about text has ${words} words, expected ${ABOUT_WORDS[0]}–${ABOUT_WORDS[1]}`);
+        if (gameLinks.length < 2) fail(url, `${gameLinks.length} related game link(s), expected at least 2`);
+    } else if (RULE_PAGE.test(pagePath)) {
+        if (gameLinks.length < 1) fail(url, 'no «Practica con…» link to a game');
+    } else if (HOME_PAGE.test(pagePath) && !aboutText) fail(url, 'missing home about paragraph');
+
+    pages.set(url, { title, description, alternates, gameLinks });
+}
+
+// Linked games exist.
+for (const [url, { gameLinks }] of pages) {
+    for (const href of gameLinks) {
+        if (!pages.has(SITE_URL + href)) fail(url, `game link ${href} is not an indexable page in out/`);
+    }
 }
 
 // Alternates: each target exists in out/ (indexable) and links back.

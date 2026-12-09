@@ -1,0 +1,43 @@
+// «Sobre este juego», «Juegos relacionados», «Practica con…» and the home paragraph (JUE-0025).
+.game-about {
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 12px;
+    box-sizing: border-box;
+    margin-top: 24px;
+    padding: 24px;
+
+    h2 {
+        font-size: 24px;
+        margin: 0 0 8px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 0 0 16px;
+    }
+
+    p:last-child,
+    ul:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.game-about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        font-size: 18px;
+    }
+
+    a {
+        color: inherit;
+        font-weight: bold;
+    }
+}

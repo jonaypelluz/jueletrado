@@ -16,11 +16,13 @@ import '@styles/HomeContent.scss';
 interface HomeContentProps {
     h1: string;
     routeLocale: 'es' | 'en';
+    children?: React.ReactNode;
 }
 
 // The hero shows the route's SEO H1 (config/Seo.ts, passed by the server page); once the context locale differs
-// from the route's (a returning user switched by WordsContext), it falls back to the localised mainTitle.
-const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale }) => {
+// from the route's (a returning user switched by WordsContext), it falls back to the localised mainTitle and hides
+// the route's about paragraph (children, rendered by the server page in the route's language).
+const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale, children }) => {
     const intl = useIntl();
     const { error, gameLevel, locale, isLoading, hydrated, generalLoading } = useWordsContext();
     const { selectLevel, loadAllLevels } = useLevelLoader();
@@ -73,6 +75,7 @@ const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale }) => {
             />
             <LevelList handlePopulateDBClick={handlePopulateDBClick} handleLoadAllClick={handleLoadAllClick} gameLevel={gameLevel} isLoading={isLoading || generalLoading} hydrated={hydrated} />
             <Games />
+            {locale === routeLocale && children}
         </MainLayout>
     );
 };

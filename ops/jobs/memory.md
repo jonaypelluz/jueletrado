@@ -409,6 +409,23 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/81
 - Residual (owner, fuera del repo): CNAME `www → jonaypelluz.github.io`; enviar `https://jueletrado.com/sitemap.xml`
   en Search Console y Bing cuando esté publicado.
 
+## JUE-0025 — SEO: textos «Sobre este juego» y enlaces internos (done 2026-12-08)
+PR: https://github.com/jonaypelluz/jueletrado/pull/82
+- `config/GameAbout.ts` (solo servidor, como `Seo.ts`): párrafo de 120–200 palabras por juego (es 11, en 9) con la
+  palabra clave principal de JUE-0022, 3 juegos relacionados, párrafo de la home y `RulePractice` (juegos enlazados
+  desde cada regla; las reglas en inglés enlazan a los juegos en español, «(in Spanish)»; puntuación con
+  `general: true` → «Practica tu ortografía con…», ningún juego la practica).
+- Componentes de servidor `GameAbout` / `SiteAbout` / `PracticeLinks`: el `page.tsx` del juego los pasa como children
+  al `GamePage` cliente, que los pinta bajo el juego solo si el locale del contexto = el de la ruta (como el H1).
+- `yarn seo:check` falla si un juego no tiene el bloque (120–200 palabras, ≥2 enlaces), una regla no enlaza a un
+  juego, una home no tiene párrafo o un enlace apunta a un juego que no está en `out/`.
+- Lección: los ejemplos de los textos deben poder salir en el juego al nivel indicado (ventana de letras por nivel,
+  forma sin tilde que no sea palabra real, definición que no contenga la palabra). El doble chequeo lo comprobó contra
+  `public/words/` y `public/definitions/`.
+- Residual: reglas que no casan con el código en `config/translations/Games.ts`: consejo de wordsRain «suelen caer
+  juntas» (el código las baraja, `useWordsRain.tsx:319`); en letterMatcher «(nada)» nunca es la respuesta correcta
+  (`LetterMatchProcessor.ts:36`); definitionMaster da *hasta* 10 palabras y 5 opciones. Un job pequeño de copy.
+
 ## JUE-0026 — SEO: imagen OG por juego e imágenes de tarjeta y fondo ligeras (done 2026-12-08)
 PR: https://github.com/jonaypelluz/jueletrado/pull/83
 - `config/ogImages.json` (pageId → arte PNG) es la única lista de tarjetas OG: la lee `yarn og:build` (JPEG 1200×630

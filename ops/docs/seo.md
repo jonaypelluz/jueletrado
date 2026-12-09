@@ -74,6 +74,21 @@ Hero H1: the game pages and `HomeContent` show the Seo `h1` while the context lo
 back to the localised name (`gameConfig.title`, intl `mainTitle`). The 404 keeps its intl H1 (`errorTitle`); its
 metadata is inline in `app/not-found.tsx` (`notFound` row, `robots: noindex, follow`, no canonical or alternates).
 
+## About texts and internal links (`config/GameAbout.ts`)
+
+- `GameAbout[locale][gameId]` = `{ text, related }`: the «Sobre este juego» / "About this game" paragraph
+  (120–200 words, with the page's main keyword from the JUE-0022 keyword table) and 2–3 related game ids. An en list
+  never names an es-only game. `HomeAbout[locale]`: the home paragraph. `RulePractice[locale][ruleId]`: the games a
+  spelling rule page links to («Practica con…»); the English rule pages explain Spanish spelling, so they link to the
+  Spanish games, marked "(in Spanish)"; `general: true` (punctuation: no game practises it) changes the heading to
+  «Practica tu ortografía con…».
+- Server-only, like `config/Seo.ts`. Rendered by the server components `components/GameAbout.tsx` (`GameAbout`,
+  `SiteAbout`) and `components/PracticeLinks.tsx`. A game's server `page.tsx` passes `<GameAbout>` as children of its
+  client `GamePage`, which renders it below the game area while the context locale equals the route's (same rule as
+  the hero H1); the home does the same with `<SiteAbout>` after the cards. The rule pages render `<PracticeLinks>`.
+- Facts in the texts come from each game's code (timers, counts, level windows in `games/<id>/config.ts`), not only
+  its rules; example words must be playable at the level they are given for. Never name «Wordle».
+
 ## `<html lang>`
 
 The root layout writes `<html lang="es">` on every page. `yarn build` runs `next build && node
@@ -106,7 +121,9 @@ load. Commit the images (`default.png` only when its design changed: a re-render
   and < 150 KB, `og:image:width` 1200 and `og:image:height` 630, `twitter:card=summary_large_image`;
   `<html lang>` `en` under `/en/`, else `es`; `x-default` = the `es` alternate; its own-locale alternate = its own URL; every alternate is an indexable page in `out/` that links back;
 - across pages: unique titles and descriptions, 36 pages, 17 es/en pairs, exactly the 2 es-only games, every key of
-  `config/ogImages.json` is the `og:image` (`/images/og/<pageId>.jpg`) of at least one page.
+  `config/ogImages.json` is the `og:image` (`/images/og/<pageId>.jpg`) of at least one page;
+- body: every game page has a `.game-about` paragraph of 120–200 words and at least 2 links to other games; every
+  rule page links to at least 1 game; both homes have the paragraph; every linked game is an indexable page.
 
 One line per failure and exit 1; `OK: 36 pages` when clean. CI runs it after `yarn build` in
 `.github/workflows/feature.yml` and `deploy.yml` (not a Jest test: the test job has no `out/`).
