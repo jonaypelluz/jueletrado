@@ -1,5 +1,6 @@
 import React from 'react';
 import { buildPageMetadata, getSeo } from '@config/Seo';
+import PracticeLinks from '@components/PracticeLinks';
 import { GeneralTranslations } from '@config/translations/General';
 import Content from '@components/Content';
 import Hero from '@components/Hero';
@@ -15,6 +16,7 @@ const SpellingRulesPage: React.FC = () => {
         <MainLayout>
             <Hero title={getSeo('spellingRules', 'en').h1} subtitle={headerRulesDescription} />
             <Content />
+            <PracticeLinks ruleId="spellingRules" locale="en" />
         </MainLayout>
     );
 };
