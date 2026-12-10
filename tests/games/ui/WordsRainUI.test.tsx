@@ -2,6 +2,7 @@ import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { WordsRainCopy } from '@config/games/wordsRain';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
@@ -25,7 +26,7 @@ jest.mock('@utils/Shuffle', () => ({
 }));
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
-const gameConfig = createGamesConfig('es', 'wordsRain')!;
+const gameConfig = createGamesConfig('es', WordsRainCopy)!;
 
 const WordsRainGame = () => {
     const gameLogic = useWordsRain();

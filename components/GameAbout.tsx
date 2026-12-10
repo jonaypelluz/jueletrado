@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { AboutLocale, HomeAbout, getGameAbout } from '@config/GameAbout';
-import { GamesRoutes, GamesTranslations } from '@config/translations/Games';
+import { GamesRoutes } from '@config/gamesRoutes';
+import { GamesCards } from '@config/translations/Games';
 import '@styles/GameAbout.scss';
 
 const labels = {
@@ -10,7 +11,7 @@ const labels = {
 };
 
 const gameTitle = (gameId: string, locale: AboutLocale): string =>
-    GamesTranslations.find((game) => game.id === gameId)?.title[locale] ?? gameId;
+    GamesCards.find((game) => game.id === gameId)?.title[locale] ?? gameId;
 
 // Server component: the game page's indexable text and its related games, rendered below the game area.
 const GameAbout: React.FC<{ gameId: string; locale: AboutLocale }> = ({ gameId, locale }) => {

@@ -1,4 +1,6 @@
+import { GamesCards } from '@config/translations/Games';
 import { createAllGamesConfig, createGamesConfig } from '@hooks/useGamesConfig';
+import { GAME_COPIES } from '../fixtures/gameCopies';
 
 const GAME_IDS = [
     'spellTower',
@@ -14,40 +16,46 @@ const GAME_IDS = [
 
 const ES_ONLY_GAME_IDS = ['accentFixer', 'syllableSplitter'] as const;
 
+const UNKNOWN_COPY = { ...GAME_COPIES.wordsRain, id: 'unknownGame' };
+
+test('GAME_COPIES holds a copy for exactly the games in GamesCards', () => {
+    expect(Object.keys(GAME_COPIES).sort()).toEqual(GamesCards.map((card) => card.id).sort());
+});
+
 describe('createGamesConfig', () => {
     test('returns null for unknown game id', () => {
-        expect(createGamesConfig('es', 'unknownGame')).toBeNull();
-        expect(createGamesConfig('en', 'unknownGame')).toBeNull();
+        expect(createGamesConfig('es', UNKNOWN_COPY)).toBeNull();
+        expect(createGamesConfig('en', UNKNOWN_COPY)).toBeNull();
     });
 
     test.each(GAME_IDS)('returns config for %s in es locale', (id) => {
-        const config = createGamesConfig('es', id);
+        const config = createGamesConfig('es', GAME_COPIES[id]);
         expect(config).not.toBeNull();
         expect(config?.id).toBe(id);
     });
 
     test.each(GAME_IDS)('returns config for %s in en locale', (id) => {
-        const config = createGamesConfig('en', id);
+        const config = createGamesConfig('en', GAME_COPIES[id]);
         expect(config).not.toBeNull();
         expect(config?.id).toBe(id);
     });
 
     test('es config has Spanish route (no /en/ prefix)', () => {
         GAME_IDS.forEach((id) => {
-            const config = createGamesConfig('es', id);
+            const config = createGamesConfig('es', GAME_COPIES[id]);
             expect(config?.link).not.toMatch(/^\/en\//);
         });
     });
 
     test('en config has /en/ route prefix', () => {
         GAME_IDS.forEach((id) => {
-            const config = createGamesConfig('en', id);
+            const config = createGamesConfig('en', GAME_COPIES[id]);
             expect(config?.link).toMatch(/^\/en\//);
         });
     });
 
     test('config includes all required fields', () => {
-        const config = createGamesConfig('es', 'wordsRain');
+        const config = createGamesConfig('es', GAME_COPIES.wordsRain);
         expect(config).toMatchObject({
             id: expect.any(String),
             link: expect.any(String),
@@ -59,14 +67,14 @@ describe('createGamesConfig', () => {
     });
 
     test('title is locale-specific (es vs en differ)', () => {
-        const esConfig = createGamesConfig('es', 'wordsRain');
-        const enConfig = createGamesConfig('en', 'wordsRain');
+        const esConfig = createGamesConfig('es', GAME_COPIES.wordsRain);
+        const enConfig = createGamesConfig('en', GAME_COPIES.wordsRain);
         // Titles in different locales should differ
         expect(esConfig?.title).not.toBe(enConfig?.title);
     });
 
     test('gameRules has expected structure', () => {
-        const config = createGamesConfig('es', 'spellTower');
+        const config = createGamesConfig('es', GAME_COPIES.spellTower);
         expect(config?.gameRules).toHaveProperty('gameGoal');
         expect(config?.gameRules).toHaveProperty('howToPlay');
     });
@@ -87,6 +95,15 @@ describe('createAllGamesConfig', () => {
         const configs = createAllGamesConfig('es');
         const ids = configs.map((c) => c.id);
         GAME_IDS.forEach((id) => expect(ids).toContain(id));
+    });
+
+    test('cards carry no description or gameRules', () => {
+        ['es', 'en'].forEach((locale) => {
+            createAllGamesConfig(locale).forEach((card) => {
+                expect(card).not.toHaveProperty('description');
+                expect(card).not.toHaveProperty('gameRules');
+            });
+        });
     });
 
     test('each game has a unique id', () => {
@@ -117,11 +134,11 @@ describe('createAllGamesConfig', () => {
 
 describe.each(ES_ONLY_GAME_IDS)('%s (ES-only game)', (id) => {
     test('createGamesConfig returns null for en', () => {
-        expect(createGamesConfig('en', id)).toBeNull();
+        expect(createGamesConfig('en', GAME_COPIES[id])).toBeNull();
     });
 
     test('createGamesConfig returns config for es', () => {
-        const config = createGamesConfig('es', id);
+        const config = createGamesConfig('es', GAME_COPIES[id]);
         expect(config).not.toBeNull();
         expect(config?.id).toBe(id);
     });
@@ -129,7 +146,7 @@ describe.each(ES_ONLY_GAME_IDS)('%s (ES-only game)', (id) => {
 
 describe('syllableSplitter route', () => {
     test('es config links to the Spanish game page', () => {
-        expect(createGamesConfig('es', 'syllableSplitter')?.link).toBe('/juegos/separador-de-silabas');
+        expect(createGamesConfig('es', GAME_COPIES.syllableSplitter)?.link).toBe('/juegos/separador-de-silabas');
     });
 });
 
@@ -138,7 +155,7 @@ describe('spellingBee route', () => {
         ['es', '/juegos/abeja-deletreadora'],
         ['en', '/en/games/spelling-bee'],
     ])('%s config links to %s', (locale, link) => {
-        expect(createGamesConfig(locale, 'spellingBee')?.link).toBe(link);
+        expect(createGamesConfig(locale, GAME_COPIES.spellingBee)?.link).toBe(link);
     });
 });
 
@@ -147,6 +164,6 @@ describe('wordChain route', () => {
         ['es', '/juegos/cadena-de-palabras'],
         ['en', '/en/games/word-chain'],
     ])('%s config links to %s', (locale, link) => {
-        expect(createGamesConfig(locale, 'wordChain')?.link).toBe(link);
+        expect(createGamesConfig(locale, GAME_COPIES.wordChain)?.link).toBe(link);
     });
 });

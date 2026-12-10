@@ -7,7 +7,7 @@ These are NOT active jobs; promote one back to a job file only if it is picked u
 - Juego ES-only construido: `games/accentFixer/`, ruta `/juegos/corregidor-de-acentos`,
   util `utils/AccentGameProcessor.ts`, hook `useAccentFixer`, tests
   (`tests/games/hooks/useAccentFixer.test.tsx`, config de juegos). Registrado con
-  `availableLocales: ['es']`; ausente de la lista EN.
+  `availableLocales: ['es']` (desde JUE-0027: `GameLocales` en `config/gamesRoutes.ts`); ausente de la lista EN.
 
 ## JUE-0002 — Maestro de letras (letterMatcher) (done)
 - Juego en ambos locales construido: `games/letterMatcher/`, rutas
@@ -441,3 +441,20 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/83
   abierta de un visitante que vuelve); el héroe de home cambia a imagen aleatoria tras montar (segunda descarga, TBT
   de `/` 864 ms); `og:build` re-renderiza `default.png` (diff solo de bytes: revertir); los PNG fuente siguen en
   `public/` y se copian a `out/` sin referencias; `orthography.jpg` (149 440 B) roza el límite.
+
+## JUE-0027 — JS compartido más pequeño: el catálogo de juegos fuera del layout y las tarjetas (done 2026-12-10)
+PR: https://github.com/jonaypelluz/jueletrado/pull/84
+- `config/translations/Games.ts` partido en tres: `config/gamesRoutes.ts` (`GamesRoutes`, `GameLocales` — único dueño
+  de ES-only; un juego ausente cuenta como disponible en todos los locales — e `isGameAvailable`),
+  `config/translations/Games.ts` = `GamesCards` (id, imgSrc, title, subtitle) y `config/games/<id>.ts` × 11
+  (`<GameId>Copy`: description + gameRules, es+en). `createGamesConfig(locale, copy)` recibe el módulo del juego.
+- Layout (`WordsContext`, `config/routes.ts` — tercera vía, vía Footer/Providers) y tarjetas solo importan rutas y
+  tarjetas; cada `GamePage` importa solo su copia. Tras `yarn build`, 11 chunks con copia, uno por juego; home,
+  `/juegos/`, `/en/games/`, legales y reglas no cargan ninguno.
+- First Load JS: −5 a −7 kB en todas las rutas (home 151→145, listas 150→144, legales/reglas 149→142, juegos
+  152–156 → 147–151). Shared by all sin cambios (103 kB).
+- Residual: cada módulo de juego lleva es+en (~1.5 kB) porque el locale del cliente puede diferir del de la ruta
+  (`WordsContext.tsx:71-72`); un split por locale necesitaría carga async (posible job). 4 páginas de juego siguen
+  en 149–151 kB por su propio código (crucigramas 151; definition-master, spelling-bee, words-rain 149).
+  `General.ts` se queda en el layout con ambos idiomas (14.6 kB, 4.3 kB gzip; el cambio de idioma sin recarga lo
+  necesita síncrono). Sin check en CI que impida volver a meter copia de juegos en el layout.

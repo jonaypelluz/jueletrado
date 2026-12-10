@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { LetterMatcherCopy } from '@config/games/letterMatcher';
 import LetterMatcherUI from '@games/letterMatcher/UI';
 import useLetterMatcher from '@games/letterMatcher/useLetterMatcher';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -21,7 +22,7 @@ const LetterMatcherPage: React.FC<LetterMatcherPageProps> = ({ h1, routeLocale, 
     const { locale } = useWordsContext();
 
     const gameLogic = useLetterMatcher();
-    const gameConfig = createGamesConfig(locale, 'letterMatcher');
+    const gameConfig = createGamesConfig(locale, LetterMatcherCopy);
 
     return (
         <MainLayout>

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { CrossWordPuzzleCopy } from '@config/games/crossWordPuzzle';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
@@ -21,7 +22,7 @@ jest.mock('@utils/CrosswordGenerator', () => ({
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetDefinitions = getDefinitions as jest.Mock;
 const mockGenerateCrossword = generateCrossword as jest.Mock;
-const gameConfig = createGamesConfig('es', 'crossWordPuzzle')!;
+const gameConfig = createGamesConfig('es', CrossWordPuzzleCopy)!;
 
 const LAYOUT = [
     { word: 'gato', position: { row: 0, col: 0 }, direction: 'horizontal' },

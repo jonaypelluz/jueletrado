@@ -28,7 +28,7 @@ import { AccentedVowels } from '../../config/AccentRules';
 import createChangeRules from '../../config/ChangeRules';
 import { DEFINITION_LETTERS, LETTERS_WITHOUT_DEFINITIONS } from '../../config/DefinitionConfig';
 import { WORD_GROUP_KEYS, fetchConfig } from '../../config/WordGroupConfig';
-import { GamesTranslations } from '../../config/translations/Games';
+import { isGameAvailable } from '../../config/gamesRoutes';
 import { CHALLENGE_COUNT as ACCENT_CHALLENGE_COUNT, LEVEL_FETCH_OPTIONS as ACCENT_OPTIONS } from '../../games/accentFixer/config';
 import { GRID_SIZE, WORDS_PER_LEVEL } from '../../games/crossWordPuzzle/config';
 import { MIN_DEFINITIONS_BY_LEVEL, TOTAL_QUIZ_DEFINITIONS } from '../../games/definitionMaster/config';
@@ -60,11 +60,6 @@ const CHUNK_FILE = /^(beginner|intermediate|advanced)_\d+\.json$/;
 type Count = { count: number; min: number | null; hash?: string };
 type Counts = Record<string, Count>;
 type Definitions = Record<string, Record<string, WordEntry>>;
-
-const isAvailable = (gameId: string, locale: string): boolean => {
-    const game = GamesTranslations.find((g) => g.id === gameId);
-    return !!game && (!game.availableLocales || game.availableLocales.includes(locale));
-};
 
 /** Every served record of the locale, hydrated from its v2 chunks; a word in several level files once. */
 const loadRecords = async (root: string, locale: string): Promise<WordRecord[]> => {
@@ -123,35 +118,35 @@ const countLocale = async (locale: Locale, root: string = ROOT): Promise<Counts>
 
     for (const level of LEVELS) {
         put(`${level}/wordBuilder`, pool({ level }), null);
-        if (isAvailable('wordFinder', locale)) put(`${level}/wordFinder`, pool({ level, ...WORD_LENGTH_BY_LEVEL[level] }), finder.count);
-        if (isAvailable('spellTower', locale)) put(`${level}/spellTower`, pool({ level, ...tower.query[level] }), tower.count);
-        if (isAvailable('wordsRain', locale)) put(`${level}/wordsRain`, pool({ level, ...rain.query[level] }), rain.count);
+        if (isGameAvailable('wordFinder', locale)) put(`${level}/wordFinder`, pool({ level, ...WORD_LENGTH_BY_LEVEL[level] }), finder.count);
+        if (isGameAvailable('spellTower', locale)) put(`${level}/spellTower`, pool({ level, ...tower.query[level] }), tower.count);
+        if (isGameAvailable('wordsRain', locale)) put(`${level}/wordsRain`, pool({ level, ...rain.query[level] }), rain.count);
         if (level === 'beginner') put(`${level}/dailyWord`, pool({ level, ...daily.query.beginner }), daily.count);
         for (const group of WORD_GROUP_KEYS.map(fetchConfig)) put(`${level}/prefetch/${group.key}`, pool({ level, ...group.query[level] }), group.count);
         put(`${level}/wordChain/seed`, pool({ level, ...SEED_QUERY }), SEED_POOL_SIZE);
 
-        if (isAvailable('accentFixer', locale)) {
+        if (isGameAvailable('accentFixer', locale)) {
             const window = pool({ level, ...ACCENT_OPTIONS[level] });
             put(`${level}/accentFixer/window`, window, accent.count);
             put(`${level}/accentFixer/eligible`, window.filter((w) => buildChallenge(w, fullWordSet)), ACCENT_CHALLENGE_COUNT);
         }
-        if (isAvailable('letterMatcher', locale)) {
+        if (isGameAvailable('letterMatcher', locale)) {
             const window = pool({ level, ...MATCHER_OPTIONS[level] });
             put(`${level}/letterMatcher/window`, window, matcher.count);
             put(`${level}/letterMatcher/eligible`, window.filter((w) => buildLetterChallenge(w, rules, fullWordSet)), MATCHER_CHALLENGE_COUNT);
         }
-        if (isAvailable('syllableSplitter', locale)) {
+        if (isGameAvailable('syllableSplitter', locale)) {
             put(`${level}/syllableSplitter/window`, pool({ level, ...SYLLABLE_WINDOW[level] }), syllable.count);
             put(`${level}/syllableSplitter/eligible`, pool({ level, ...SYLLABLE_QUERY[level] }).filter(isPlayable), SYLLABLE_CHALLENGE_COUNT);
         }
 
-        if (isAvailable('definitionMaster', locale)) {
+        if (isGameAvailable('definitionMaster', locale)) {
             for (const letter of definitionLetters) {
                 const offered = withClues(filterDefinitions(definitions[letter], { minSenses: MIN_DEFINITIONS_BY_LEVEL[level], level }), level);
                 put(`${level}/definitionMaster/${letter}`, offered, TOTAL_QUIZ_DEFINITIONS);
             }
         }
-        if (isAvailable('spellingBee', locale)) {
+        if (isGameAvailable('spellingBee', locale)) {
             const lettersWithRounds: string[] = [];
             for (const letter of definitionLetters) {
                 const usable = Object.entries(filterDefinitions(definitions[letter], { minLen: SPELLING_MIN_LENGTH, level }))
@@ -162,7 +157,7 @@ const countLocale = async (locale: Locale, root: string = ROOT): Promise<Counts>
             }
             put(`${level}/spellingBee/total-letters`, lettersWithRounds, TOTAL_ROUNDS);
         }
-        if (isAvailable('crossWordPuzzle', locale)) {
+        if (isGameAvailable('crossWordPuzzle', locale)) {
             const keys = Object.values(definitions).flatMap((file) => withClues(filterDefinitions(file, { level }), level).map(stripAccents));
             put(`${level}/crossWordPuzzle`, keys.filter((k) => k.length >= CROSSWORD_MIN_LENGTH && k.length <= GRID_SIZE), WORDS_PER_LEVEL[level]);
         }
