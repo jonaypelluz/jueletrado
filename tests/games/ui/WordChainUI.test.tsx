@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
+import { WordChainCopy } from '@config/games/wordChain';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import UI from '@games/wordChain/UI';
 
-const gameConfig = createGamesConfig('es', 'wordChain')!;
+const gameConfig = createGamesConfig('es', WordChainCopy)!;
 
 const baseProps = {
     gameConfig,

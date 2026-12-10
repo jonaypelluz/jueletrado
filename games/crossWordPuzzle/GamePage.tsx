@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { CrossWordPuzzleCopy } from '@config/games/crossWordPuzzle';
 import CrossWordPuzzleUI from '@games/crossWordPuzzle/UI';
 import useCrossWordPuzzle from '@games/crossWordPuzzle/useCrossWordPuzzle';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const CrossWordPuzzlePage: React.FC<CrossWordPuzzlePageProps> = ({ h1, routeLoca
     const { locale } = useWordsContext();
 
     const gameLogic = useCrossWordPuzzle();
-    const gameConfig = createGamesConfig(locale, 'crossWordPuzzle');
+    const gameConfig = createGamesConfig(locale, CrossWordPuzzleCopy);
 
     return (
         <MainLayout>

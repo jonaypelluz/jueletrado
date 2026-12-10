@@ -1,10 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { SpellingBeeCopy } from '@config/games/spellingBee';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import UI from '@games/spellingBee/UI';
 
-const gameConfig = createGamesConfig('es', 'spellingBee')!;
+const gameConfig = createGamesConfig('es', SpellingBeeCopy)!;
 
 const ROUND = { word: 'casa', definition: 'Vivienda de una familia', type: 'sustantivo' };
 

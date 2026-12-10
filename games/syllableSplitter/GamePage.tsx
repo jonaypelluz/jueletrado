@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { SyllableSplitterCopy } from '@config/games/syllableSplitter';
 import SyllableSplitterUI from '@games/syllableSplitter/UI';
 import useSyllableSplitter from '@games/syllableSplitter/useSyllableSplitter';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const SyllableSplitterPage: React.FC<SyllableSplitterPageProps> = ({ h1, routeLo
     const { locale } = useWordsContext();
 
     const gameLogic = useSyllableSplitter();
-    const gameConfig = createGamesConfig(locale, 'syllableSplitter');
+    const gameConfig = createGamesConfig(locale, SyllableSplitterCopy);
 
     return (
         <MainLayout>

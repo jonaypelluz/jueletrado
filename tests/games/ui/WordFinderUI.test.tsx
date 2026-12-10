@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { WordFinderCopy } from '@config/games/wordFinder';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { getSessionWords } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
@@ -14,7 +15,7 @@ jest.mock('@services/WordsService', () => ({
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetSessionWords = getSessionWords as jest.Mock;
-const gameConfig = createGamesConfig('es', 'wordFinder')!;
+const gameConfig = createGamesConfig('es', WordFinderCopy)!;
 
 const WordFinderGame = () => {
     const gameLogic = useWordFinder();
@@ -57,7 +58,7 @@ describe('WordFinder UI', () => {
 
     test('in English the letter boxes are labelled «Letter N»', async () => {
         mockUseWordsContext.mockReturnValue({ locale: 'en', gameLevel: 'beginner', error: null, setError: jest.fn() });
-        const enGameConfig = createGamesConfig('en', 'wordFinder')!;
+        const enGameConfig = createGamesConfig('en', WordFinderCopy)!;
         const EnglishGame = () => <UI gameConfig={enGameConfig} {...useWordFinder()} />;
         render(
             <IntlProvider locale="en" messages={GeneralTranslations.en} onError={() => {}}>

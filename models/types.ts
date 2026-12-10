@@ -9,6 +9,8 @@ export type BaseInfo = {
 
 export type CardInfo = BaseInfo;
 
+export type GameCardInfo = Omit<BaseInfo, 'description'>;
+
 export type GameConfig = BaseInfo & {
     gameRules: GameRules;
 };

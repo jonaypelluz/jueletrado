@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
+import { SpellTowerCopy } from '@config/games/spellTower';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { useWordsContext } from '@store/WordsContext';
 import useSpellTower from '@games/spellTower/useSpellTower';
@@ -18,7 +19,7 @@ jest.mock('@utils/WordGameProcessor', () => {
 });
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
-const gameConfig = createGamesConfig('es', 'spellTower')!;
+const gameConfig = createGamesConfig('es', SpellTowerCopy)!;
 
 const SpellTowerGame = () => {
     const gameLogic = useSpellTower();

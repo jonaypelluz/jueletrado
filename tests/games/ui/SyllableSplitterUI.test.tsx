@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { SyllableSplitterCopy } from '@config/games/syllableSplitter';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import UI from '@games/syllableSplitter/UI';
 
-const gameConfig = createGamesConfig('es', 'syllableSplitter')!;
+const gameConfig = createGamesConfig('es', SyllableSplitterCopy)!;
 
 // casa → ca-sa: the only divider sits at position 2.
 const CHALLENGE = { word: 'casa', syllables: ['ca', 'sa'], dividers: [2] };

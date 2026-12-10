@@ -1,14 +1,15 @@
 import { GeneralTranslations } from '@config/translations/General';
-import { GamesRoutes, GamesTranslations } from '@config/translations/Games';
+import { GameLocales, GamesRoutes } from '@config/gamesRoutes';
 import { LegalContent } from '@config/translations/Legal';
+import { GAME_COPIES } from '../fixtures/gameCopies';
 
 const LOCALES = ['es', 'en'] as const;
 
 // ES-only games keep an en route entry for key parity, but it points at the
 // ES page (unreachable via the EN UI), so it's exempt from the /en/ prefix check.
-const esOnlyGameIds = GamesTranslations
-    .filter((game) => game.availableLocales && !game.availableLocales.includes('en'))
-    .map((game) => game.id);
+const esOnlyGameIds = Object.entries(GameLocales)
+    .filter(([, locales]) => !locales.includes('en'))
+    .map(([id]) => id);
 
 describe('Translation key parity', () => {
     describe('GeneralTranslations', () => {
@@ -54,6 +55,12 @@ describe('Translation key parity', () => {
                 if (esOnlyGameIds.includes(id)) return;
                 expect(route).toMatch(/^\/en\//);
             });
+        });
+    });
+
+    describe.each(Object.values(GAME_COPIES))('game copy $id', (copy) => {
+        test('es and en gameRules have the same keys', () => {
+            expect(Object.keys(copy.gameRules.en).sort()).toEqual(Object.keys(copy.gameRules.es).sort());
         });
     });
 

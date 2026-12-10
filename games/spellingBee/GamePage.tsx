@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { SpellingBeeCopy } from '@config/games/spellingBee';
 import SpellingBeeUI from '@games/spellingBee/UI';
 import useSpellingBee from '@games/spellingBee/useSpellingBee';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const SpellingBeePage: React.FC<SpellingBeePageProps> = ({ h1, routeLocale }) =>
     const { locale } = useWordsContext();
 
     const gameLogic = useSpellingBee();
-    const gameConfig = createGamesConfig(locale, 'spellingBee');
+    const gameConfig = createGamesConfig(locale, SpellingBeeCopy);
 
     return (
         <MainLayout>

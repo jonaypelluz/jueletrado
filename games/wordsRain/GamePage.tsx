@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { WordsRainCopy } from '@config/games/wordsRain';
 import WordsRainUI from '@games/wordsRain/UI';
 import useWordsRain from '@games/wordsRain/useWordsRain';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const WordsRainPage: React.FC<WordsRainPageProps> = ({ h1, routeLocale }) => {
     const { locale } = useWordsContext();
 
     const gameLogic = useWordsRain();
-    const gameConfig = createGamesConfig(locale, 'wordsRain');
+    const gameConfig = createGamesConfig(locale, WordsRainCopy);
 
     return (
         <MainLayout>

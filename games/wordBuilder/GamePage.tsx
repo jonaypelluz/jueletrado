@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { WordBuilderCopy } from '@config/games/wordBuilder';
 import WordBuilderUI from '@games/wordBuilder/UI';
 import useWordBuilder from '@games/wordBuilder/useWordBuilder';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const WordBuilderPage: React.FC<WordBuilderPageProps> = ({ h1, routeLocale }) =>
     const { locale } = useWordsContext();
 
     const gameLogic = useWordBuilder();
-    const gameConfig = createGamesConfig(locale, 'wordBuilder');
+    const gameConfig = createGamesConfig(locale, WordBuilderCopy);
 
     return (
         <MainLayout>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { WordChainCopy } from '@config/games/wordChain';
 import WordChainUI from '@games/wordChain/UI';
 import useWordChain from '@games/wordChain/useWordChain';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const WordChainPage: React.FC<WordChainPageProps> = ({ h1, routeLocale }) => {
     const { locale } = useWordsContext();
 
     const gameLogic = useWordChain();
-    const gameConfig = createGamesConfig(locale, 'wordChain');
+    const gameConfig = createGamesConfig(locale, WordChainCopy);
 
     return (
         <MainLayout>

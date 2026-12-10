@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { WordFinderCopy } from '@config/games/wordFinder';
 import WordFinderUI from '@games/wordFinder/UI';
 import useWordFinder from '@games/wordFinder/useWordFinder';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -19,7 +20,7 @@ const WordFinderPage: React.FC<WordFinderPageProps> = ({ h1, routeLocale }) => {
     const { locale } = useWordsContext();
 
     const gameLogic = useWordFinder();
-    const gameConfig = createGamesConfig(locale, 'wordFinder');
+    const gameConfig = createGamesConfig(locale, WordFinderCopy);
 
     return (
         <MainLayout>
