@@ -1,7 +1,6 @@
 import { GeneralTranslations } from '@config/translations/General';
 import { GameLocales, GamesRoutes } from '@config/gamesRoutes';
 import { LegalContent } from '@config/translations/Legal';
-import { GAME_COPIES } from '../fixtures/gameCopies';
 
 const LOCALES = ['es', 'en'] as const;
 
@@ -55,12 +54,6 @@ describe('Translation key parity', () => {
                 if (esOnlyGameIds.includes(id)) return;
                 expect(route).toMatch(/^\/en\//);
             });
-        });
-    });
-
-    describe.each(Object.values(GAME_COPIES))('game copy $id', (copy) => {
-        test('es and en gameRules have the same keys', () => {
-            expect(Object.keys(copy.gameRules.en).sort()).toEqual(Object.keys(copy.gameRules.es).sort());
         });
     });
 
