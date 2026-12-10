@@ -5,7 +5,7 @@ import { GameCardPreConfig } from '@models/interfaces';
 const GamesCards: GameCardPreConfig[] = [
     {
         id: 'spellTower',
-        imgSrc: '/images/games/spellTower.png',
+        imgSrc: '/images/games/spellTower.webp',
         title: {
             en: 'The Spelling Tower',
             es: 'La torre de la ortografía',
@@ -17,7 +17,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'wordsRain',
-        imgSrc: '/images/games/wordsRain.png',
+        imgSrc: '/images/games/wordsRain.webp',
         title: {
             en: 'Word Rain',
             es: 'Lluvia de palabras',
@@ -29,7 +29,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'wordBuilder',
-        imgSrc: '/images/games/wordBuilder.png',
+        imgSrc: '/images/games/wordBuilder.webp',
         title: {
             en: 'Word Builder',
             es: 'Constructor de palabras',
@@ -41,7 +41,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'wordFinder',
-        imgSrc: '/images/games/wordFinder.png',
+        imgSrc: '/images/games/wordFinder.webp',
         title: {
             en: 'Word Finder',
             es: 'Buscador de palabras',
@@ -53,7 +53,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'definitionMaster',
-        imgSrc: '/images/games/definitionMaster.png',
+        imgSrc: '/images/games/definitionMaster.webp',
         title: {
             en: 'Master of Definitions',
             es: 'Maestro de las definiciones',
@@ -65,7 +65,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'crossWordPuzzle',
-        imgSrc: '/images/games/crossWordPuzzle.png',
+        imgSrc: '/images/games/crossWordPuzzle.webp',
         title: {
             en: 'Crossword Puzzle',
             es: 'Crucigramas',
@@ -77,7 +77,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'accentFixer',
-        imgSrc: '/images/games/accentFixer.png',
+        imgSrc: '/images/games/accentFixer.webp',
         title: {
             en: 'Accent Fixer',
             es: 'Corregidor de acentos',
@@ -89,7 +89,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'letterMatcher',
-        imgSrc: '/images/games/letterMatcher.png',
+        imgSrc: '/images/games/letterMatcher.webp',
         title: {
             en: 'Letter Master',
             es: 'Maestro de letras',
@@ -101,7 +101,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'syllableSplitter',
-        imgSrc: '/images/games/syllableSplitter.png',
+        imgSrc: '/images/games/syllableSplitter.webp',
         title: {
             en: 'Syllable Splitter',
             es: 'Separador de sílabas',
@@ -113,7 +113,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'spellingBee',
-        imgSrc: '/images/games/spellingBee.png',
+        imgSrc: '/images/games/spellingBee.webp',
         title: {
             en: 'Spelling Bee',
             es: 'Abeja deletreadora',
@@ -125,7 +125,7 @@ const GamesCards: GameCardPreConfig[] = [
     },
     {
         id: 'wordChain',
-        imgSrc: '/images/games/wordChain.png',
+        imgSrc: '/images/games/wordChain.webp',
         title: {
             en: 'Word Chain',
             es: 'Cadena de palabras',

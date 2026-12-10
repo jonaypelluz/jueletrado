@@ -75,6 +75,21 @@ Hero H1: the game pages and `HomeContent` show the Seo `h1` while the context lo
 back to the localised name (`gameConfig.title`, intl `mainTitle`). The 404 keeps its intl H1 (`errorTitle`); its
 metadata is inline in `app/not-found.tsx` (`notFound` row, `robots: noindex, follow`, no canonical or alternates).
 
+## About texts and internal links (`config/GameAbout.ts`)
+
+- `GameAbout[locale][gameId]` = `{ text, related }`: the «Sobre este juego» / "About this game" paragraph
+  (120–200 words, with the page's main keyword from the JUE-0022 keyword table) and 2–3 related game ids. An en list
+  never names an es-only game. `HomeAbout[locale]`: the home paragraph. `RulePractice[locale][ruleId]`: the games a
+  spelling rule page links to («Practica con…»); the English rule pages explain Spanish spelling, so they link to the
+  Spanish games, marked "(in Spanish)"; `general: true` (punctuation: no game practises it) changes the heading to
+  «Practica tu ortografía con…».
+- Server-only, like `config/Seo.ts`. Rendered by the server components `components/GameAbout.tsx` (`GameAbout`,
+  `SiteAbout`) and `components/PracticeLinks.tsx`. A game's server `page.tsx` passes `<GameAbout>` as children of its
+  client `GamePage`, which renders it below the game area while the context locale equals the route's (same rule as
+  the hero H1); the home does the same with `<SiteAbout>` after the cards. The rule pages render `<PracticeLinks>`.
+- Facts in the texts come from each game's code (timers, counts, level windows in `games/<id>/config.ts`), not only
+  its rules; example words must be playable at the level they are given for. Never name «Wordle».
+
 ## `<html lang>`
 
 The root layout writes `<html lang="es">` on every page. `yarn build` runs `next build && node
@@ -83,12 +98,18 @@ scripts/seo/setHtmlLang.mjs`, which rewrites it to `lang="en"` in every `out/en/
 `/en/*` is served with `lang="es"` until hydration, when `DocumentHeadSync` (`components/IntlProviderClient.tsx`) sets
 `lang` from the locale. `DocumentHeadSync` no longer touches the title or the description.
 
-## OG image
+## OG images
 
-`public/images/og/default.png`, 1200×630, the `og:image` and `twitter:image` of every page: the «Jueletrado» wordmark
-on the brand's slanted blue band over black, no language text. `yarn og:build` (`scripts/og/buildOgImage.mjs`)
-renders it with Chrome/Chromium like `yarn icons:build`; it exits 1 when the PNG reaches 150 KB. Commit the PNG.
-One image per game is JUE-0026.
+`config/ogImages.json` maps a page id to its art (a PNG under `public/`): every game, `home`, `spelling`,
+`accentuation` and `orthography`. Each of those pages gets its own card `public/images/og/<pageId>.jpg` (1200×630,
+< 150 KB) as `og:image` and `twitter:image` (`ogImageOf` in `config/Seo.ts`): the art cropped to a 630×630 square on
+the left, the «Jueletrado» wordmark on the brand's slanted blue band over black on the right, no language text (es
+and en share it). The other pages (`games`, `spellingRules`, `cookies`, `privacy`) keep the generic
+`public/images/og/default.png`: the wordmark on the band over black.
+
+`yarn og:build` (`scripts/og/buildOgImage.mjs`) renders all of them with Chrome/Chromium like `yarn icons:build`,
+stepping the JPEG quality down (85 → 35) until under 150 KB (1 KB = 1000 bytes); it exits 1 when a card stays over or its art did not
+load. Commit the images (`default.png` only when its design changed: a re-render differs byte-wise).
 
 ## `yarn seo:check`
 
@@ -97,10 +118,13 @@ One image per game is JUE-0026.
 - every file: no «wordle» (case-insensitive);
 - pages with robots `noindex` (the 404) are skipped otherwise;
 - per indexable page: non-empty title ≤ 60 and description ≤ 155; absolute canonical = the page's own URL;
-  `og:title`, `og:description`, `og:url` (= canonical), `og:image` on `https://jueletrado.com`,
-  `twitter:card=summary_large_image`; `<html lang>` `en` under `/en/`, else `es`; `x-default` = the `es` alternate;
-  its own-locale alternate = its own URL; every alternate is an indexable page in `out/` that links back;
-- across pages: unique titles and descriptions, 36 pages, 17 es/en pairs, exactly the 2 es-only games.
+  `og:title`, `og:description`, `og:url` (= canonical), `og:image` on `https://jueletrado.com`, present in `out/`
+  and < 150 KB, `og:image:width` 1200 and `og:image:height` 630, `twitter:card=summary_large_image`;
+  `<html lang>` `en` under `/en/`, else `es`; `x-default` = the `es` alternate; its own-locale alternate = its own URL; every alternate is an indexable page in `out/` that links back;
+- across pages: unique titles and descriptions, 36 pages, 17 es/en pairs, exactly the 2 es-only games, every key of
+  `config/ogImages.json` is the `og:image` (`/images/og/<pageId>.jpg`) of at least one page;
+- body: every game page has a `.game-about` paragraph of 120–200 words and at least 2 links to other games; every
+  rule page links to at least 1 game; both homes have the paragraph; every linked game is an indexable page.
 
 One line per failure and exit 1; `OK: 36 pages` when clean. CI runs it after `yarn build` in
 `.github/workflows/feature.yml` and `deploy.yml` (not a Jest test: the test job has no `out/`).

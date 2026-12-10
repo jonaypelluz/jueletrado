@@ -6,37 +6,32 @@ import Games from '@components/Games';
 import Hero from '@components/Hero';
 import LevelList from '@components/LevelList';
 import LoadingScreen from '@components/LoadingScreen';
+import { HOME_HERO_IMAGES } from '@config/HomeConfig';
 import MainLayout from '@layouts/MainLayout';
 import useLevelLoader from '@hooks/useLevelLoader';
 import { areWordGroupsCached } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
 import '@styles/HomeContent.scss';
 
-const mainImageArray: string[] = [
-    '/images/home/Jueletrado_1.png',
-    '/images/home/Jueletrado_2.png',
-    '/images/home/Jueletrado_3.png',
-    '/images/home/Jueletrado_4.png',
-    '/images/home/Jueletrado_5.png',
-];
-
 interface HomeContentProps {
     h1: string;
     routeLocale: 'es' | 'en';
+    children?: React.ReactNode;
 }
 
 // The hero shows the route's SEO H1 (config/Seo.ts, passed by the server page); once the context locale differs
-// from the route's (a returning user switched by WordsContext), it falls back to the localised mainTitle.
-const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale }) => {
+// from the route's (a returning user switched by WordsContext), it falls back to the localised mainTitle and hides
+// the route's about paragraph (children, rendered by the server page in the route's language).
+const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale, children }) => {
     const intl = useIntl();
     const { error, gameLevel, locale, isLoading, hydrated, generalLoading } = useWordsContext();
     const { selectLevel, loadAllLevels } = useLevelLoader();
     // Keep the random hero image stable across renders. Picking it inside a
     // useState initializer would re-randomize between server and client; this
     // effect picks it once after mount to avoid hydration mismatch.
-    const [currentImage, setCurrentImage] = useState<string>(mainImageArray[0]);
+    const [currentImage, setCurrentImage] = useState<string>(HOME_HERO_IMAGES[0]);
     useEffect(() => {
-        setCurrentImage(mainImageArray[Math.floor(Math.random() * mainImageArray.length)]);
+        setCurrentImage(HOME_HERO_IMAGES[Math.floor(Math.random() * HOME_HERO_IMAGES.length)]);
     }, []);
 
     const handlePopulateDBClick = (level: string) => {
@@ -80,6 +75,7 @@ const HomeContent: React.FC<HomeContentProps> = ({ h1, routeLocale }) => {
             />
             <LevelList handlePopulateDBClick={handlePopulateDBClick} handleLoadAllClick={handleLoadAllClick} gameLevel={gameLevel} isLoading={isLoading || generalLoading} hydrated={hydrated} />
             <Games />
+            {locale === routeLocale && children}
         </MainLayout>
     );
 };

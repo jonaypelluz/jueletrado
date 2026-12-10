@@ -1,8 +1,13 @@
 import { buildPageMetadata, getSeo } from '@config/Seo';
+import GameAbout from '@components/GameAbout';
 import SpellTowerPage from '@games/spellTower/GamePage';
 
 export const metadata = buildPageMetadata('spellTower', 'es');
 
 export default function Page() {
-    return <SpellTowerPage h1={getSeo('spellTower', 'es').h1} routeLocale="es" />;
+    return (
+        <SpellTowerPage h1={getSeo('spellTower', 'es').h1} routeLocale="es">
+            <GameAbout gameId="spellTower" locale="es" />
+        </SpellTowerPage>
+    );
 }

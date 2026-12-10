@@ -1,8 +1,13 @@
 import { buildPageMetadata, getSeo } from '@config/Seo';
+import GameAbout from '@components/GameAbout';
 import AccentFixerPage from '@games/accentFixer/GamePage';
 
 export const metadata = buildPageMetadata('accentFixer', 'es');
 
 export default function Page() {
-    return <AccentFixerPage h1={getSeo('accentFixer', 'es').h1} routeLocale="es" />;
+    return (
+        <AccentFixerPage h1={getSeo('accentFixer', 'es').h1} routeLocale="es">
+            <GameAbout gameId="accentFixer" locale="es" />
+        </AccentFixerPage>
+    );
 }

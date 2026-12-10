@@ -20,7 +20,7 @@ const Hero: React.FC<HeroProps> = ({ title, subtitle, image, styles, className, 
                     {/* next/image is unavailable for export+unoptimized cases of dynamic
                         local paths from /public; using <img> keeps it framework-free. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image} alt={title} />
+                    <img src={image} alt={title} width={480} height={480} loading="eager" />
                 </div>
             )}
             <div>
