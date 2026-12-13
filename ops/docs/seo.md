@@ -129,7 +129,7 @@ load. Commit the images (`default.png` only when its design changed: a re-render
 | cookies, privacy, 404, redirect pages | none |
 
 - Built by `buildJsonLd(pageId, locale)` in `config/JsonLd.ts` (server-only, like `config/Seo.ts`) from existing
-  config: `getSeo`, `ogImageOf`, `pagePath`, `GamesTranslations`, `GeneralTranslations`, `createAllGamesConfig`. An
+  config: `getSeo`, `ogImageOf`, `pagePath`, `GamesCards`, `GeneralTranslations`, `createAllGamesConfig`. An
   unknown page id throws (the build fails). The server component `components/JsonLd.tsx` renders it:
   `<JsonLd pageId="<id>" locale="<locale>" />` in the server `page.tsx`.
 - Game node: `name` = game title, `description` = Seo description, `image` = the `og:image`, `teaches` from

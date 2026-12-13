@@ -1,6 +1,6 @@
 import { SITE_URL, getSeo, getTeaches, ogImageOf } from '@config/Seo';
 import { pagePath } from '@config/routes';
-import { GamesTranslations } from '@config/translations/Games';
+import { GamesCards } from '@config/translations/Games';
 import { GeneralTranslations } from '@config/translations/General';
 import { createAllGamesConfig } from '@hooks/useGamesConfig';
 
@@ -17,7 +17,7 @@ const absUrl = (pageId: string, locale: string): string => `${SITE_URL}${pagePat
 const websiteId = (locale: string): string => `${absUrl('home', locale)}#website`;
 
 const gameTitle = (gameId: string, locale: string): string | undefined =>
-    GamesTranslations.find((game) => game.id === gameId)?.title[locale as 'es' | 'en'];
+    GamesCards.find((game) => game.id === gameId)?.title[locale as 'es' | 'en'];
 
 const website = (locale: string): JsonLdNode => ({
     '@type': 'WebSite',
