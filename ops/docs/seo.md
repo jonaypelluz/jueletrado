@@ -63,7 +63,10 @@ the new page. Example: `app/reglas-de-ortografia/deletreo/page.tsx`, `app/en/spe
 2. In the server `page.tsx`: `export const metadata = buildPageMetadata('<id>', '<locale>')` and pass
    `getSeo('<id>', '<locale>').h1` to the hero (a game: to `games/<gameId>/GamePage.tsx`, see
    [game-conventions.md](game-conventions.md)).
-3. `yarn build && yarn seo:check`; update `EXPECTED_PAGES` / `EXPECTED_PAIRS` / `ES_ONLY` in
+   Add `<JsonLd pageId="<id>" locale="<locale>" />` (a game: next to `<GameAbout>`; a new page kind also needs its case
+   in `config/JsonLd.ts` and in `expectedTypes` of `scripts/seo/checkPages.mjs`). A game also needs its `Teaches` row
+   in `config/Seo.ts` per locale.
+3. `yarn build && yarn seo:check`; update `EXPECTED_PAGES` / `EXPECTED_PAIRS` / `ES_ONLY` / `EXPECTED_JSONLD_PAGES` / `ITEM_COUNTS` in
    `scripts/seo/checkPages.mjs`.
 4. The sitemap entry and the footer language link come from the route tables, nothing to add. But
    `tests/config/routes.test.ts` and `tests/config/sitemap.test.ts` hardcode the counts (36 pages, 17 pairs, the 2
@@ -110,6 +113,33 @@ and en share it). The other pages (`games`, `spellingRules`, `cookies`, `privacy
 stepping the JPEG quality down (85 → 35) until under 150 KB (1 KB = 1000 bytes); it exits 1 when a card stays over or its art did not
 load. Commit the images (`default.png` only when its design changed: a re-render differs byte-wise).
 
+## Structured data (JSON-LD)
+
+32 indexable pages (17 es, 15 en) carry one `<script type="application/ld+json">` with
+`{"@context":"https://schema.org","@graph":[...]}`; every URL absolute (`SITE_URL` + `pagePath`).
+
+| Page (page id) | `@graph` |
+|---|---|
+| home (`home`) | `WebSite` (`@id` = locale home + `#website`) + `Organization` (`https://jueletrado.com/#organization`, logo `/icon-512.png`) |
+| games index (`games`) | `CollectionPage` + `ItemList` (the cards of that locale: 11 es, 9 en, no es-only game on en) + `BreadcrumbList` |
+| game (its game id) | `["Game","LearningResource"]` + `BreadcrumbList` |
+| rule index (`spellingRules`) | `BreadcrumbList` |
+| rule page (`accentuation`, `orthography`, `spelling`) | `Article` (author/publisher = the Organization, no dates) + `BreadcrumbList` |
+| cookies, privacy, 404, redirect pages | none |
+
+- Built by `buildJsonLd(pageId, locale)` in `config/JsonLd.ts` (server-only, like `config/Seo.ts`) from existing
+  config: `getSeo`, `ogImageOf`, `pagePath`, `GamesTranslations`, `GeneralTranslations`, `createAllGamesConfig`. An
+  unknown page id throws (the build fails). The server component `components/JsonLd.tsx` renders it:
+  `<JsonLd pageId="<id>" locale="<locale>" />` in the server `page.tsx`.
+- Game node: `name` = game title, `description` = Seo description, `image` = the `og:image`, `teaches` from
+  `getTeaches(gameId, locale)` (`Teaches` in `config/Seo.ts`; throws when missing), `educationalLevel` = the three
+  level labels (none on the word builder: its level does not change the game), `isAccessibleForFree: true`.
+- BreadcrumbList: home (`headerHome`) → section (`headerGames` / `headerRules`) → current page (name only, no `item`);
+  a section index is itself the last item.
+- Never `aggregateRating`, `review`, `offers` or `FAQPage`: the site has no ratings, reviews, prices or FAQ.
+- `serializeJsonLd` escapes `<` as `\u003c`, so no value can close the `<script>`.
+- Rich Results Test / schema.org validator: manual, after deploy.
+
 ## `yarn seo:check`
 
 `scripts/seo/checkPages.mjs` walks `out/**/index.html` after `yarn build` (exits 2 without `out/`):
@@ -124,6 +154,11 @@ load. Commit the images (`default.png` only when its design changed: a re-render
   `config/ogImages.json` is the `og:image` (`/images/og/<pageId>.jpg`) of at least one page;
 - body: every game page has a `.game-about` paragraph of 120–200 words and at least 2 links to other games; every
   rule page links to at least 1 game; both homes have the paragraph; every linked game is an indexable page.
+- JSON-LD: a noindex page has none (checked before it is skipped); each indexable page has the `@graph` types of its
+  kind in exactly one script that parses, no `</` in its body, no forbidden type or key; game node fields (url =
+  canonical, image = `og:image`, inLanguage = `<html lang>`, 3 levels except the word builder); breadcrumb positions
+  1..n, home → section → page; ItemList 11 es / 9 en, no es-only game on en; every breadcrumb and item url is an
+  indexable page; 32 pages carry JSON-LD (`EXPECTED_JSONLD_PAGES`).
 
 One line per failure and exit 1; `OK: 36 pages` when clean. CI runs it after `yarn build` in
 `.github/workflows/feature.yml` and `deploy.yml` (not a Jest test: the test job has no `out/`).

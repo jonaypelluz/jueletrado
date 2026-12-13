@@ -9,7 +9,7 @@ export const SITE_URL = 'https://jueletrado.com';
 
 const OG_IMAGE = { url: '/images/og/default.png', width: 1200, height: 630 };
 // A page listed in config/ogImages.json has its own card (yarn og:build); the rest share the default one.
-const ogImageOf = (pageId: string) =>
+export const ogImageOf = (pageId: string) =>
     Object.hasOwn(ogImages, pageId) ? { ...OG_IMAGE, url: `/images/og/${pageId}.jpg` } : OG_IMAGE;
 
 const OG_LOCALES: Record<string, string> = { es: 'es_ES', en: 'en_GB' };
@@ -249,6 +249,41 @@ export const getSeo = (pageId: string, locale: string): SeoEntry => {
     const entry = SeoPages[locale]?.[pageId];
     if (!entry) throw new Error(`No SEO entry for ${pageId} (${locale})`);
     return entry;
+};
+
+// What each game teaches, the JSON-LD `teaches` of its page (config/JsonLd.ts, JUE-0028). No en row for an ES-only game.
+const Teaches: Record<string, Record<string, string>> = {
+    es: {
+        accentFixer: 'Reglas de acentuación del español: tilde en agudas, llanas y esdrújulas',
+        syllableSplitter: 'División silábica del español: diptongos, hiatos y grupos consonánticos',
+        letterMatcher: 'Uso de las letras que se confunden en español: b/v, g/j, ll/y, h, z/s y c/s',
+        spellTower: 'Reconocer la grafía correcta de palabras con b/v, g/j, ll/y, h y tilde',
+        spellingBee: 'Escribir palabras completas a partir de su definición, con tildes y diéresis',
+        definitionMaster: 'Vocabulario del español: reconocer la definición correcta de cada palabra',
+        wordFinder: 'Vocabulario del español: adivinar palabras letra a letra con pistas de colores',
+        crossWordPuzzle: 'Vocabulario del español: escribir la palabra de cada definición',
+        wordBuilder: 'Vocabulario del español: formar palabras con un conjunto de letras',
+        wordsRain: 'Distinguir rápidamente palabras bien y mal escritas en español',
+        wordChain: 'Vocabulario del español: palabras encadenadas bien escritas, con sus tildes',
+    },
+    en: {
+        spellTower: 'English spelling: spotting the correct spelling of commonly misspelled words',
+        wordsRain: 'English spelling: telling correctly and incorrectly spelled words apart at speed',
+        wordBuilder: 'English vocabulary: making words from a set of letters',
+        wordFinder: 'English vocabulary and spelling: guessing words letter by letter',
+        definitionMaster: 'English vocabulary: matching words to their definitions',
+        crossWordPuzzle: 'English vocabulary: writing the word for each dictionary definition',
+        letterMatcher:
+            'English spelling of commonly confused letters: ie/ei, -ible/-able, -ence/-ance, ph/f and double consonants',
+        spellingBee: 'English spelling: writing whole words from memory from their definition',
+        wordChain: 'English vocabulary: chaining correctly spelled words by their last letter',
+    },
+};
+
+export const getTeaches = (gameId: string, locale: string): string => {
+    const teaches = Teaches[locale]?.[gameId];
+    if (!teaches) throw new Error(`No teaches entry for ${gameId} (${locale})`);
+    return teaches;
 };
 
 /**
