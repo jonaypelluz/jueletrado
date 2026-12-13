@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { DefinitionMasterCopy } from '@config/games/definitionMaster';
 import DefinitionMasterUI from '@games/definitionMaster/UI';
 import useDefinitionMaster from '@games/definitionMaster/useDefinitionMaster';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -21,7 +22,7 @@ const DefinitionMasterPage: React.FC<DefinitionMasterPageProps> = ({ h1, routeLo
     const { locale } = useWordsContext();
 
     const gameLogic = useDefinitionMaster();
-    const gameConfig = createGamesConfig(locale, 'definitionMaster');
+    const gameConfig = createGamesConfig(locale, DefinitionMasterCopy);
 
     return (
         <MainLayout>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { SpellTowerCopy } from '@config/games/spellTower';
 import SpellTowerUI from '@games/spellTower/UI';
 import useSpellTower from '@games/spellTower/useSpellTower';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -21,7 +22,7 @@ const SpellTowerPage: React.FC<SpellTowerPageProps> = ({ h1, routeLocale, childr
     const { locale } = useWordsContext();
 
     const gameLogic = useSpellTower();
-    const gameConfig = createGamesConfig(locale, 'spellTower');
+    const gameConfig = createGamesConfig(locale, SpellTowerCopy);
 
     return (
         <MainLayout>

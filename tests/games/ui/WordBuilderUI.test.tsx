@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
+import { WordBuilderCopy } from '@config/games/wordBuilder';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { useWordsContext } from '@store/WordsContext';
 import useWordBuilder from '@games/wordBuilder/useWordBuilder';
@@ -16,7 +17,7 @@ jest.mock('@hooks/useWordProcessor', () => ({
 }));
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
-const gameConfig = createGamesConfig('es', 'wordBuilder')!;
+const gameConfig = createGamesConfig('es', WordBuilderCopy)!;
 
 const WordBuilderGame = () => {
     const gameLogic = useWordBuilder();

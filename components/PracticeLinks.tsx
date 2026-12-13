@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { AboutLocale, getRulePractice } from '@config/GameAbout';
-import { GamesRoutes } from '@config/translations/Games';
+import { GamesRoutes } from '@config/gamesRoutes';
 import { gameTitle } from '@components/GameAbout';
 import '@styles/GameAbout.scss';
 

@@ -7,7 +7,7 @@ not overwrite them.
 ## `config/Seo.ts`
 
 - `SeoPages[locale][pageId]` = `{ title, description, h1 }`. Page ids are the existing ones: game ids
-  (`GamesRoutes`, `config/translations/Games.ts`), `ContentRoutes` ids (`home`, `games`, `spellingRules`, `spelling`,
+  (`GamesRoutes`, `config/gamesRoutes.ts`), `ContentRoutes` ids (`home`, `games`, `spellingRules`, `spelling`,
   `accentuation`, `orthography`, `privacy`, `cookies`, `config/translations/Content.ts`) and `notFound`. Source of the
   copy: spike `ops/jobs/spikes/JUE-0022.md`, «Títulos, descripciones y H1 propuestos». Never name «Wordle».
 - Limits: title ≤ 60, description ≤ 155 characters; both unique across pages.
@@ -26,10 +26,11 @@ not overwrite them.
 ## `config/routes.ts`
 
 Client-safe (no SEO copy, no React), so `Footer` and `Providers` import it too. `routesOf(locale)` merges
-`ContentRoutes` and `GamesRoutes`; `pagePath(id, locale)` (throws `No route for <id> (<locale>)`); `isEsOnly(id)` (en
-route = es route); `pageAlternates(id)` (relative `es`, `en` unless ES-only, `x-default` = es); `INDEXABLE_PAGES` (36:
-es entry per id, en entry unless ES-only); `localeFromPath(pathname)` (`/en`, `/en/…` = `en`, else `es`);
-`otherLanguageHref(pathname)` (see Language link).
+`ContentRoutes` and `GamesRoutes` (`config/gamesRoutes.ts`, no game copy); `pagePath(id, locale)` (throws
+`No route for <id> (<locale>)`); `isEsOnly(id)` (en route = es route); `pageAlternates(id)` (relative `es`,
+`en` unless ES-only, `x-default` = es); `INDEXABLE_PAGES` (36: es entry per id, en entry unless ES-only);
+`localeFromPath(pathname)` (`/en`, `/en/…` = `en`, else `es`); `otherLanguageHref(pathname)` (see Language
+link).
 
 The punctuation page lives at `/reglas-de-ortografia/signos-de-puntuacion/` and `/en/spelling-rules/punctuation/`
 (page id `spelling`).

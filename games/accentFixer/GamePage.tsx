@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { AccentFixerCopy } from '@config/games/accentFixer';
 import AccentFixerUI from '@games/accentFixer/UI';
 import useAccentFixer from '@games/accentFixer/useAccentFixer';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -21,7 +22,7 @@ const AccentFixerPage: React.FC<AccentFixerPageProps> = ({ h1, routeLocale, chil
     const { locale } = useWordsContext();
 
     const gameLogic = useAccentFixer();
-    const gameConfig = createGamesConfig(locale, 'accentFixer');
+    const gameConfig = createGamesConfig(locale, AccentFixerCopy);
 
     return (
         <MainLayout>

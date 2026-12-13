@@ -2,9 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { GamesRoutes } from '@config/translations/Games';
 import { createAllGamesConfig } from '@hooks/useGamesConfig';
-import { CardInfo } from '@models/types';
+import { GameCardInfo } from '@models/types';
 import { useWordsContext } from '@store/WordsContext';
 import '@styles/Cards.scss';
 
@@ -12,14 +11,10 @@ const GamesList: React.FC = () => {
     const { locale } = useWordsContext();
     const gamesConfig = createAllGamesConfig(locale);
 
-    const filteredGamesConfig = gamesConfig
-        ? gamesConfig.filter((game: CardInfo) => GamesRoutes[locale][game.id] !== undefined)
-        : [];
-
     return (
         <>
-            {filteredGamesConfig.length > 0 &&
-                filteredGamesConfig.map((game: CardInfo, index: number) => (
+            {gamesConfig.length > 0 &&
+                gamesConfig.map((game: GameCardInfo, index: number) => (
                     <div key={index}>
                         <Link href={game.link}>
                             <div className="card">

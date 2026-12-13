@@ -1,5 +1,5 @@
 import { ContentRoutes } from '@config/translations/Content';
-import { GamesRoutes } from '@config/translations/Games';
+import { GamesRoutes } from '@config/gamesRoutes';
 
 // Page paths per locale, built from the route tables. Client-safe: no SEO copy, no React. See ops/docs/seo.md.
 
