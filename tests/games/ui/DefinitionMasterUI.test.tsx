@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { DefinitionMasterCopy } from '@config/games/definitionMaster';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { getDefinitions } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
@@ -14,7 +15,7 @@ jest.mock('@services/WordsService', () => ({
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetDefinitions = getDefinitions as jest.Mock;
-const gameConfig = createGamesConfig('es', 'definitionMaster')!;
+const gameConfig = createGamesConfig('es', DefinitionMasterCopy)!;
 
 const DefinitionMasterGame = () => {
     const gameLogic = useDefinitionMaster();

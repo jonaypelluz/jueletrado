@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { LetterMatcherCopy } from '@config/games/letterMatcher';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import UI from '@games/letterMatcher/UI';
 
-const gameConfig = createGamesConfig('es', 'letterMatcher')!;
+const gameConfig = createGamesConfig('es', LetterMatcherCopy)!;
 
 // bote_a: the gap takes «ll», «y» is the wrong option.
 const CHALLENGE = { word: 'botella', prefix: 'bote', gapAnswer: 'll', suffix: 'a', options: ['y', 'll'] };

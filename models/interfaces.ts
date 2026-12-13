@@ -29,14 +29,14 @@ export interface ICell {
     isWrong?: boolean;
 }
 
-export interface GamePreConfig extends Omit<
-    BaseInfo,
-    'title' | 'link' | 'description' | 'subtitle'
-> {
+export interface GameCardPreConfig extends Omit<BaseInfo, 'title' | 'link' | 'description' | 'subtitle'> {
     title: LocaleType;
-    description: LocaleType;
     subtitle: LocaleType;
-    gameRules: { [key: string]: GameRules };
-    /** Restricts which locales can access this game. Omitted = available in all locales. */
-    availableLocales?: string[];
+}
+
+/** One game's description and rules in both languages (`config/games/<gameId>.ts`), imported only by its page. */
+export interface GameCopy {
+    id: string;
+    description: LocaleType;
+    gameRules: { en: GameRules; es: GameRules };
 }

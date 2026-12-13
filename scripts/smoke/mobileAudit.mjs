@@ -48,9 +48,9 @@ const gameFilter = opt('--game');
 const shotsDir = opt('--shots');
 const tag = opt('--tag') ?? 'shot';
 
-/** Route folder → game id, from GamesRoutes in config/translations/Games.ts. */
+/** Route folder → game id, from GamesRoutes in config/gamesRoutes.ts. */
 const gameIds = () => {
-    const src = readFileSync(path.join(ROOT, 'config/translations/Games.ts'), 'utf8');
+    const src = readFileSync(path.join(ROOT, 'config/gamesRoutes.ts'), 'utf8');
     const map = {};
     for (const [, id, folder] of src.matchAll(/(\w+): '\/(?:juegos|en\/games)\/([^']+)'/g)) map[folder] = id;
     return map;

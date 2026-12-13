@@ -9,7 +9,8 @@ are in the [index](README.md#reglas-del-repo) — not repeated here. This doc is
 
 - Next.js 15, App Router, **static export** (`output: 'export'` in `next.config.js`). No `src/` — everything at repo root.
 - TypeScript, SCSS (plain `.scss` in `styles/`, imported per-page; no CSS Modules).
-- react-intl for general UI strings (`FormattedMessage`); game-specific copy in `config/translations/Games.ts`.
+- react-intl for general UI strings (`FormattedMessage`); game-specific copy in `config/games/<gameId>.ts`
+  (description + rules), `config/translations/Games.ts` (cards) and `config/gamesRoutes.ts` (routes, locales).
 - State: per-game hook owns ALL gameplay logic; `UI.tsx` is a pure render layer receiving the hook's return spread as props.
 - Bilingual contract: every user-facing string must exist in both `es` and `en` catalogs (ES-only games are the documented exception, below).
 
@@ -19,7 +20,8 @@ are in the [index](README.md#reglas-del-repo) — not repeated here. This doc is
 |---|---|
 | `games/<gameId>/use<GameId>.tsx` | `'use client'` hook with all state + logic |
 | `games/<gameId>/UI.tsx` | `'use client'` render component, props = gameConfig + hook output |
-| `games/<gameId>/GamePage.tsx` | `'use client'` page body shared by both routes: calls hook + `createGamesConfig(locale, '<gameId>')`, wraps in `MainLayout`, imports the game's SCSS, shows the SEO H1 |
+| `games/<gameId>/GamePage.tsx` | `'use client'` page body shared by both routes: calls hook + `createGamesConfig(locale, <GameId>Copy)`, wraps in `MainLayout`, imports the game's SCSS, shows the SEO H1 |
+| `config/games/<gameId>.ts` | the game's `<GameId>Copy: GameCopy` (`description`, `gameRules`, en + es), imported only by its `GamePage.tsx` |
 | `app/juegos/<spanish-slug>/page.tsx` | ES route: server file, exports `metadata` and renders `GamePage` (see [seo.md](seo.md)) |
 | `app/en/games/<english-slug>/page.tsx` | EN route, same server wrapper with `'en'` (locale from URL via `IntlProviderClient`) |
 | `styles/<GameId>.scss` | game styles (PascalCase file name, e.g. `SpellTower.scss`) |
@@ -32,6 +34,7 @@ Page template (exact shape used by all existing games — see `games/spellTower/
 ```tsx
 'use client';
 import React from 'react';
+import { <GameId>Copy } from '@config/games/<gameId>';
 import GameUI from '@games/<gameId>/UI';
 import use<GameId> from '@games/<gameId>/use<GameId>';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -47,7 +50,7 @@ interface <GameId>PageProps {
 const <GameId>Page: React.FC<<GameId>PageProps> = ({ h1, routeLocale }) => {
     const { locale } = useWordsContext();
     const gameLogic = use<GameId>();
-    const gameConfig = createGamesConfig(locale, '<gameId>');
+    const gameConfig = createGamesConfig(locale, <GameId>Copy);
     return (
         <MainLayout>
             {gameConfig && (
@@ -78,26 +81,34 @@ export default function Page() {
 The hero H1 is the Seo `h1` (it overrides `gameConfig.title`, used only by the `Hero` in `UI.tsx`); the cards keep
 the game name. When the context locale differs from the route's, the hero falls back to `gameConfig.title`.
 
-## Registration in `config/translations/Games.ts`
+## Registration
 
-1. `GamesRoutes`: add `<gameId>: '/juegos/<spanish-slug>'` under `es` and `<gameId>: '/en/games/<english-slug>'` under `en`.
-2. `GamesTranslations`: append a `GamePreConfig`: `id`, `imgSrc: '/images/games/<gameId>.webp'`, `title`, `description`, `subtitle`, `gameRules` (`gameGoal`, `howToPlay[]`, `additionalRules[]`, `tips[]`) — ALL with `en` + `es` variants.
-3. `config/Seo.ts`: add the game's `es` row and its `en` row (`title`, `description`, `h1`; see [seo.md](seo.md)),
+Game config is split so no page ships the other games' copy: the layout (`WordsContext`, `config/routes.ts`) and
+the card lists import only routes and cards; each game page imports only its own copy.
+
+1. `config/gamesRoutes.ts`: in `GamesRoutes` add `<gameId>: '/juegos/<spanish-slug>'` under `es` and
+   `<gameId>: '/en/games/<english-slug>'` under `en`; in `GameLocales` add `<gameId>: ['es', 'en']`.
+2. `config/translations/Games.ts`: append a `GameCardPreConfig` to `GamesCards`: `id`,
+   `imgSrc: '/images/games/<gameId>.webp'`, `title`, `subtitle` — both with `en` + `es` variants.
+3. `config/games/<gameId>.ts`: `const <GameId>Copy: GameCopy = { id, description, gameRules }` (`gameRules`:
+   `gameGoal`, `howToPlay[]`, `additionalRules[]`, `tips[]`), ALL with `en` + `es` variants; `export { <GameId>Copy }`.
+   Add it to `tests/fixtures/gameCopies.ts` (`gamesConfig.test.ts` fails if a card has no copy there).
+4. `config/Seo.ts`: add the game's `es` row and its `en` row (`title`, `description`, `h1`; see [seo.md](seo.md)),
    then update the counts in `scripts/seo/checkPages.mjs`.
-4. Images: run `yarn images:build` (card and background WebP), add `"<gameId>": "images/games/<gameId>.png"` to
+5. Images: run `yarn images:build` (card and background WebP), add `"<gameId>": "images/games/<gameId>.png"` to
    `config/ogImages.json`, run `yarn og:build` (its OG card), and commit the generated images.
 
-The home page game list is generated from `GamesTranslations` via `createAllGamesConfig` (`hooks/useGamesConfig.ts`) — no extra registration needed.
+The home page game list is generated from `GamesCards` via `createAllGamesConfig` (`hooks/useGamesConfig.ts`) — no extra registration needed.
 
 ## ES-only games (accentFixer, syllableSplitter)
 
 Mechanically Spanish-only. The mechanism already exists — do not re-implement it:
-`GamePreConfig.availableLocales?: string[]` (`models/interfaces.ts`); in `hooks/useGamesConfig.ts`,
-`createAllGamesConfig` hides the game in other locales and `createGamesConfig` returns `null` (the
-page's `gameConfig &&` guards direct URL access).
+`GameLocales` in `config/gamesRoutes.ts` is the only owner of a game's locales; `isGameAvailable(gameId, locale)`
+reads it. In `hooks/useGamesConfig.ts`, `createAllGamesConfig` hides the game in other locales and
+`createGamesConfig` returns `null` (the page's `gameConfig &&` guards direct URL access).
 
 For a new ES-only game:
-- Set `availableLocales: ['es']` on its `GamePreConfig` entry.
+- Set `<gameId>: ['es']` in `GameLocales` (`config/gamesRoutes.ts`).
 - Create NO `app/en/...` route, and no `en` row in `config/Seo.ts` (the es route gets only `es` + `x-default`).
 - Still provide `en` strings in the catalog (type requires them; keeps `tests/translations/keyParity.test.ts` passing).
 - Point the `GamesRoutes.en` entry to the ES route so the type stays total; it is unreachable from UI due to the filter.
@@ -273,9 +284,10 @@ The definitions/words data behind `WordsService` is produced by the pipeline in 
 - Path aliases (`@games/...`) work in tests (`jest.config.json` moduleNameMapper); SCSS is identity-obj-proxy'd.
 - Hooks tested with `renderHook` from `@testing-library/react`; mock `@services/WordsService` and `@store/WordsContext` with `jest.mock`.
 - Pure logic (algorithms) MUST be extracted into `utils/` so it is testable without React.
-- `tests/translations/keyParity.test.ts` fails if a catalog entry misses a locale — keep both locales filled.
+- `tests/translations/keyParity.test.ts` fails if a catalog entry misses a locale (incl. each game copy's `gameRules`
+  in `tests/fixtures/gameCopies.ts`) — keep both locales filled.
 
-## Text length budgets (`config/translations/Games.ts`)
+## Text length budgets (`config/translations/Games.ts`, `config/games/<gameId>.ts`)
 
 Measured on the static build (headless Chromium, es + en, 375 / 768 / 1280 px; JUE-0010). The home
 and `/juegos` cards sit in a grid with `grid-auto-rows: 1fr`, so the **longest card subtitle sets the

@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { buildPageMetadata } from '@config/Seo';
-import { GamesTranslations } from '@config/translations/Games';
+import { GamesCards } from '@config/translations/Games';
 import { ContentTranslations } from '@config/translations/Content';
 import { HOME_HERO_IMAGES } from '@config/HomeConfig';
 
@@ -40,7 +40,7 @@ describe('card and hero images', () => {
     test('every card and hero image is an existing WebP under 80 KB', () => {
         const srcs = [
             ...new Set([
-                ...GamesTranslations.map((game) => game.imgSrc),
+                ...GamesCards.map((game) => game.imgSrc),
                 ...ContentTranslations.es.map((item) => item.imgSrc),
                 ...ContentTranslations.en.map((item) => item.imgSrc),
                 ...HOME_HERO_IMAGES,
@@ -74,7 +74,7 @@ describe('OG images', () => {
         expect(ogImages).not.toBeNull();
         const entries = Object.entries(ogImages ?? {});
         // Every game plus home and the three rules pages has its own OG image (spec Behavior 1).
-        const required = [...GamesTranslations.map((game) => game.id), 'home', 'spelling', 'accentuation', 'orthography'];
+        const required = [...GamesCards.map((game) => game.id), 'home', 'spelling', 'accentuation', 'orthography'];
         expect(required.filter((pageId) => !Object.hasOwn(ogImages ?? {}, pageId))).toEqual([]);
 
         const actual = entries.map(([pageId, art]) => {

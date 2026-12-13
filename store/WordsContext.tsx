@@ -2,7 +2,7 @@
 
 import React, { ReactNode, createContext, useContext, useEffect, useState } from 'react';
 import { ContentRoutes } from '@config/translations/Content';
-import { GamesRoutes } from '@config/translations/Games';
+import { GamesRoutes } from '@config/gamesRoutes';
 import { dbService } from '@services/DBService';
 import { migrateWordsData } from '@services/WordsService';
 import StorageService from '@store/StorageService';

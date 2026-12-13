@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { GeneralTranslations } from '@config/translations/General';
+import { AccentFixerCopy } from '@config/games/accentFixer';
 import { createGamesConfig } from '@hooks/useGamesConfig';
 import { getSessionWords } from '@services/WordsService';
 import { useWordsContext } from '@store/WordsContext';
@@ -15,7 +16,7 @@ jest.mock('@services/WordsService', () => ({
 
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetSessionWords = getSessionWords as jest.Mock;
-const gameConfig = createGamesConfig('es', 'accentFixer')!;
+const gameConfig = createGamesConfig('es', AccentFixerCopy)!;
 
 const AccentFixerGame = () => {
     const gameLogic = useAccentFixer();
