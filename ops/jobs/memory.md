@@ -473,3 +473,14 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/85
 - Residual: Rich Results Test (breadcrumb elegible) no ejecutado — herramienta de Google sin API; pendiente del owner
   (pegar el HTML de `out/` o tras el deploy). `ops/docs/game-conventions.md` (checklist de añadir juego) no menciona
   la fila `Teaches` ni `<JsonLd>`; solo `ops/docs/seo.md`.
+
+## JUE-0020 — Tests de fin de partida y sesión corta (done 2026-12-14)
+
+PR: https://github.com/jonaypelluz/jueletrado/pull/86
+- Solo tests. wordBuilder: encontrar todas las palabras deja el contador a 0; «Generar otras letras» vacía la
+  lista y recuenta (letras fijadas con mock de `@config/translations/Letters`). crossWordPuzzle: una aserción en el
+  test de JUE-0016 (sin mensaje antes de la última letra). `useDefinitionMaster`: letra de 5 palabras → 5 preguntas,
+  termina solo tras la 5ª, puntuación 5. Cada test probado con mutaciones (8, todas rojas).
+- wordBuilder no tiene final por diseño («No hay tiempo ni final»): fin = todas las palabras encontradas.
+- Residual: `tests/games/ui/DefinitionMasterUI.test.tsx` falló una vez en un `yarn test` completo local y pasó
+  solo y en las demás ejecuciones (posible flaky, causa no confirmada). El tope `slice(0, 10)` sigue sin test.

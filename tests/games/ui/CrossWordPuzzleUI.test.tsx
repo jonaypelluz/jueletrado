@@ -116,7 +116,7 @@ describe('CrossWordPuzzle UI', () => {
         expect(right.closest('.crossword-grid-item')).toHaveTextContent('✓');
     });
 
-    test('completing the crossword shows live results with the numbered words, and Play again starts a new puzzle', async () => {
+    test('completing the crossword shows live results only after the last letter, with the numbered words, and Play again starts a new puzzle', async () => {
         await startGame();
 
         type('Pista 1, letra 2', 'a');
@@ -124,6 +124,7 @@ describe('CrossWordPuzzle UI', () => {
         type('Pista 1, letra 4', 'o');
         type('Pista 2, letra 2', 'r');
         type('Pista 2, letra 3', 'e');
+        expect(screen.queryByText('¡Enhorabuena! ¡Has completado el crucigrama!')).toBeNull();
         type('Pista 2, letra 4', 'n');
 
         const live = screen.getByText('¡Enhorabuena! ¡Has completado el crucigrama!').closest<HTMLElement>('[aria-live="polite"]');
