@@ -458,3 +458,18 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/84
   en 149–151 kB por su propio código (crucigramas 151; definition-master, spelling-bee, words-rain 149).
   `General.ts` se queda en el layout con ambos idiomas (14.6 kB, 4.3 kB gzip; el cambio de idioma sin recarga lo
   necesita síncrono). Sin check en CI que impida volver a meter copia de juegos en el layout.
+
+## JUE-0028 — SEO: datos estructurados JSON-LD (done 2026-12-13)
+
+PR: https://github.com/jonaypelluz/jueletrado/pull/85
+- `config/JsonLd.ts` (solo servidor) construye un `@graph` por página desde `getSeo`, `pagePath`, `GamesCards`,
+  `GeneralTranslations` y `createAllGamesConfig`; `components/JsonLd.tsx` lo pinta con `<` escapado. 32 páginas:
+  home `WebSite`+`Organization`; índices `CollectionPage`+`ItemList` (11 es / 9 en)+`BreadcrumbList`; juegos
+  `["Game","LearningResource"]`+`BreadcrumbList`; índice de reglas solo `BreadcrumbList`; reglas `Article`+`BreadcrumbList`.
+- `teaches` nuevo en `config/Seo.ts` (`Teaches`, 20 textos; `getTeaches` lanza si falta). accentFixer sin «tilde
+  diacrítica» (el juego la excluye). Word Builder sin `educationalLevel` (el nivel no cambia la partida).
+- `yarn seo:check` valida el JSON-LD (tipos, campos, migas, ItemList, nada en noindex, sin `</`, sin ratings/FAQ).
+  validator.schema.org: 0 errores / 0 avisos en 5 páginas construidas.
+- Residual: Rich Results Test (breadcrumb elegible) no ejecutado — herramienta de Google sin API; pendiente del owner
+  (pegar el HTML de `out/` o tras el deploy). `ops/docs/game-conventions.md` (checklist de añadir juego) no menciona
+  la fila `Teaches` ni `<JsonLd>`; solo `ops/docs/seo.md`.

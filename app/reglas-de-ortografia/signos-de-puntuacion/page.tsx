@@ -1,5 +1,6 @@
 import React from 'react';
 import { buildPageMetadata, getSeo } from '@config/Seo';
+import JsonLd from '@components/JsonLd';
 import PracticeLinks from '@components/PracticeLinks';
 import { createContentConfig } from '@hooks/useContentConfig';
 import Hero from '@components/Hero';
@@ -13,6 +14,7 @@ const Spelling: React.FC = () => {
 
     return (
         <MainLayout>
+            <JsonLd pageId="spelling" locale="es" />
             {ContentConfig && (
                 <Hero
                     image={ContentConfig.imgSrc}
