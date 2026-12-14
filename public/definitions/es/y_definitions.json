@@ -430,6 +430,18 @@
             {
                 "number": "1",
                 "type": "nombre masculino",
+                "type_extra": "El Salvador",
+                "definition": "Persona servil y aduladora."
+            },
+            {
+                "number": "2",
+                "type": "nombre masculino",
+                "type_extra": "El Salvador",
+                "definition": "rancho (comida que se da a los presos)."
+            },
+            {
+                "number": "3",
+                "type": "nombre masculino",
                 "type_extra": "Cuba, El Salvador, México y Puerto Rico",
                 "definition": "yoyó.",
                 "definition_extra": [
@@ -438,18 +450,6 @@
                         "content": "yoyó, fufú, rancho."
                     }
                 ]
-            },
-            {
-                "number": "2",
-                "type": "nombre masculino",
-                "type_extra": "El Salvador",
-                "definition": "Persona servil y aduladora."
-            },
-            {
-                "number": "3",
-                "type": "nombre masculino",
-                "type_extra": "El Salvador",
-                "definition": "rancho (comida que se da a los presos)."
             }
         ]
     },

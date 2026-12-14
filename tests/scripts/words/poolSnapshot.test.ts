@@ -26,6 +26,10 @@ import { LEVELS, LOCALES } from '../../../scripts/words/wordAudit';
 // its minimum); es unchanged.
 // JUE-0015 refreshed it: RAE entries for ~70 es k/w lemmas grow the es k/w definition-game pools
 // (only growth; none newly below its minimum).
+// JUE-0018 refreshed it: LEVEL_BANDS 5000 / 30,000 and unranked words served only in advanced move
+// every word-list pool (beginner grows, es intermediate shrinks), and the 7,061 en D10 words left the
+// lists (en advanced shrinks). The lists re-filed by level move one D9 sense order (yoyo: es beginner
+// spellingBee y +1); no other definition-game pool changes, none newly below its minimum.
 const BASELINE = path.join(__dirname, '../../fixtures/pools/phase2-baseline.json');
 
 type Snapshot = Record<string, { count: number; min: number | null; hash?: string }>;
