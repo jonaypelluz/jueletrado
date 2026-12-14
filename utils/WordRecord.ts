@@ -109,8 +109,8 @@ const derivedFields = (word: string, locale: string, freqRank: number | null) =>
 
 /**
  * True when the definition games serve the entry at the word's level: an RAE entry always, a Wiktionary entry
- * only from its own `level` up (as `filterDefinitions`). One row serves every level file of the word, so it
- * is judged at the word's lowest level (`level`).
+ * only from its own `level` up (as `filterDefinitions`). Each word is in exactly one level, so it is
+ * judged at that level (`level`).
  */
 const isServedAt = (level: Level, source: 'wiktionary' | undefined, entryLevel: string | undefined): boolean =>
     source !== 'wiktionary' || LEVEL_ORDER.indexOf((entryLevel ?? 'advanced') as Level) <= LEVEL_ORDER.indexOf(level);

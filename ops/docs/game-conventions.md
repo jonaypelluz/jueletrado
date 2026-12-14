@@ -137,8 +137,8 @@ client hydrator, `level-counts` and the tests):
 
 `pos`, `senseCount` and `source` describe only a definition entry the games serve at the word's `level`
 (an RAE entry always; a Wiktionary entry only from its own entry `level` up, the `getDefinitions` level rule).
-An entry not served there counts as no entry: `pos` `null`, `senseCount` 0, `source` `null`. One row serves
-every level file of the word, so it is judged at the word's lowest level (`level`): today a beginner or
+An entry not served there counts as no entry: `pos` `null`, `senseCount` 0, `source` `null`. Each word is
+in exactly one level, so it is judged at that level (`level`): today a beginner or
 intermediate word with only a Wiktionary entry (all at `advanced`) has no `pos`, senses or `source`.
 | flags (0/1) | `hasAccent` (`[áéíóú]`), `hasEnye`, `hasDieresis`, `hasTl`, `hasDiphthong`, `hasHiatus` (`vowelFeatures` in `utils/SyllableSplitter.ts`), `isPlural`, `isVerbForm` (approximate suffix heuristics against the locale word set; no game uses them yet), `isProperNoun` (the word is in `ops/scripts/words/proper_nouns_<locale>.txt`; proper nouns stay in the levels, a game drops them with `exclude: { isProperNoun: true }` or keeps only them by filtering `getWordRecords` on the flag; no game uses it yet). |
 
@@ -154,7 +154,9 @@ Flag bit order in chunks is `WORD_FLAGS` (the order above); a new flag goes at t
 - Each source list holds exactly the words served at its level (JUE-0018 re-filed them;
   `wordDataSync.test.ts` checks it). A word added to another list is still served at its computed level:
   `words:build` reports it as an override (ranked) and the sync test fails until it is moved.
-  `words:sort-by-frequency` still defaults to the old 3000 / 10,000 cut-offs: pass the `LEVEL_BANDS` values.
+  `words:sort-by-frequency` still defaults to the old 3000 / 10,000 cut-offs and keeps unranked words in their current level: pass
+  `--beginner-limit 5000 --intermediate-limit 30000 --move-unknown` (without `--move-unknown` an unranked
+  beginner/intermediate word stays put and `wordDataSync.test.ts` fails).
 
 ### Query API (`@services/WordsService`)
 
