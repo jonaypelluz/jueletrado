@@ -344,6 +344,36 @@ describe('useDefinitionMaster', () => {
         expect(result.current.quizWords[0].find((o) => o.isCorrect)?.word).toBe('abogada');
     });
 
+    test('a 5-word beginner letter asks 5 questions, finishes only after the 5th, and scores every correct answer', async () => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel: 'beginner' }));
+        const words = ['gato', 'gallo', 'globo', 'grano', 'gorra'];
+        mockGetDefinitions.mockResolvedValue(Object.fromEntries(
+            words.map((word, i) => [word, { definitions: [{ number: 1, definition: `Sentido número ${i + 1}.` }] }]),
+        ));
+
+        const { result } = renderHook(() => useDefinitionMaster());
+        await act(async () => {
+            await result.current.handleLetterClick('g');
+        });
+        await waitFor(() => {
+            expect(result.current.quizWords).toHaveLength(5);
+        });
+        const asked = result.current.quizWords.map((question) => question.find((o) => o.isCorrect)!.word);
+        expect([...asked].sort()).toEqual([...words].sort());
+
+        for (let i = 0; i < 5; i++) {
+            act(() => {
+                result.current.handleQuizWordClick(result.current.quizWord, true);
+            });
+            act(() => {
+                result.current.handleNextQuizWord();
+            });
+            expect(result.current.isQuizFinished).toBe(i === 4);
+        }
+        expect(result.current.quizScore).toBe(5);
+        expect(result.current.quizResults).toHaveLength(5);
+    });
+
     test('isLoadingLetter is false initially', () => {
         mockUseWordsContext.mockReturnValue(makeContext());
 

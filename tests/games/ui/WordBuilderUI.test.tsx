@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { WordBuilderCopy } from '@config/games/wordBuilder';
 import { createGamesConfig } from '@hooks/useGamesConfig';
@@ -8,7 +8,11 @@ import UI from '@games/wordBuilder/UI';
 
 jest.mock('@store/WordsContext');
 jest.mock('@services/WordsService', () => ({
-    getFullWordSet: jest.fn().mockResolvedValue(new Set<string>(['gato', 'perro', 'pato'])),
+    getFullWordSet: jest.fn().mockResolvedValue(new Set<string>(['gato', 'pato', 'sopa'])),
+}));
+jest.mock('@config/translations/Letters', () => ({
+    consonants: { es: ['g', 't', 'p', 's'], en: ['g', 't', 'p', 's'] },
+    vowels: ['a', 'o'],
 }));
 jest.mock('@hooks/useWordProcessor', () => ({
     useWordProcessor: () => ({
@@ -57,5 +61,36 @@ describe('WordBuilder UI', () => {
             expect(document.querySelectorAll('.letter-tile')).toHaveLength(6);
         });
         expect(document.querySelector('.total-words')!.closest('[aria-live="polite"]')).not.toBeNull();
+    });
+
+    test('finding every word empties the counter and lists them all; generating new letters clears the found list and recounts the words', async () => {
+        render(
+            <IntlProvider locale="es" messages={{}} onError={() => {}}>
+                <WordBuilderGame />
+            </IntlProvider>,
+        );
+        await waitFor(() => {
+            expect(screen.getByRole('button', { name: 'gamePlay' })).toBeEnabled();
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'gamePlay' }));
+        await waitFor(() => {
+            expect(document.querySelector('.total-words')).toHaveTextContent('3');
+        });
+
+        const tiles = within(document.querySelector<HTMLElement>('.word-builder-letters')!);
+        for (const word of ['gato', 'pato', 'sopa']) {
+            [...word].forEach((letter) => fireEvent.click(tiles.getByText(letter.toUpperCase())));
+            fireEvent.click(screen.getByRole('button', { name: 'gameCheckWord' }));
+        }
+
+        expect(document.querySelector('.total-words')).toHaveTextContent('0');
+        expect(document.querySelector('.word-builder-found-words')).toHaveTextContent('gato - pato - sopa');
+
+        fireEvent.click(screen.getByRole('button', { name: 'gameWordBuilderGenerate' }));
+        await waitFor(() => {
+            expect(document.querySelector('.total-words')).toHaveTextContent('3');
+            expect(screen.getByRole('button', { name: 'gameWordBuilderGenerate' })).toBeEnabled();
+        });
+        expect(document.querySelector('.word-builder-found-words')).toBeEmptyDOMElement();
     });
 });
