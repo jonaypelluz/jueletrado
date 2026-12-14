@@ -126,7 +126,7 @@ client hydrator, `level-counts` and the tests):
 |---|---|
 | `word`, `locale` | The word as served, its locale. |
 | `level` | Computed level (see formula). Informational; games filter on `levels`. |
-| `levels` | Pool membership: `[level]` for a ranked word, every source list containing it for an unranked one. |
+| `levels` | Pool membership: always `[level]` (one level per word). |
 | `freqRank` | 1-based line in `ops/scripts/frequency/wordfreq_<locale>.txt`, `null` when not in the corpus. |
 | `length` | `word.length` (UTF-16 units, as the legacy filters). |
 | `syllables`, `stressedSyllable` | es only: `syllabify(word).length` and the 0-based stressed syllable (acute accent; else vowel/n/s ending → penultimate, else last; monosyllable 0). `null` for en. |
@@ -147,13 +147,14 @@ Flag bit order in chunks is `WORD_FLAGS` (the order above); a new flag goes at t
 ### Level formula (`computeLevel`)
 
 - Ranked word: `freqRank ≤ LEVEL_BANDS[locale].beginner` → beginner, `≤ intermediate` → intermediate,
-  else advanced. `LEVEL_BANDS` (`config/LevelConfig.ts`, 3000 / 10000 for es and en) is provisional
-  until the calibration of JUE-0017.
-- Unranked word: the lowest source list (`ops/scripts/words/<locale>/<level>_words.txt`) that contains
-  it, and `levels` keeps every list containing it. No rank and no list → advanced.
-- Keeping the legacy list membership for unranked words is a deliberate, temporary departure from
-  "levels are computed, not hand-curated": Phase 2 must not change any game pool. JUE-0017/0018 retire it.
-- `words:build` reports overrides (a ranked word whose list disagrees with its band); there are 0 today.
+  else advanced. `LEVEL_BANDS` (`config/LevelConfig.ts`): 5000 / 30,000 for es and en (JUE-0017
+  calibration, beginner 5000 by owner decision).
+- Unranked word → advanced, whatever source lists (`ops/scripts/words/<locale>/<level>_words.txt`)
+  contain it. Every word is in exactly one level (`levels` = `[level]`).
+- Each source list holds exactly the words served at its level (JUE-0018 re-filed them;
+  `wordDataSync.test.ts` checks it). A word added to another list is still served at its computed level:
+  `words:build` reports it as an override (ranked) and the sync test fails until it is moved.
+  `words:sort-by-frequency` still defaults to the old 3000 / 10,000 cut-offs: pass the `LEVEL_BANDS` values.
 
 ### Query API (`@services/WordsService`)
 
@@ -210,7 +211,7 @@ level for tower, rain and daily). `fetchConfig(key)` returns one group; prefetch
   `{ version: 2, locale, level, fields, rows }`, fields `word, freqRank, levels, flags, syllables,
   stressedSyllable, pos, senseCount, source`; `levels` and `flags` are bitmasks (beginner 1,
   intermediate 2, advanced 4); trailing null/0 fields are trimmed; the remaining fields are recomputed
-  by `hydrateRow`. A word in several levels has the same row in each level file.
+  by `hydrateRow`. Each word is in one level file.
 - Chunking is per locale + level (≤ 100k rows), not per letter: populating a level needs every letter
   anyway (sampling and the full word set), and per-letter files cost more for the same rows (es beginner
   25 files / 35.0 KB gz vs 1 file / 27.3 KB gz; es advanced 27 files / 2.93 MB gz vs 7 files / 2.93 MB gz;

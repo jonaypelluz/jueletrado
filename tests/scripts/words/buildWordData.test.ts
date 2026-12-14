@@ -9,7 +9,10 @@ import { WORD_FLAGS } from '../../../utils/WordRecord';
 
 // Fixture tree: the audit fixture lists + definitions, plus wordfreq_<locale>.txt ranking
 // casa (1), mesa (2), acción (3). mesa is only in the advanced list, so its rank makes it a
-// beginner word (an override); madrid is unranked and in the beginner and advanced lists.
+// beginner word (an override); every unranked word (madrid is in the beginner and advanced lists)
+// is served only in advanced, so the es intermediate level is empty. The list's acción is NFD (an
+// audit W1 case), so it does not match the ranked NFC acción and is unranked.
+const ES_RANKED = ['casa', 'mesa'];
 const FIXTURE_ROOT = path.join(__dirname, '../../fixtures/words');
 const LEVEL_CONFIG = path.join(__dirname, '../../../config/LevelConfig.ts');
 const FIELDS = ['word', 'freqRank', 'levels', 'flags', 'syllables', 'stressedSyllable', 'pos', 'senseCount', 'source'];
@@ -65,37 +68,36 @@ afterEach(() => {
 });
 
 describe('buildLocale', () => {
-    test('writes one v2 chunk per level, rows in collator order', async () => {
+    test('writes one v2 chunk per served level, rows in collator order', async () => {
         await buildLocale(root, 'es');
 
-        expect(fs.readdirSync(wordsDir('es')).sort()).toEqual(['advanced_1.json', 'beginner_1.json', 'intermediate_1.json']);
-        const intermediate = readChunk('es', 'intermediate_1.json');
-        expect(intermediate).toEqual(expect.objectContaining({ version: 2, locale: 'es', level: 'intermediate', fields: FIELDS }));
-        expect(intermediate.rows.map((row) => row[0])).toEqual([...new Set(sourceList('intermediate'))].sort(ES_COLLATOR.compare));
+        expect(fs.readdirSync(wordsDir('es')).sort()).toEqual(['advanced_1.json', 'beginner_1.json']);
+        const advanced = readChunk('es', 'advanced_1.json');
+        expect(advanced).toEqual(expect.objectContaining({ version: 2, locale: 'es', level: 'advanced', fields: FIELDS }));
+        const unranked = new Set(['beginner', 'intermediate', 'advanced'].flatMap((level) => sourceList(level)).filter((word) => !ES_RANKED.includes(word)));
+        expect(advanced.rows.map((row) => row[0])).toEqual([...unranked].sort(ES_COLLATOR.compare));
     });
 
     test('a ranked word whose list disagrees is reported and served only in its frequency band', async () => {
         const report = await buildLocale(root, 'es');
 
         expect(report.overrides).toEqual([{ word: 'mesa', lists: ['advanced'], level: 'beginner' }]);
-        const beginnerWords = readChunk('es', 'beginner_1.json').rows.map((row) => row[0]);
-        expect(beginnerWords).toEqual([...new Set([...sourceList('beginner'), 'mesa'])].sort(ES_COLLATOR.compare));
-        expect(readChunk('es', 'advanced_1.json').rows.map((row) => row[0])).toEqual(['madrid']);
+        expect(readChunk('es', 'beginner_1.json').rows.map((row) => row[0])).toEqual(ES_RANKED);
+        expect(readChunk('es', 'advanced_1.json').rows.map((row) => row[0])).not.toContain('mesa');
     });
 
-    test('an unranked word in two lists gets the identical row, with both level bits, in each level file', async () => {
+    test('an unranked word in several lists is served only in advanced', async () => {
         await buildLocale(root, 'es');
 
-        const rowOf = (name: string) => readChunk('es', name).rows.find((row) => row[0] === 'madrid');
-        const beginnerRow = rowOf('beginner_1.json');
-        expect(beginnerRow).toEqual(rowOf('advanced_1.json'));
-        expect(beginnerRow?.[FIELDS.indexOf('levels')]).toBe(1 | 4);
+        expect(readChunk('es', 'beginner_1.json').rows.map((row) => row[0])).not.toContain('madrid');
+        const madrid = readChunk('es', 'advanced_1.json').rows.find((row) => row[0] === 'madrid');
+        expect(madrid?.[FIELDS.indexOf('levels')]).toBe(4);
     });
 
     test('reads the senses of an accented word from its base-letter definition file', async () => {
         await buildLocale(root, 'es');
 
-        const árbol = readChunk('es', 'beginner_1.json').rows.find((row) => row[0] === 'árbol')!;
+        const árbol = readChunk('es', 'advanced_1.json').rows.find((row) => row[0] === 'árbol')!;
         expect(árbol[FIELDS.indexOf('senseCount')]).toBe(1);
         expect(árbol[FIELDS.indexOf('source')]).toBe('rae');
     });
@@ -133,7 +135,8 @@ describe('buildLocale', () => {
         await buildLocale(root, 'en');
 
         const rows = readChunk('en', 'beginner_1.json').rows;
-        expect(rows.map((row) => row[0])).toEqual([...new Set(sourceList('beginner', 'en'))].sort(EN_COLLATOR.compare));
+        const ranked = ['cat', 'version', 'cats', 'abacist', 'angle', 'lincoln'];
+        expect(rows.map((row) => row[0])).toEqual(sourceList('beginner', 'en').filter((word) => ranked.includes(word)).sort(EN_COLLATOR.compare));
         expect(rows.find((row) => row[0] === 'cat')?.[FIELDS.indexOf('freqRank')]).toBe(1);
         expect(rows.map((row) => row[FIELDS.indexOf('source')] ?? null)).toEqual(rows.map(() => null));
     });
@@ -152,16 +155,16 @@ describe('buildLocale', () => {
 
         await buildLocale(root, 'es');
 
-        expect(fs.readdirSync(wordsDir('es')).sort()).toEqual(['advanced_1.json', 'beginner_1.json', 'intermediate_1.json']);
+        expect(fs.readdirSync(wordsDir('es')).sort()).toEqual(['advanced_1.json', 'beginner_1.json']);
     });
 
     test('a word of proper_nouns_<locale>.txt is served with the isProperNoun bit, other words without it', async () => {
         await buildLocale(root, 'es');
 
         const IS_PROPER_NOUN = 1 << WORD_FLAGS.indexOf('isProperNoun');
-        const flagsOf = (word: string) => (readChunk('es', 'beginner_1.json').rows.find((row) => row[0] === word)?.[FIELDS.indexOf('flags')] ?? 0) as number;
-        expect(flagsOf('madrid') & IS_PROPER_NOUN).toBe(IS_PROPER_NOUN);
-        expect(flagsOf('casa') & IS_PROPER_NOUN).toBe(0);
+        const flagsOf = (word: string, file: string) => (readChunk('es', file).rows.find((row) => row[0] === word)?.[FIELDS.indexOf('flags')] ?? 0) as number;
+        expect(flagsOf('madrid', 'advanced_1.json') & IS_PROPER_NOUN).toBe(IS_PROPER_NOUN);
+        expect(flagsOf('casa', 'beginner_1.json') & IS_PROPER_NOUN).toBe(0);
     });
 
     test.each([
@@ -201,8 +204,9 @@ describe('runCli', () => {
 
         // minimumPopulatedCount = rows served for the level (what the IndexedDB levels index counts).
         expect(configValue('beginner', 'minimumPopulatedCount', 'es')).toBe(readChunk('es', 'beginner_1.json').rows.length);
-        expect(configValue('intermediate', 'minimumPopulatedCount', 'es')).toBe(4);
-        expect(configValue('advanced', 'minimumPopulatedCount', 'es')).toBe(1);
+        expect(configValue('intermediate', 'minimumPopulatedCount', 'es')).toBe(0);
+        expect(configValue('intermediate', 'totalChunks', 'es')).toBe(0);
+        expect(configValue('advanced', 'minimumPopulatedCount', 'es')).toBe(readChunk('es', 'advanced_1.json').rows.length);
         expect(configValue('advanced', 'totalChunks', 'es')).toBe(1);
         expect(
             ['beginner', 'intermediate', 'advanced'].flatMap((level) =>

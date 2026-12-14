@@ -9,7 +9,6 @@ export type DeriveWordRecordInput = {
     word: string;
     locale: string;
     freqRank: number | null;
-    lists: readonly Level[];
     senses?: readonly DefinitionSense[] | null;
     wordSet?: ReadonlySet<string>;
     /** Words of `proper_nouns_<locale>.txt`: they stay in the levels, marked `isProperNoun`. */
@@ -75,17 +74,15 @@ export const baseLetter = (char: string): string => {
 export const definitionLetter = (word: string): string => baseLetter(Array.from(word)[0] ?? '').replace('ñ', 'n');
 
 /**
- * Level from frequency: rank within the locale bands (LEVEL_BANDS). An unranked word keeps the
- * lowest source list that contains it; unranked and in no list → advanced.
+ * Level from frequency: rank within the locale bands (LEVEL_BANDS). An unranked word is advanced,
+ * whatever source lists contain it.
  */
-export const computeLevel = (freqRank: number | null, lists: readonly Level[], locale: string): Level => {
-    if (freqRank !== null) {
-        const bands = LEVEL_BANDS[locale];
-        if (!bands) throw new Error(`No level bands for locale ${locale}`);
-        if (freqRank <= bands.beginner) return 'beginner';
-        return freqRank <= bands.intermediate ? 'intermediate' : 'advanced';
-    }
-    return LEVEL_ORDER.find((level) => lists.includes(level)) ?? 'advanced';
+export const computeLevel = (freqRank: number | null, locale: string): Level => {
+    if (freqRank === null) return 'advanced';
+    const bands = LEVEL_BANDS[locale];
+    if (!bands) throw new Error(`No level bands for locale ${locale}`);
+    if (freqRank <= bands.beginner) return 'beginner';
+    return freqRank <= bands.intermediate ? 'intermediate' : 'advanced';
 };
 
 /** 0-based stressed syllable: the one with an acute accent; else vowel/n/s ending → penultimate, else last. */
@@ -96,17 +93,13 @@ export const stressedSyllableIndex = (syllables: readonly string[]): number => {
     return PENULTIMATE_STRESS_ENDING.test(syllables[syllables.length - 1]) ? syllables.length - 2 : syllables.length - 1;
 };
 
-/** Pool membership: the computed level for a ranked word, every source list for an unranked one. */
-const levelsFor = (freqRank: number | null, lists: readonly Level[], level: Level): Level[] =>
-    freqRank === null && lists.length > 0 ? LEVEL_ORDER.filter((l) => lists.includes(l)) : [level];
-
 /** Fields recomputed from the word itself, never stored in a chunk row. */
-const derivedFields = (word: string, locale: string, freqRank: number | null, levels: readonly Level[]) => {
+const derivedFields = (word: string, locale: string, freqRank: number | null) => {
     const chars = Array.from(word);
     return {
         word,
         locale,
-        level: computeLevel(freqRank, levels, locale),
+        level: computeLevel(freqRank, locale),
         length: word.length,
         firstLetter: baseLetter(chars[0] ?? ''),
         lastLetter: baseLetter(chars[chars.length - 1] ?? ''),
@@ -122,9 +115,9 @@ const derivedFields = (word: string, locale: string, freqRank: number | null, le
 const isServedAt = (level: Level, source: 'wiktionary' | undefined, entryLevel: string | undefined): boolean =>
     source !== 'wiktionary' || LEVEL_ORDER.indexOf((entryLevel ?? 'advanced') as Level) <= LEVEL_ORDER.indexOf(level);
 
-export const deriveWordRecord = ({ word, locale, freqRank, lists, senses: entrySenses, wordSet = new Set(), properNouns = new Set(), source, entryLevel }: DeriveWordRecordInput): WordRecord => {
-    const level = computeLevel(freqRank, lists, locale);
-    const levels = levelsFor(freqRank, lists, level);
+export const deriveWordRecord = ({ word, locale, freqRank, senses: entrySenses, wordSet = new Set(), properNouns = new Set(), source, entryLevel }: DeriveWordRecordInput): WordRecord => {
+    const level = computeLevel(freqRank, locale);
+    const levels = [level];
     const isSpanish = locale === 'es';
     const syllables = isSpanish ? syllabify(word) : null;
     const { hasDiphthong, hasHiatus } = isSpanish ? vowelFeatures(word) : { hasDiphthong: 0 as const, hasHiatus: 0 as const };
@@ -135,7 +128,7 @@ export const deriveWordRecord = ({ word, locale, freqRank, lists, senses: entryS
     const inWordSet = (stems: string[]) => stems.some((stem) => wordSet.has(stem));
 
     return {
-        ...derivedFields(word, locale, freqRank, levels),
+        ...derivedFields(word, locale, freqRank),
         levels,
         freqRank,
         syllables: syllables ? syllables.length : null,
@@ -184,7 +177,7 @@ export const hydrateRow = (row: WordRow, locale: string): WordRecord => {
     const flags = Object.fromEntries(WORD_FLAGS.map((name, bit) => [name, flag((flagMask & (1 << bit)) !== 0)])) as Record<WordFlagName, 0 | 1>;
 
     return {
-        ...derivedFields(word, locale, freqRank, levels),
+        ...derivedFields(word, locale, freqRank),
         levels,
         freqRank,
         syllables,

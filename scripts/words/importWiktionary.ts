@@ -701,7 +701,7 @@ export const runImport = async ({ root, dump, letter, dryRun }: ImportOptions): 
     const listAdditions = Object.fromEntries(LEVELS.map((level) => [level, 0])) as Record<Level, number>;
     const unlisted: string[] = [];
     for (const word of sortWords([...imported.keys()].filter((w) => !listed.has(w)), collator)) {
-        if (computeLevel(ranks.get(word) ?? null, [], 'es') !== IMPORT_LEVEL) {
+        if (computeLevel(ranks.get(word) ?? null, 'es') !== IMPORT_LEVEL) {
             unlisted.push(word);
             continue;
         }

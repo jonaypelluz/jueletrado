@@ -1,11 +1,11 @@
 /**
  * Builds the served word data (v2 chunks) from the curated sources:
- *   ops/scripts/words/<locale>/<level>_words.txt   (pool membership of unranked words)
+ *   ops/scripts/words/<locale>/<level>_words.txt   (which words are served; the level comes from the rank)
  *   ops/scripts/frequency/wordfreq_<locale>.txt     (rank = 1-based line index, first occurrence wins)
  *   public/definitions/<locale>/<letter>_definitions.json + <letter>_definitions_advanced.json (pos, sense count, source)
  *
  * Writes public/words/<locale>/<level>_<n>.json ({ version: 2, locale, level, fields, rows },
- * ≤ 100k rows each, collator order; a word in several levels has the same row in each level file),
+ * ≤ 100k rows each, collator order; each word in one level file: its band, advanced when unranked),
  * deletes every other .json in that folder and updates config/LevelConfig.ts (totalChunks +
  * minimumPopulatedCount). Deterministic: a rerun on unchanged inputs changes no byte.
  * Words of proper_nouns_<locale>.txt are served with the isProperNoun flag. A word of
@@ -93,7 +93,7 @@ export const buildLocale = async (root: string, locale: Locale): Promise<BuildRe
     const records = new Map<string, WordRecord>();
     const overrides: BuildReport['overrides'] = [];
     for (const [word, lists] of listsOf) {
-        const record = deriveWordRecord({ word, locale, freqRank: ranks.get(word) ?? null, lists, senses: senses.get(word), wordSet, properNouns, source: sources.get(word), entryLevel: entryLevels.get(word) });
+        const record = deriveWordRecord({ word, locale, freqRank: ranks.get(word) ?? null, senses: senses.get(word), wordSet, properNouns, source: sources.get(word), entryLevel: entryLevels.get(word) });
         records.set(word, record);
         if (record.freqRank !== null && (lists.length !== 1 || lists[0] !== record.level)) overrides.push({ word, lists, level: record.level });
     }

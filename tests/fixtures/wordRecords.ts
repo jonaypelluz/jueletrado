@@ -1,17 +1,16 @@
-import { Level, WordRecord } from '@models/types';
+import { WordRecord } from '@models/types';
 import { deriveWordRecord } from '@utils/WordRecord';
 
 type RecordOptions = {
     locale?: string;
     freqRank?: number | null;
-    lists?: Level[];
     senses?: { type: string }[];
     wordSet?: Set<string>;
 };
 
 /** A real WordRecord for tests, derived the same way the generator and the client hydrator do. */
-export const recordFor = (word: string, { locale = 'es', freqRank = null, lists = ['beginner'], senses, wordSet = new Set() }: RecordOptions = {}): WordRecord =>
-    deriveWordRecord({ word, locale, freqRank, lists, senses, wordSet });
+export const recordFor = (word: string, { locale = 'es', freqRank = null, senses, wordSet = new Set() }: RecordOptions = {}): WordRecord =>
+    deriveWordRecord({ word, locale, freqRank, senses, wordSet });
 
 /** A hand-built WordRecord for storage tests that must not depend on deriveWordRecord. */
 export const plainRecord = (word: string, overrides: Partial<WordRecord> = {}): WordRecord => ({
