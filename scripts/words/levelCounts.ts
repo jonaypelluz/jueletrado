@@ -61,7 +61,7 @@ type Count = { count: number; min: number | null; hash?: string };
 type Counts = Record<string, Count>;
 type Definitions = Record<string, Record<string, WordEntry>>;
 
-/** Every served record of the locale, hydrated from its v2 chunks; a word in several level files once. */
+/** Every served record of the locale, hydrated from its v2 chunks; each word is in exactly one level file. */
 const loadRecords = async (root: string, locale: string): Promise<WordRecord[]> => {
     const dir = path.join(root, 'public/words', locale);
     const records = new Map<string, WordRecord>();

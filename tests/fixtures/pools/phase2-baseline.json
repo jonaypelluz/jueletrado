@@ -1,93 +1,93 @@
 {
     "es/beginner/wordBuilder": {
-        "count": 2933,
+        "count": 4755,
         "min": null,
-        "hash": "3cccb2b579856e87"
+        "hash": "9cfd79c4b872dcb7"
     },
     "es/beginner/wordFinder": {
-        "count": 400,
+        "count": 533,
         "min": 60,
-        "hash": "e9a7984a98dfdfd5"
+        "hash": "a00d1d4f6d10966f"
     },
     "es/beginner/spellTower": {
-        "count": 2770,
+        "count": 4554,
         "min": 120,
-        "hash": "c364a6a607c7b58e"
+        "hash": "2da24dbfa7611ff6"
     },
     "es/beginner/wordsRain": {
-        "count": 2770,
+        "count": 4554,
         "min": 150,
-        "hash": "c364a6a607c7b58e"
+        "hash": "2da24dbfa7611ff6"
     },
     "es/beginner/dailyWord": {
-        "count": 2770,
+        "count": 4554,
         "min": 7,
-        "hash": "c364a6a607c7b58e"
+        "hash": "2da24dbfa7611ff6"
     },
     "es/beginner/prefetch/WORDS_FINDER": {
-        "count": 400,
+        "count": 533,
         "min": 60,
-        "hash": "e9a7984a98dfdfd5"
+        "hash": "a00d1d4f6d10966f"
     },
     "es/beginner/prefetch/WORDS_TOWER": {
-        "count": 2770,
+        "count": 4554,
         "min": 120,
-        "hash": "c364a6a607c7b58e"
+        "hash": "2da24dbfa7611ff6"
     },
     "es/beginner/prefetch/WORDS_RAIN": {
-        "count": 2770,
+        "count": 4554,
         "min": 150,
-        "hash": "c364a6a607c7b58e"
+        "hash": "2da24dbfa7611ff6"
     },
     "es/beginner/prefetch/WORDS_ACCENT": {
-        "count": 1323,
+        "count": 1963,
         "min": 80,
-        "hash": "d28087a9de06bd13"
+        "hash": "9da781ea3b6e01d5"
     },
     "es/beginner/prefetch/WORDS_MATCHER": {
-        "count": 1323,
+        "count": 1963,
         "min": 80,
-        "hash": "d28087a9de06bd13"
+        "hash": "9da781ea3b6e01d5"
     },
     "es/beginner/prefetch/WORDS_SYLLABLE": {
-        "count": 1323,
+        "count": 1963,
         "min": 60,
-        "hash": "d28087a9de06bd13"
+        "hash": "9da781ea3b6e01d5"
     },
     "es/beginner/wordChain/seed": {
-        "count": 2770,
+        "count": 4554,
         "min": 20,
-        "hash": "c364a6a607c7b58e"
+        "hash": "2da24dbfa7611ff6"
     },
     "es/beginner/accentFixer/window": {
-        "count": 1323,
+        "count": 1963,
         "min": 80,
-        "hash": "d28087a9de06bd13"
+        "hash": "9da781ea3b6e01d5"
     },
     "es/beginner/accentFixer/eligible": {
-        "count": 1223,
+        "count": 1816,
         "min": 10,
-        "hash": "e0ff2c27501bd3ec"
+        "hash": "5995f44861a857a7"
     },
     "es/beginner/letterMatcher/window": {
-        "count": 1323,
+        "count": 1963,
         "min": 80,
-        "hash": "d28087a9de06bd13"
+        "hash": "9da781ea3b6e01d5"
     },
     "es/beginner/letterMatcher/eligible": {
-        "count": 401,
+        "count": 627,
         "min": 10,
-        "hash": "049cb7df7be7b994"
+        "hash": "182668ee548a1b44"
     },
     "es/beginner/syllableSplitter/window": {
-        "count": 1323,
+        "count": 1963,
         "min": 60,
-        "hash": "d28087a9de06bd13"
+        "hash": "9da781ea3b6e01d5"
     },
     "es/beginner/syllableSplitter/eligible": {
-        "count": 1294,
+        "count": 1920,
         "min": 10,
-        "hash": "726c859477128fdb"
+        "hash": "cd36db5388f30fb6"
     },
     "es/beginner/definitionMaster/a": {
         "count": 929,
@@ -330,9 +330,9 @@
         "hash": "0f3303d43d327133"
     },
     "es/beginner/spellingBee/y": {
-        "count": 14,
+        "count": 15,
         "min": 1,
-        "hash": "4b8b7da20b4afbfe"
+        "hash": "1fc3e9a459db8b44"
     },
     "es/beginner/spellingBee/z": {
         "count": 22,
@@ -350,89 +350,89 @@
         "hash": "1757834ec5c39939"
     },
     "es/intermediate/wordBuilder": {
-        "count": 73343,
+        "count": 20177,
         "min": null,
-        "hash": "70920ba798051c55"
+        "hash": "5bf6d8e826321ad1"
     },
     "es/intermediate/wordFinder": {
-        "count": 9659,
+        "count": 5102,
         "min": 60,
-        "hash": "9e4b237ff0f68e98"
+        "hash": "8775237ebf6e0008"
     },
     "es/intermediate/spellTower": {
-        "count": 73205,
+        "count": 19750,
         "min": 120,
-        "hash": "6a467037f3686b9e"
+        "hash": "581478714465041f"
     },
     "es/intermediate/wordsRain": {
-        "count": 73205,
+        "count": 19750,
         "min": 150,
-        "hash": "6a467037f3686b9e"
+        "hash": "581478714465041f"
     },
     "es/intermediate/prefetch/WORDS_FINDER": {
-        "count": 9659,
+        "count": 5102,
         "min": 60,
-        "hash": "9e4b237ff0f68e98"
+        "hash": "8775237ebf6e0008"
     },
     "es/intermediate/prefetch/WORDS_TOWER": {
-        "count": 73205,
+        "count": 19750,
         "min": 120,
-        "hash": "6a467037f3686b9e"
+        "hash": "581478714465041f"
     },
     "es/intermediate/prefetch/WORDS_RAIN": {
-        "count": 73205,
+        "count": 19750,
         "min": 150,
-        "hash": "6a467037f3686b9e"
+        "hash": "581478714465041f"
     },
     "es/intermediate/prefetch/WORDS_ACCENT": {
-        "count": 31101,
+        "count": 10998,
         "min": 80,
-        "hash": "8a6c54e729e50322"
+        "hash": "c1c5dc3eaa2b8bfe"
     },
     "es/intermediate/prefetch/WORDS_MATCHER": {
-        "count": 31793,
+        "count": 11859,
         "min": 80,
-        "hash": "ac7010ef3e81ba7c"
+        "hash": "8921de3f0ef54997"
     },
     "es/intermediate/prefetch/WORDS_SYLLABLE": {
-        "count": 31101,
+        "count": 10998,
         "min": 60,
-        "hash": "8a6c54e729e50322"
+        "hash": "c1c5dc3eaa2b8bfe"
     },
     "es/intermediate/wordChain/seed": {
-        "count": 73205,
+        "count": 19750,
         "min": 20,
-        "hash": "6a467037f3686b9e"
+        "hash": "581478714465041f"
     },
     "es/intermediate/accentFixer/window": {
-        "count": 31101,
+        "count": 10998,
         "min": 80,
-        "hash": "8a6c54e729e50322"
+        "hash": "c1c5dc3eaa2b8bfe"
     },
     "es/intermediate/accentFixer/eligible": {
-        "count": 30432,
+        "count": 10285,
         "min": 10,
-        "hash": "cfef604d454eecf7"
+        "hash": "6422b143fc5dcf45"
     },
     "es/intermediate/letterMatcher/window": {
-        "count": 31793,
+        "count": 11859,
         "min": 80,
-        "hash": "ac7010ef3e81ba7c"
+        "hash": "8921de3f0ef54997"
     },
     "es/intermediate/letterMatcher/eligible": {
-        "count": 14406,
+        "count": 4544,
         "min": 10,
-        "hash": "726bbadc0f2e81a3"
+        "hash": "2e7052ec2ef0da44"
     },
     "es/intermediate/syllableSplitter/window": {
-        "count": 31101,
+        "count": 10998,
         "min": 60,
-        "hash": "8a6c54e729e50322"
+        "hash": "c1c5dc3eaa2b8bfe"
     },
     "es/intermediate/syllableSplitter/eligible": {
-        "count": 31041,
+        "count": 10911,
         "min": 10,
-        "hash": "b6638530e85e5de0"
+        "hash": "775f4206ba89c8dc"
     },
     "es/intermediate/definitionMaster/a": {
         "count": 856,
@@ -695,89 +695,89 @@
         "hash": "ef28c1a18b0e3086"
     },
     "es/advanced/wordBuilder": {
-        "count": 682203,
+        "count": 666677,
         "min": null,
-        "hash": "fa07e346dae1d918"
+        "hash": "a892c04699adfaec"
     },
     "es/advanced/wordFinder": {
-        "count": 263488,
+        "count": 254257,
         "min": 60,
-        "hash": "15247fdacad2263a"
+        "hash": "259d1e058e883ff6"
     },
     "es/advanced/spellTower": {
-        "count": 681180,
+        "count": 666000,
         "min": 120,
-        "hash": "17ee4a2d29693dda"
+        "hash": "83d67762e1931cc2"
     },
     "es/advanced/wordsRain": {
-        "count": 681180,
+        "count": 666000,
         "min": 150,
-        "hash": "17ee4a2d29693dda"
+        "hash": "83d67762e1931cc2"
     },
     "es/advanced/prefetch/WORDS_FINDER": {
-        "count": 263488,
+        "count": 254257,
         "min": 60,
-        "hash": "15247fdacad2263a"
+        "hash": "259d1e058e883ff6"
     },
     "es/advanced/prefetch/WORDS_TOWER": {
-        "count": 681180,
+        "count": 666000,
         "min": 120,
-        "hash": "17ee4a2d29693dda"
+        "hash": "83d67762e1931cc2"
     },
     "es/advanced/prefetch/WORDS_RAIN": {
-        "count": 681180,
+        "count": 666000,
         "min": 150,
-        "hash": "17ee4a2d29693dda"
+        "hash": "83d67762e1931cc2"
     },
     "es/advanced/prefetch/WORDS_ACCENT": {
-        "count": 662821,
+        "count": 649563,
         "min": 80,
-        "hash": "bd18f446b2e0118a"
+        "hash": "0ab2cc09afc36ee7"
     },
     "es/advanced/prefetch/WORDS_MATCHER": {
-        "count": 662821,
+        "count": 649563,
         "min": 80,
-        "hash": "bd18f446b2e0118a"
+        "hash": "0ab2cc09afc36ee7"
     },
     "es/advanced/prefetch/WORDS_SYLLABLE": {
-        "count": 546332,
+        "count": 533681,
         "min": 60,
-        "hash": "0f5067037635a164"
+        "hash": "4ede0f46348e32be"
     },
     "es/advanced/wordChain/seed": {
-        "count": 681180,
+        "count": 666000,
         "min": 20,
-        "hash": "17ee4a2d29693dda"
+        "hash": "83d67762e1931cc2"
     },
     "es/advanced/accentFixer/window": {
-        "count": 662821,
+        "count": 649563,
         "min": 80,
-        "hash": "bd18f446b2e0118a"
+        "hash": "0ab2cc09afc36ee7"
     },
     "es/advanced/accentFixer/eligible": {
-        "count": 570711,
+        "count": 557991,
         "min": 10,
-        "hash": "eef3d086d30a22b0"
+        "hash": "602ee9822e14710e"
     },
     "es/advanced/letterMatcher/window": {
-        "count": 662821,
+        "count": 649563,
         "min": 80,
-        "hash": "bd18f446b2e0118a"
+        "hash": "0ab2cc09afc36ee7"
     },
     "es/advanced/letterMatcher/eligible": {
-        "count": 361374,
+        "count": 355226,
         "min": 10,
-        "hash": "1d2f13aec8dbdf3d"
+        "hash": "3ffbb4a03bc157e2"
     },
     "es/advanced/syllableSplitter/window": {
-        "count": 546332,
+        "count": 533681,
         "min": 60,
-        "hash": "0f5067037635a164"
+        "hash": "4ede0f46348e32be"
     },
     "es/advanced/syllableSplitter/eligible": {
-        "count": 545664,
+        "count": 533031,
         "min": 10,
-        "hash": "e7708024eb67767d"
+        "hash": "01968deb383e22e2"
     },
     "es/advanced/definitionMaster/a": {
         "count": 2010,
@@ -1040,74 +1040,74 @@
         "hash": "1ecd340e113ff4c3"
     },
     "en/beginner/wordBuilder": {
-        "count": 2873,
+        "count": 4811,
         "min": null,
-        "hash": "cf3447d94bb7581b"
+        "hash": "ce3ec4be7e29fa86"
     },
     "en/beginner/wordFinder": {
-        "count": 662,
+        "count": 926,
         "min": 60,
-        "hash": "9f6b70d43b1d5f79"
+        "hash": "98835e07b6a103c8"
     },
     "en/beginner/spellTower": {
-        "count": 2644,
+        "count": 4488,
         "min": 120,
-        "hash": "0186c8751294b1f6"
+        "hash": "5e1e29298038be5a"
     },
     "en/beginner/wordsRain": {
-        "count": 2644,
+        "count": 4488,
         "min": 150,
-        "hash": "0186c8751294b1f6"
+        "hash": "5e1e29298038be5a"
     },
     "en/beginner/dailyWord": {
-        "count": 2644,
+        "count": 4488,
         "min": 7,
-        "hash": "0186c8751294b1f6"
+        "hash": "5e1e29298038be5a"
     },
     "en/beginner/prefetch/WORDS_FINDER": {
-        "count": 662,
+        "count": 926,
         "min": 60,
-        "hash": "9f6b70d43b1d5f79"
+        "hash": "98835e07b6a103c8"
     },
     "en/beginner/prefetch/WORDS_TOWER": {
-        "count": 2644,
+        "count": 4488,
         "min": 120,
-        "hash": "0186c8751294b1f6"
+        "hash": "5e1e29298038be5a"
     },
     "en/beginner/prefetch/WORDS_RAIN": {
-        "count": 2644,
+        "count": 4488,
         "min": 150,
-        "hash": "0186c8751294b1f6"
+        "hash": "5e1e29298038be5a"
     },
     "en/beginner/prefetch/WORDS_ACCENT": {
-        "count": 1513,
+        "count": 2330,
         "min": 80,
-        "hash": "f1c03e0dd3e09716"
+        "hash": "30c9ee32914fa975"
     },
     "en/beginner/prefetch/WORDS_MATCHER": {
-        "count": 1513,
+        "count": 2330,
         "min": 80,
-        "hash": "f1c03e0dd3e09716"
+        "hash": "30c9ee32914fa975"
     },
     "en/beginner/prefetch/WORDS_SYLLABLE": {
-        "count": 1513,
+        "count": 2330,
         "min": 60,
-        "hash": "f1c03e0dd3e09716"
+        "hash": "30c9ee32914fa975"
     },
     "en/beginner/wordChain/seed": {
-        "count": 2644,
+        "count": 4488,
         "min": 20,
-        "hash": "0186c8751294b1f6"
+        "hash": "5e1e29298038be5a"
     },
     "en/beginner/letterMatcher/window": {
-        "count": 1513,
+        "count": 2330,
         "min": 80,
-        "hash": "f1c03e0dd3e09716"
+        "hash": "30c9ee32914fa975"
     },
     "en/beginner/letterMatcher/eligible": {
-        "count": 293,
+        "count": 477,
         "min": 10,
-        "hash": "ba56f31f3db018c8"
+        "hash": "f4b77fb465017a9a"
     },
     "en/beginner/definitionMaster/a": {
         "count": 3473,
@@ -1330,69 +1330,69 @@
         "hash": "888bc38328a1cdfc"
     },
     "en/intermediate/wordBuilder": {
-        "count": 31293,
+        "count": 22504,
         "min": null,
-        "hash": "e53c57261781cc5d"
+        "hash": "5533373e2ab57383"
     },
     "en/intermediate/wordFinder": {
-        "count": 5524,
+        "count": 7686,
         "min": 60,
-        "hash": "5268df0e0b40dce4"
+        "hash": "bf3b999deff486f0"
     },
     "en/intermediate/spellTower": {
-        "count": 30982,
+        "count": 21593,
         "min": 120,
-        "hash": "4e89e3fe99836b63"
+        "hash": "f08e09abe0e343ed"
     },
     "en/intermediate/wordsRain": {
-        "count": 30982,
+        "count": 21593,
         "min": 150,
-        "hash": "4e89e3fe99836b63"
+        "hash": "f08e09abe0e343ed"
     },
     "en/intermediate/prefetch/WORDS_FINDER": {
-        "count": 5524,
+        "count": 7686,
         "min": 60,
-        "hash": "5268df0e0b40dce4"
+        "hash": "bf3b999deff486f0"
     },
     "en/intermediate/prefetch/WORDS_TOWER": {
-        "count": 30982,
+        "count": 21593,
         "min": 120,
-        "hash": "4e89e3fe99836b63"
+        "hash": "f08e09abe0e343ed"
     },
     "en/intermediate/prefetch/WORDS_RAIN": {
-        "count": 30982,
+        "count": 21593,
         "min": 150,
-        "hash": "4e89e3fe99836b63"
+        "hash": "f08e09abe0e343ed"
     },
     "en/intermediate/prefetch/WORDS_ACCENT": {
-        "count": 12945,
+        "count": 12912,
         "min": 80,
-        "hash": "6129a1385ea3d035"
+        "hash": "06da70a15de0ef7d"
     },
     "en/intermediate/prefetch/WORDS_MATCHER": {
-        "count": 13734,
+        "count": 14593,
         "min": 80,
-        "hash": "b6b9007582f7edef"
+        "hash": "6a759e4f51e9329e"
     },
     "en/intermediate/prefetch/WORDS_SYLLABLE": {
-        "count": 12945,
+        "count": 12912,
         "min": 60,
-        "hash": "6129a1385ea3d035"
+        "hash": "06da70a15de0ef7d"
     },
     "en/intermediate/wordChain/seed": {
-        "count": 30982,
+        "count": 21593,
         "min": 20,
-        "hash": "4e89e3fe99836b63"
+        "hash": "f08e09abe0e343ed"
     },
     "en/intermediate/letterMatcher/window": {
-        "count": 13734,
+        "count": 14593,
         "min": 80,
-        "hash": "b6b9007582f7edef"
+        "hash": "6a759e4f51e9329e"
     },
     "en/intermediate/letterMatcher/eligible": {
-        "count": 3965,
+        "count": 4407,
         "min": 10,
-        "hash": "23e18b9c2c37e423"
+        "hash": "9eec334ec76d8d3d"
     },
     "en/intermediate/definitionMaster/a": {
         "count": 2717,
@@ -1615,69 +1615,69 @@
         "hash": "50021b9d4436d57c"
     },
     "en/advanced/wordBuilder": {
-        "count": 354643,
+        "count": 329857,
         "min": null,
-        "hash": "96749e96f580a3e0"
+        "hash": "81b094c453443561"
     },
     "en/advanced/wordFinder": {
-        "count": 163499,
+        "count": 149179,
         "min": 60,
-        "hash": "4852e8c34fd4bf06"
+        "hash": "0c7438f9ea96f1c8"
     },
     "en/advanced/spellTower": {
-        "count": 353066,
+        "count": 328977,
         "min": 120,
-        "hash": "5940a10591fcaba9"
+        "hash": "3b71545f41d1f299"
     },
     "en/advanced/wordsRain": {
-        "count": 353066,
+        "count": 328977,
         "min": 150,
-        "hash": "5940a10591fcaba9"
+        "hash": "3b71545f41d1f299"
     },
     "en/advanced/prefetch/WORDS_FINDER": {
-        "count": 163499,
+        "count": 149179,
         "min": 60,
-        "hash": "4852e8c34fd4bf06"
+        "hash": "0c7438f9ea96f1c8"
     },
     "en/advanced/prefetch/WORDS_TOWER": {
-        "count": 353066,
+        "count": 328977,
         "min": 120,
-        "hash": "5940a10591fcaba9"
+        "hash": "3b71545f41d1f299"
     },
     "en/advanced/prefetch/WORDS_RAIN": {
-        "count": 353066,
+        "count": 328977,
         "min": 150,
-        "hash": "5940a10591fcaba9"
+        "hash": "3b71545f41d1f299"
     },
     "en/advanced/prefetch/WORDS_ACCENT": {
-        "count": 329681,
+        "count": 309131,
         "min": 80,
-        "hash": "6a3176d9a545bed0"
+        "hash": "32d1e4865fecf2a6"
     },
     "en/advanced/prefetch/WORDS_MATCHER": {
-        "count": 329681,
+        "count": 309131,
         "min": 80,
-        "hash": "6a3176d9a545bed0"
+        "hash": "32d1e4865fecf2a6"
     },
     "en/advanced/prefetch/WORDS_SYLLABLE": {
-        "count": 278839,
+        "count": 259236,
         "min": 60,
-        "hash": "94cbeeb468157b6d"
+        "hash": "ca86dc514713d636"
     },
     "en/advanced/wordChain/seed": {
-        "count": 353066,
+        "count": 328977,
         "min": 20,
-        "hash": "5940a10591fcaba9"
+        "hash": "3b71545f41d1f299"
     },
     "en/advanced/letterMatcher/window": {
-        "count": 329681,
+        "count": 309131,
         "min": 80,
-        "hash": "6a3176d9a545bed0"
+        "hash": "32d1e4865fecf2a6"
     },
     "en/advanced/letterMatcher/eligible": {
-        "count": 141440,
+        "count": 133001,
         "min": 10,
-        "hash": "ce2dacf48bfc3f93"
+        "hash": "129c3688d97fd70c"
     },
     "en/advanced/definitionMaster/a": {
         "count": 1956,

@@ -484,3 +484,17 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/86
 - wordBuilder no tiene final por diseño («No hay tiempo ni final»): fin = todas las palabras encontradas.
 - Residual: `tests/games/ui/DefinitionMasterUI.test.tsx` falló una vez en un `yarn test` completo local y pasó
   solo y en las demás ejecuciones (posible flaky, causa no confirmada). El tope `slice(0, 10)` sigue sin test.
+
+## JUE-0018 — Curva de dificultad: regenerar las listas de nivel (done 2026-12-14)
+
+PR: https://github.com/jonaypelluz/jueletrado/pull/87
+- `LEVEL_BANDS` = 5000 / 30.000 en es y en; `computeLevel(freqRank, locale)`: sin rango → avanzado, cada palabra en un
+  solo nivel (`deriveWordRecord` ya no recibe `lists`). Las listas fuente se reubicaron por nivel servido
+  (`wordDataSync.test.ts` exige lista = nivel servido); se quitaron de las listas en las 7.061 palabras D10.
+- Resultado: I∩A = 0 % (es y en); medianas de rango y longitud estrictamente crecientes en las listas y en
+  spellTower/wordsRain, wordFinder, accentFixer, syllableSplitter y letterMatcher (tabla en el PR). Palabras por
+  nivel: es 4755 / 20.177 / 666.677, en 4811 / 22.504 / 329.857. Ningún pool por debajo de su mínimo.
+- Residual: `words:import-wiktionary` refresca las entradas de Wiktionary desde el volcado y deshace arreglos
+  manuales (revirtió `mamba` `Reptil` → `Reptile` de JUE-0015; restaurado a mano). `words:sort-by-frequency` sigue
+  con 3000 / 10.000 por defecto (doc: pasar `--beginner-limit 5000 --intermediate-limit 30000 --move-unknown` y
+  `wordfreq_<locale>.txt` como fichero de frecuencia; los ejemplos de commands.md usan `crea_es.txt`/`subtlex_en.tsv`).

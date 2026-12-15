@@ -32,8 +32,8 @@ es.wiktionary dump (.xml.bz2) ──► words:import-wiktionary ──► public
   advanced file only when it has entries or already exists, and before the main
   file. An RAE merge drops `source`, so the word moves to the main file.
 - Word lists (`*_words.txt`) are the source of truth for which words get crawled;
-  the frequency file sets the level of every ranked word, the lists that of the
-  unranked ones.
+  the frequency file sets the level of every ranked word; an unranked word is
+  advanced, whatever list holds it.
 - After `crawl:merge`, `words:from-book` or any edit to the word lists, run
   `yarn words:audit --fix`, then `yarn words:build`.
 - `ops/scripts/extractFromText.sh` is kept: a standalone column extractor
@@ -292,8 +292,8 @@ Builds the served word data (`scripts/words/buildWordData.ts`). Inputs:
 
 - Writes `public/words/{locale}/{level}_{n}.json` (n from 1, ≤ 100k rows each, collator order):
   `{ version: 2, locale, level, fields, rows }` — the format is documented in
-  [game-conventions.md](game-conventions.md) ("Served data and IndexedDB"). A word in several
-  levels gets the same row in each level file.
+  [game-conventions.md](game-conventions.md) ("Served data and IndexedDB"). Each word is in one
+  level file: its frequency band, advanced when unranked.
 - Deletes every other `.json` in `public/words/{locale}/` (legacy `*_words_from_*` files, stale chunks).
 - Updates `totalChunks` and `minimumPopulatedCount` (rows served per level) in `config/LevelConfig.ts`.
 - Writes `config/WordsDataVersion.ts`: the hash of every served chunk. Browsers with another stamp drop their
@@ -388,7 +388,7 @@ DELETE wins), then D6, the type rules and D9:
 | D7 | en `proper noun` sense | DELETE |
 | D8 | Extra whitespace | FIX |
 | D9 | (es; en archaic/obsolete senses: D11) es sense order: `desusado` senses, RAE letter-name senses (`… letra del abecedario español …`, `Sonido que representa la letra …`) and one-word noun senses pointing to a word outside the beginner list (`enebro.`, `cafeto.`) go after the others, stable; RAE order is kept otherwise, so sense 1 is the common meaning games show first. `poco usado`, a lone `desusada` and one-word verb/adjective senses (`donar.`, `quieto.`) or ones pointing to a beginner word (`felicidad.`) stay: they also tag core senses | FIX |
-| D10 | en obscure entry: key not in `wordfreq_en.txt`, nor in `allowlist_en.txt` or `proper_nouns_en.txt` (key after any W1/W2 rename). Only the definition entry goes; the level lists keep the word (list regeneration: JUE-0018) | DELETE |
+| D10 | en obscure entry: key not in `wordfreq_en.txt`, nor in `allowlist_en.txt` or `proper_nouns_en.txt` (key after any W1/W2 rename). Only the definition entry goes; the level lists keep the word (JUE-0018 dropped from the lists the 7,061 words the first run left there) | DELETE |
 | D11 | en archaic/obsolete sense: the leading `(…)` label has a part (split on `,` and ` or `) that is exactly `archaic`, `obsolete`, `now archaic` or `now obsolete`, and no `except …` part. `(now archaic)`, `(regional, obsolete)`, `(dated or archaic)` go; `(possibly obsolete)`, `(obsolete in the US)`, `(obsolete, except in …)`, `(faux-archaic)` stay | DELETE |
 | T1 | Type outside the closed list: mapped (es register qualifiers and subclasses go to `type_extra`) | FIX; FLAG if unmapped |
 | T2 | es English label mapped to a generic type (`type_extra` gets `sin verificar`) | FLAG |

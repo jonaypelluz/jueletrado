@@ -98,7 +98,8 @@ describe('getWordRecords', () => {
         const records = await getWordRecords(['perro', 'zzz', 'casa'], 'es');
 
         expect(records.map((r) => r.word)).toEqual(['perro', 'casa']);
-        expect(records[0]).toEqual(BEGINNER[2]);
+        // hydrateRow recomputes `level` from freqRank (unranked → advanced); `levels` comes from the stored mask.
+        expect(records[0]).toEqual({ ...BEGINNER[2], level: 'advanced' });
     });
 });
 

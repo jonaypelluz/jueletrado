@@ -154,7 +154,7 @@ describe('DBService v2 schema', () => {
 describe('DBService v2 putChunk', () => {
     const casa = plainRecord('casa');
     const perro = plainRecord('perro');
-    const madrid = plainRecord('madrid', { levels: ['beginner', 'advanced'], freqRank: null, senseCount: 2, pos: 'nombre', hasDiphthong: 0 });
+    const madrid = plainRecord('madrid', { level: 'advanced', levels: ['beginner', 'advanced'], freqRank: null, senseCount: 2, pos: 'nombre', hasDiphthong: 0 });
 
     test('stores each row as { word, row } and full records hydrate back from it', async () => {
         await putChunk('es', 'beginner', 0, [encodeRow(madrid)]);

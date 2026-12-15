@@ -1,4 +1,4 @@
-import { Level, WordChunk, WordRecord } from '@models/types';
+import { WordChunk, WordRecord } from '@models/types';
 import { syllabify } from '@utils/SyllableSplitter';
 import {
     computeLevel,
@@ -14,7 +14,7 @@ const CHUNK_FIELDS = ['word', 'freqRank', 'levels', 'flags', 'syllables', 'stres
 
 type Case = {
     label?: string;
-    input: { word: string; locale: string; freqRank: number | null; lists: Level[]; senses?: { type: string }[] };
+    input: { word: string; locale: string; freqRank: number | null; senses?: { type: string }[] };
     // isPlural / isVerbForm are approximate heuristics: asserted in their own cases below.
     expected: Omit<WordRecord, 'isPlural' | 'isVerbForm'>;
 };
@@ -23,7 +23,7 @@ const sustantivo = (count: number) => Array.from({ length: count }, () => ({ typ
 
 const CASES: Case[] = [
     {
-        input: { word: 'canción', locale: 'es', freqRank: 1200, lists: ['beginner'], senses: sustantivo(2) },
+        input: { word: 'canción', locale: 'es', freqRank: 1200, senses: sustantivo(2) },
         expected: {
             word: 'canción', locale: 'es', level: 'beginner', levels: ['beginner'], freqRank: 1200, length: 7,
             syllables: 2, stressedSyllable: 1, firstLetter: 'c', lastLetter: 'n', letters: 'accinnó',
@@ -32,7 +32,7 @@ const CASES: Case[] = [
         },
     },
     {
-        input: { word: 'niño', locale: 'es', freqRank: 500, lists: ['beginner'], senses: [{ type: 'nombre masculino' }] },
+        input: { word: 'niño', locale: 'es', freqRank: 500, senses: [{ type: 'nombre masculino' }] },
         expected: {
             word: 'niño', locale: 'es', level: 'beginner', levels: ['beginner'], freqRank: 500, length: 4,
             syllables: 2, stressedSyllable: 0, firstLetter: 'n', lastLetter: 'o', letters: 'inoñ',
@@ -41,17 +41,17 @@ const CASES: Case[] = [
         },
     },
     {
-        // Unranked word in two lists: legacy membership, computed level is the lowest list.
-        input: { word: 'pingüino', locale: 'es', freqRank: null, lists: ['advanced', 'intermediate'] },
+        // Unranked word: advanced only.
+        input: { word: 'pingüino', locale: 'es', freqRank: null },
         expected: {
-            word: 'pingüino', locale: 'es', level: 'intermediate', levels: ['intermediate', 'advanced'], freqRank: null, length: 8,
+            word: 'pingüino', locale: 'es', level: 'advanced', levels: ['advanced'], freqRank: null, length: 8,
             syllables: 3, stressedSyllable: 1, firstLetter: 'p', lastLetter: 'o', letters: 'giinnopü',
             pos: null, senseCount: 0, source: null,
             hasAccent: 0, hasEnye: 0, hasDieresis: 1, hasTl: 0, hasDiphthong: 1, hasHiatus: 0, isProperNoun: 0,
         },
     },
     {
-        input: { word: 'atleta', locale: 'es', freqRank: 9000, lists: ['intermediate'], senses: [{ type: 'nombre común' }] },
+        input: { word: 'atleta', locale: 'es', freqRank: 9000, senses: [{ type: 'nombre común' }] },
         expected: {
             word: 'atleta', locale: 'es', level: 'intermediate', levels: ['intermediate'], freqRank: 9000, length: 6,
             syllables: 3, stressedSyllable: 1, firstLetter: 'a', lastLetter: 'a', letters: 'aaeltt',
@@ -60,7 +60,7 @@ const CASES: Case[] = [
         },
     },
     {
-        input: { word: 'país', locale: 'es', freqRank: 400, lists: ['beginner'], senses: [{ type: 'nombre masculino' }] },
+        input: { word: 'país', locale: 'es', freqRank: 400, senses: [{ type: 'nombre masculino' }] },
         expected: {
             word: 'país', locale: 'es', level: 'beginner', levels: ['beginner'], freqRank: 400, length: 4,
             syllables: 2, stressedSyllable: 1, firstLetter: 'p', lastLetter: 's', letters: 'apsí',
@@ -69,7 +69,7 @@ const CASES: Case[] = [
         },
     },
     {
-        input: { word: 'cuidado', locale: 'es', freqRank: 2000, lists: ['beginner'], senses: [{ type: 'nombre masculino' }] },
+        input: { word: 'cuidado', locale: 'es', freqRank: 2000, senses: [{ type: 'nombre masculino' }] },
         expected: {
             word: 'cuidado', locale: 'es', level: 'beginner', levels: ['beginner'], freqRank: 2000, length: 7,
             syllables: 3, stressedSyllable: 1, firstLetter: 'c', lastLetter: 'o', letters: 'acddiou',
@@ -78,7 +78,7 @@ const CASES: Case[] = [
         },
     },
     {
-        input: { word: 'ácido', locale: 'es', freqRank: 6000, lists: ['intermediate'], senses: [{ type: 'adjetivo' }] },
+        input: { word: 'ácido', locale: 'es', freqRank: 6000, senses: [{ type: 'adjetivo' }] },
         expected: {
             word: 'ácido', locale: 'es', level: 'intermediate', levels: ['intermediate'], freqRank: 6000, length: 5,
             syllables: 3, stressedSyllable: 0, firstLetter: 'a', lastLetter: 'o', letters: 'cdioá',
@@ -88,7 +88,7 @@ const CASES: Case[] = [
     },
     {
         label: 'constructor (es): unranked, no senses, consonant ending stressed on the last syllable',
-        input: { word: 'constructor', locale: 'es', freqRank: null, lists: ['advanced'] },
+        input: { word: 'constructor', locale: 'es', freqRank: null },
         expected: {
             word: 'constructor', locale: 'es', level: 'advanced', levels: ['advanced'], freqRank: null, length: 11,
             syllables: 3, stressedSyllable: 2, firstLetter: 'c', lastLetter: 'r', letters: 'ccnoorrsttu',
@@ -98,9 +98,9 @@ const CASES: Case[] = [
     },
     {
         label: 'constructor (en): no syllable data, no diphthong/hiatus, source unknown (null) even with senses',
-        input: { word: 'constructor', locale: 'en', freqRank: 12000, lists: ['advanced'], senses: [{ type: 'noun' }] },
+        input: { word: 'constructor', locale: 'en', freqRank: 40000, senses: [{ type: 'noun' }] },
         expected: {
-            word: 'constructor', locale: 'en', level: 'advanced', levels: ['advanced'], freqRank: 12000, length: 11,
+            word: 'constructor', locale: 'en', level: 'advanced', levels: ['advanced'], freqRank: 40000, length: 11,
             syllables: null, stressedSyllable: null, firstLetter: 'c', lastLetter: 'r', letters: 'ccnoorrsttu',
             pos: 'noun', senseCount: 1, source: null,
             hasAccent: 0, hasEnye: 0, hasDieresis: 0, hasTl: 0, hasDiphthong: 0, hasHiatus: 0, isProperNoun: 0,
@@ -122,42 +122,42 @@ describe('deriveWordRecord', () => {
         ['café', { firstLetter: 'c', lastLetter: 'e' }],
         ['üe', { firstLetter: 'u', lastLetter: 'e' }], // synthetic: ü at an edge becomes u
     ])('edge letters of %s are %o', (word, expected) => {
-        expect(derive({ word, locale: 'es', freqRank: null, lists: ['beginner'] })).toEqual(expect.objectContaining(expected));
+        expect(derive({ word, locale: 'es', freqRank: null })).toEqual(expect.objectContaining(expected));
     });
 
     test('flags a plural whose singular is in the word set', () => {
         const wordSet = new Set(['casa', 'casas']);
 
-        expect(derive({ word: 'casas', locale: 'es', freqRank: null, lists: ['intermediate'] }, wordSet).isPlural).toBe(1);
-        expect(derive({ word: 'casa', locale: 'es', freqRank: null, lists: ['beginner'] }, wordSet).isPlural).toBe(0);
+        expect(derive({ word: 'casas', locale: 'es', freqRank: null }, wordSet).isPlural).toBe(1);
+        expect(derive({ word: 'casa', locale: 'es', freqRank: null }, wordSet).isPlural).toBe(0);
     });
 
     test('flags a gerund whose infinitive is in the word set as a verb form', () => {
         const wordSet = new Set(['cantar', 'cantando', 'casa']);
 
-        expect(derive({ word: 'cantando', locale: 'es', freqRank: null, lists: ['advanced'] }, wordSet).isVerbForm).toBe(1);
-        expect(derive({ word: 'casa', locale: 'es', freqRank: null, lists: ['beginner'] }, wordSet).isVerbForm).toBe(0);
+        expect(derive({ word: 'cantando', locale: 'es', freqRank: null }, wordSet).isVerbForm).toBe(1);
+        expect(derive({ word: 'casa', locale: 'es', freqRank: null }, wordSet).isVerbForm).toBe(0);
     });
 
-    test('flags a word of the proper nouns set as a proper noun, and keeps it in its list', () => {
+    test('flags a word of the proper nouns set as a proper noun, and keeps it in the levels', () => {
         const properNouns = new Set(['madrid']);
-        const madrid = deriveWordRecord({ word: 'madrid', locale: 'es', freqRank: null, lists: ['beginner'], properNouns });
+        const madrid = deriveWordRecord({ word: 'madrid', locale: 'es', freqRank: null, properNouns });
 
         expect(madrid.isProperNoun).toBe(1);
-        expect(madrid.levels).toEqual(['beginner']);
-        expect(deriveWordRecord({ word: 'casa', locale: 'es', freqRank: null, lists: ['beginner'], properNouns }).isProperNoun).toBe(0);
-        expect(derive({ word: 'madrid', locale: 'es', freqRank: null, lists: ['beginner'] }).isProperNoun).toBe(0);
+        expect(madrid.levels).toEqual(['advanced']);
+        expect(deriveWordRecord({ word: 'casa', locale: 'es', freqRank: null, properNouns }).isProperNoun).toBe(0);
+        expect(derive({ word: 'madrid', locale: 'es', freqRank: null }).isProperNoun).toBe(0);
     });
 
     test('a proper noun survives encodeRow → hydrateRow with its flag', () => {
-        const record = deriveWordRecord({ word: 'jones', locale: 'en', freqRank: 1500, lists: ['beginner'], properNouns: new Set(['jones']) });
+        const record = deriveWordRecord({ word: 'jones', locale: 'en', freqRank: 1500, properNouns: new Set(['jones']) });
 
         expect(hydrateRow(encodeRow(record), 'en')).toEqual(record);
         expect(hydrateRow(encodeRow(record), 'en').isProperNoun).toBe(1);
     });
 
-    test('a ranked word belongs only to its computed level, whatever lists contain it', () => {
-        const record = derive({ word: 'mesa', locale: 'es', freqRank: 2, lists: ['advanced'] });
+    test('a ranked word belongs only to its computed level', () => {
+        const record = derive({ word: 'mesa', locale: 'es', freqRank: 2 });
 
         expect(record.level).toBe('beginner');
         expect(record.levels).toEqual(['beginner']);
@@ -166,20 +166,17 @@ describe('deriveWordRecord', () => {
 
 describe('computeLevel', () => {
     test.each([
-        [3000, 'beginner'],
-        [3001, 'intermediate'],
-        [10000, 'intermediate'],
-        [10001, 'advanced'],
-    ] as const)('frequency rank %i is %s, whatever the lists say', (rank, level) => {
-        expect(computeLevel(rank, ['advanced'], 'es')).toBe(level);
+        [5000, 'beginner'],
+        [5001, 'intermediate'],
+        [30000, 'intermediate'],
+        [30001, 'advanced'],
+    ] as const)('frequency rank %i is %s', (rank, level) => {
+        expect(computeLevel(rank, 'es')).toBe(level);
+        expect(computeLevel(rank, 'en')).toBe(level);
     });
 
-    test('an unranked word takes the lowest list that contains it', () => {
-        expect(computeLevel(null, ['intermediate', 'advanced'], 'es')).toBe('intermediate');
-    });
-
-    test('an unranked word in no list is advanced', () => {
-        expect(computeLevel(null, [], 'es')).toBe('advanced');
+    test('an unranked word is advanced', () => {
+        expect(computeLevel(null, 'es')).toBe('advanced');
     });
 });
 
@@ -204,14 +201,14 @@ describe('chunk rows', () => {
     test('encodes levels and flags as bitmasks and trims trailing null/0 fields', () => {
         const pingüino = derive(CASES[2].input);
 
-        // levels: intermediate 2 | advanced 4; flags: hasDieresis (bit 2) 4 | hasDiphthong (bit 4) 16.
-        expect(encodeRow(pingüino)).toEqual(['pingüino', null, 6, 20, 3, 1]);
+        // levels: advanced 4; flags: hasDieresis (bit 2) 4 | hasDiphthong (bit 4) 16.
+        expect(encodeRow(pingüino)).toEqual(['pingüino', null, 4, 20, 3, 1]);
     });
 
     test('keeps a null in the middle of the row and trims only the trailing ones', () => {
         const constructorEn = derive(CASES[8].input);
 
-        expect(encodeRow(constructorEn)).toEqual(['constructor', 12000, 4, 0, null, null, 'noun', 1]);
+        expect(encodeRow(constructorEn)).toEqual(['constructor', 40000, 4, 0, null, null, 'noun', 1]);
     });
 
     test('hydrateChunk returns one record per row with the chunk locale', () => {
