@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { DEFINITION_LETTERS, LETTERS_WITHOUT_DEFINITIONS } from '@config/DefinitionConfig';
+import { DEFINITION_LETTERS, lettersWithoutDefinitions } from '@config/DefinitionConfig';
 import { MIN_DEFINITIONS_BY_LEVEL, TOTAL_QUIZ_DEFINITIONS } from '@games/definitionMaster/config';
 import { DefinitionWords, QuizDefinition } from '@models/types';
 import { getDefinitions } from '@services/WordsService';
@@ -29,7 +29,7 @@ const useDefinitionMaster = () => {
     const [wiktionaryWords, setWiktionaryWords] = useState<Set<string>>(new Set());
 
     const isLetterDisabled = (letter: string): boolean => {
-        return LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter) ?? false;
+        return lettersWithoutDefinitions(locale, gameLevel).has(letter);
     };
 
     const handleLetterClick = async (letter: string) => {

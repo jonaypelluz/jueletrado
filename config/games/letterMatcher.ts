@@ -8,9 +8,9 @@ const LetterMatcherCopy: GameCopy = {
     },
     gameRules: {
         en: {
-            gameGoal: 'Complete as many words as you can correctly in 60 seconds.',
+            gameGoal: 'Complete as many words correctly as you can before the time runs out.',
             howToPlay: [
-                'Press Start: you have 60 seconds and up to 10 words.',
+                'Press Start: you have 90 seconds in beginner, 60 in intermediate and 45 in advanced, for up to 10 words.',
                 'A word appears with a gap and two options.',
                 'Tap the option that completes it. "(nothing)" means no letter is missing.',
                 'Each correct answer adds a point and each mistake subtracts one. Your score never goes below zero.',
@@ -24,9 +24,9 @@ const LetterMatcherCopy: GameCopy = {
             ],
         },
         es: {
-            gameGoal: 'Completa bien el mayor número de palabras en 60 segundos.',
+            gameGoal: 'Completa bien el mayor número de palabras antes de que acabe el tiempo.',
             howToPlay: [
-                'Pulsa Jugar: tienes 60 segundos y hasta 10 palabras.',
+                'Pulsa Jugar: tienes 90 segundos en principiante, 60 en intermedio y 45 en avanzado, para hasta 10 palabras.',
                 'Aparece una palabra con un hueco y dos opciones.',
                 'Pulsa la opción que la completa. «(nada)» significa que no falta ninguna letra.',
                 'Cada acierto suma un punto y cada fallo resta uno. La puntuación nunca baja de cero.',

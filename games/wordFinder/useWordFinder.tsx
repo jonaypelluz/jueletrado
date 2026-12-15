@@ -9,7 +9,7 @@ import { getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
 import { useWordsContext } from '@store/WordsContext';
 
-const GAME_TIMER = 180;
+const GAME_TIMER: Record<string, number> = { beginner: 270, intermediate: 180, advanced: 135 };
 
 const useWordFinder = () => {
     const { locale, gameLevel, error, setError } = useWordsContext();
@@ -175,7 +175,7 @@ const useWordFinder = () => {
         }
         generateWord();
         setFoundWords([]);
-        setCountdown(GAME_TIMER);
+        setCountdown(GAME_TIMER[gameLevel ?? ''] ?? GAME_TIMER.intermediate);
         setShowButton(false);
         setIsWordComplete(false);
     };

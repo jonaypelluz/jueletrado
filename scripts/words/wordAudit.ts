@@ -45,7 +45,8 @@ export type Sense = {
     definition_extra?: unknown;
 };
 
-export type Entry = { definitions: Sense[]; level?: string; source?: 'wiktionary' };
+/** wordLevel: the frequency band of the word, written by words:build. */
+export type Entry = { definitions: Sense[]; level?: string; source?: 'wiktionary'; wordLevel?: Level };
 
 export type DefinitionFile = Record<string, Entry>;
 

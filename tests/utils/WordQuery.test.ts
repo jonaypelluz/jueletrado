@@ -95,6 +95,26 @@ describe('filterDefinitions', () => {
         expect(Object.keys(filterDefinitions(file, filter))).toEqual(['rae', 'facil']);
     });
 
+    describe('word level band', () => {
+        const file = {
+            facil: { ...senses(1), wordLevel: 'beginner' },
+            media: { ...senses(1), wordLevel: 'intermediate' },
+            rara: { ...senses(1), wordLevel: 'advanced' },
+            sinbanda: senses(1),
+            wikirara: { ...senses(1), wordLevel: 'beginner', level: 'advanced', source: 'wiktionary' },
+        };
+
+        test.each([
+            ['beginner', ['facil', 'sinbanda']],
+            ['intermediate', ['media', 'sinbanda']],
+            ['advanced', ['rara', 'sinbanda', 'wikirara']],
+            ['expert', ['facil', 'media', 'rara', 'sinbanda', 'wikirara']],
+            [undefined, ['facil', 'media', 'rara', 'sinbanda', 'wikirara']],
+        ])('level %s keeps only its own band, entries without a band and never a Wiktionary entry above it', (level, kept) => {
+            expect(Object.keys(filterDefinitions(file, { minSenses: 1, level }))).toEqual(kept);
+        });
+    });
+
     test('keeps a `constructor` entry as an own key', () => {
         const file = { constructor: senses(2) } as Record<string, ReturnType<typeof senses>>;
 

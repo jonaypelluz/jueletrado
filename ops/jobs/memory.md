@@ -499,3 +499,26 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/87
   `reptiles`); el importador la mapea a `Reptiles`, así que import + audit + build ya no cambian nada.
   `words:sort-by-frequency` toma ahora por defecto `LEVEL_BANDS` del locale (5000 / 30.000); con
   `wordfreq_<locale>.txt --move-unknown` reproduce las listas sin mover ninguna palabra (es y en).
+
+## JUE-0019 — Curva de dificultad: el nivel cambia el juego (done 2026-12-15)
+
+PR: https://github.com/jonaypelluz/jueletrado/pull/89
+- Tiempos por nivel (P / I / A): spellTower 45/30/22 s, accentFixer y letterMatcher 90/60/45 s, wordFinder
+  270/180/135 s; wordsRain velocidad inicial 1/6/11 (+1 cada 10 s). Nivel desconocido → valor de antes.
+- La pausa de feedback no consume reloj: `hooks/usePausableCountdown.ts` para el reloj mientras `pendingResult` y
+  reanuda con el resto del segundo interrumpido (sin esto, contestar en < 1 s congelaba el reloj).
+- `words:build` escribe `wordLevel` (= `computeLevel(rango)`) en cada entrada de `public/definitions`;
+  `filterDefinitions` filtra por banda. Desviación deliberada: en entradas de Wiktionary la banda es
+  max(`wordLevel`, `level`); con coincidencia exacta las 6.052 entradas es del archivo avanzado con `wordLevel`
+  P/I no se servirían nunca. Sin `wordLevel` → se conserva. `wordDataSync.test.ts` falla si se reescriben las
+  definiciones sin `words:build`.
+- `LETTERS_WITHOUT_DEFINITIONS` por locale × nivel, generado en `config/LettersWithoutDefinitions.ts` (< 5 palabras
+  jugables de definitionMaster): es P {k w x y z} I {k w x} A {x}; en P {x z} I/A {x}. Lo leen definitionMaster,
+  spellingBee y `levelCounts` vía `lettersWithoutDefinitions(locale, level)`.
+- wordBuilder: palabras a encontrar acumulativas (≤ 5000 / ≤ 30.000 / todas), redibuja letras si < 5 (máx. 10),
+  acepta palabras válidas fuera del nivel sin bajar el contador; cambio de nivel termina la ronda.
+- `measure.ts`: medianas de rango estrictamente crecientes y longitud no decreciente en spellingBee,
+  definitionMaster, crossWordPuzzle y wordBuilder (es y en; tabla en el PR).
+- Residual: la regla de letras cuenta antes de `collapseSharedSenses` (una letra límite puede jugar con 4
+  opciones); `words:build --locale X` recalcula las letras de ambos locales; ya en main: wordBuilder no recarga
+  `allWords` al cambiar de locale. Tiempos y velocidades son valores iniciales, a ajustar jugando.

@@ -293,3 +293,44 @@ describe('useSpellTower across games', () => {
         expect(shownWords(result.current.words)).toEqual(['ventana', 'camino']);
     });
 });
+
+describe('useSpellTower timer', () => {
+    afterEach(() => {
+        jest.useRealTimers();
+        jest.clearAllMocks();
+    });
+
+    /** Loads a batch for the level, then starts a game on fake timers. */
+    const startGame = async (gameLevel: string) => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel }));
+        mockGetSessionWords.mockResolvedValue(['gato', 'perro']);
+        const { result } = renderHook(() => useSpellTower());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        jest.useFakeTimers();
+        act(() => { result.current.handleGameStartClick(); });
+        return result;
+    };
+
+    test.each([
+        ['beginner', 45],
+        ['intermediate', 30],
+        ['advanced', 22],
+    ])('a %s game starts the countdown at %i s', async (gameLevel, seconds) => {
+        const result = await startGame(gameLevel);
+
+        expect(result.current.countdown).toBe(seconds);
+    });
+
+    test('the feedback pause after an answer neither consumes time nor gives it back', async () => {
+        const result = await startGame('intermediate');
+        act(() => { jest.advanceTimersByTime(500); });
+
+        act(() => { result.current.handleWordClick(0); });
+        act(() => { jest.advanceTimersByTime(600); });
+
+        expect(result.current.pendingResult).toBeNull();
+        expect(result.current.countdown).toBe(30);
+        act(() => { jest.advanceTimersByTime(500); }); // the rest of the second the answer interrupted
+        expect(result.current.countdown).toBe(29);
+    });
+});

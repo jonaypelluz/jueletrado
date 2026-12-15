@@ -104,7 +104,7 @@ describe('WordFinder UI', () => {
             fireEvent.click(screen.getByRole('button', { name: 'Jugar' }));
             await screen.findAllByRole('textbox');
 
-            for (let second = 0; second < 180; second++) {
+            for (let second = 0; second < 270; second++) {
                 act(() => {
                     jest.advanceTimersByTime(1000);
                 });

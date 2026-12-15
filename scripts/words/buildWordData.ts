@@ -7,7 +7,10 @@
  * Writes public/words/<locale>/<level>_<n>.json ({ version: 2, locale, level, fields, rows },
  * ≤ 100k rows each, collator order; each word in one level file: its band, advanced when unranked),
  * deletes every other .json in that folder and updates config/LevelConfig.ts (totalChunks +
- * minimumPopulatedCount). Deterministic: a rerun on unchanged inputs changes no byte.
+ * minimumPopulatedCount). Writes on every definition entry (main and advanced file) `wordLevel`, the frequency
+ * band of its word (computeLevel of its rank, advanced when unranked), and regenerates
+ * config/LettersWithoutDefinitions.ts from public/definitions of every locale.
+ * Deterministic: a rerun on unchanged inputs changes no byte.
  * Words of proper_nouns_<locale>.txt are served with the isProperNoun flag. A word of
  * offensive_<locale>.txt or the html_xml blocklists (not allowlisted) in any level list fails the build
  * before anything is written.
@@ -23,8 +26,19 @@ import { mkdir, readFile, readdir, unlink, writeFile } from 'fs/promises';
 import * as path from 'path';
 import { Level, WordChunk, WordRecord } from '../../models/types';
 import { syllabify } from '../../utils/SyllableSplitter';
-import { WORD_CHUNK_FIELDS, WORD_CHUNK_ROWS, WORD_CHUNK_VERSION, WORD_FLAGS, deriveWordRecord, encodeRow } from '../../utils/WordRecord';
-import { Entry, LEVELS, LOCALES, Locale, MissingDataFileError, Sense, loadFrequencyRanks, loadLocaleInput } from './wordAudit';
+import { WORD_CHUNK_FIELDS, WORD_CHUNK_ROWS, WORD_CHUNK_VERSION, WORD_FLAGS, computeLevel, deriveWordRecord, encodeRow } from '../../utils/WordRecord';
+import { writeLettersWithoutDefinitions } from './definitionLetters';
+import {
+    Entry,
+    LEVELS,
+    LOCALES,
+    Locale,
+    MissingDataFileError,
+    Sense,
+    loadFrequencyRanks,
+    loadLocaleInput,
+    writeLetterDefinitions,
+} from './wordAudit';
 
 const CHUNK_SIZE = WORD_CHUNK_ROWS;
 const USAGE = 'Usage: yarn words:build [--locale es|en] [--root <dir>]';
@@ -68,6 +82,14 @@ export const buildLocale = async (root: string, locale: Locale): Promise<BuildRe
     const isBlocklisted = (word: string) => !allow.has(word) && (offensive.has(word) || htmlXml.has(word));
     const blocklisted = LEVELS.flatMap((level) => input.lists[level].filter(isBlocklisted).map((word) => ({ word, level })));
     if (blocklisted.length > 0) throw new BlocklistedWordError(locale, blocklisted);
+
+    for (const [letter, file] of Object.entries(input.definitions)) {
+        const banded = Object.entries(file).map(([word, entry]) => [
+            word,
+            { ...entry, wordLevel: computeLevel(ranks.get(word) ?? null, locale) },
+        ]);
+        await writeLetterDefinitions(root, locale, letter, Object.fromEntries(banded));
+    }
 
     const senses = new Map<string, Sense[]>();
     const sources = new Map<string, Entry['source']>();
@@ -210,6 +232,7 @@ export async function runCli(argv: string[]): Promise<number> {
     }
     try {
         for (const locale of options.locales) printReport(await buildLocale(options.root, locale));
+        await writeLettersWithoutDefinitions(options.root);
         console.log(`\nword data version: ${await writeWordsDataVersion(options.root)}`);
         return 0;
     } catch (error) {

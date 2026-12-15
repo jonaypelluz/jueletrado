@@ -1,7 +1,11 @@
 import { Level, WordFilter, WordFlagName, WordRecord } from '../models/types';
 import { LEVEL_ORDER } from './WordRecord';
 
-/** level: a Wiktionary entry above this level is dropped (cumulative); RAE entries and an unknown level are unaffected. */
+/**
+ * level: a Wiktionary entry above this level is dropped (cumulative), and an entry whose word sits in another
+ * frequency band (`wordLevel`, written by `words:build`) is dropped; an entry without `wordLevel` and an unknown
+ * level are unaffected.
+ */
 export type DefinitionFileFilter = { minSenses?: number; minLen?: number; level?: string };
 
 /**
@@ -24,8 +28,33 @@ const isAboveLevel = (entry: { level?: string; source?: string }, level: string 
     return max !== -1 && entry.source === 'wiktionary' && LEVEL_ORDER.indexOf((entry.level ?? 'advanced') as Level) > max;
 };
 
-/** Entries of a definition file with at least minSenses senses and minLen characters (not UTF-16 units), within level. */
-export const filterDefinitions = <T extends { definitions: unknown[]; level?: string; source?: string }>(
+/**
+ * True when the entry's band is not a known game level; an entry without `wordLevel` never is. The band is the
+ * word's frequency band, raised for a Wiktionary entry to its own level (an advanced-only entry plays at advanced).
+ */
+const isOutsideBand = (
+    entry: { wordLevel?: string; level?: string; source?: string },
+    level: string | undefined,
+): boolean => {
+    if (!LEVEL_ORDER.includes(level as Level) || entry.wordLevel === undefined) return false;
+    const wordBand = LEVEL_ORDER.indexOf(entry.wordLevel as Level);
+    const band = entry.source === 'wiktionary'
+        ? Math.max(wordBand, LEVEL_ORDER.indexOf((entry.level ?? 'advanced') as Level))
+        : wordBand;
+    return band !== LEVEL_ORDER.indexOf(level as Level);
+};
+
+/** True when a word of wordLevel is served at the game level or below it (cumulative); an unknown level serves every word. */
+export const isWithinLevel = (wordLevel: Level, level: string | null): boolean => {
+    const max = LEVEL_ORDER.indexOf(level as Level);
+    return max === -1 || LEVEL_ORDER.indexOf(wordLevel) <= max;
+};
+
+/**
+ * Entries of a definition file with at least minSenses senses and minLen characters (not UTF-16 units), within
+ * level: no Wiktionary entry above it, and only entries of that band (see isOutsideBand).
+ */
+export const filterDefinitions = <T extends { definitions: unknown[]; level?: string; source?: string; wordLevel?: string }>(
     file: Record<string, T>,
     { minSenses, minLen, level }: DefinitionFileFilter,
 ): Record<string, T> => {
@@ -35,7 +64,8 @@ export const filterDefinitions = <T extends { definitions: unknown[]; level?: st
             ([word, entry]) =>
                 (minSenses === undefined || entry.definitions.length >= minSenses) &&
                 (minLen === undefined || Array.from(word).length >= minLen) &&
-                !isAboveLevel(entry, level),
+                !isAboveLevel(entry, level) &&
+                !isOutsideBand(entry, level),
         ),
     );
 };

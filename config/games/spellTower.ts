@@ -8,9 +8,9 @@ const SpellTowerCopy: GameCopy = {
     },
     gameRules: {
         en: {
-            gameGoal: 'Build the tallest tower you can in 30 seconds.',
+            gameGoal: 'Build the tallest tower you can before the time runs out.',
             howToPlay: [
-                'Press Start: you have 30 seconds and up to 15 words.',
+                'Press Start: you have 45 seconds in beginner, 30 in intermediate and 22 in advanced, for up to 15 words.',
                 'Each round shows the correct word, usually next to one or two misspelled versions.',
                 'Tap the correctly spelled word to add a block to your tower.',
                 'A wrong tap removes a block and the correct word lights up in green.',
@@ -26,9 +26,9 @@ const SpellTowerCopy: GameCopy = {
             ],
         },
         es: {
-            gameGoal: 'Construye la torre más alta que puedas en 30 segundos.',
+            gameGoal: 'Construye la torre más alta que puedas antes de que acabe el tiempo.',
             howToPlay: [
-                'Pulsa Jugar: tienes 30 segundos y hasta 15 palabras.',
+                'Pulsa Jugar: tienes 45 segundos en principiante, 30 en intermedio y 22 en avanzado, para hasta 15 palabras.',
                 'En cada ronda aparece la palabra bien escrita, normalmente junto a una o dos versiones mal escritas.',
                 'Pulsa la palabra bien escrita para sumar un bloque a tu torre.',
                 'Si fallas, pierdes un bloque y la palabra correcta se marca en verde.',

@@ -283,3 +283,31 @@ describe('useWordsRain', () => {
         expect((result.current as EndState).gameEnded).toBe(false);
     });
 });
+
+describe('useWordsRain speed', () => {
+    afterEach(() => {
+        jest.useRealTimers();
+        jest.restoreAllMocks();
+        jest.clearAllMocks();
+        localStorage.clear();
+    });
+
+    test.each([
+        ['beginner', 1],
+        ['intermediate', 6],
+        ['advanced', 11],
+    ])('a %s game starts at speed %i without a level-up flash and gains 1 after 10 s', async (gameLevel, startSpeed) => {
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel }));
+        serveBatches(FIRST_BATCH);
+        const { result } = renderHook(() => useWordsRain());
+        await waitFor(() => expect(result.current.showButton).toBe(true));
+        jest.useFakeTimers();
+
+        playAndCollect(result, 1_000);
+
+        expect(result.current.speed).toBe(startSpeed);
+        expect(result.current.isLevelUp).toBe(false);
+        act(() => { jest.advanceTimersByTime(9_000); });
+        expect(result.current.speed).toBe(startSpeed + 1);
+    });
+});

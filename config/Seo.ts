@@ -51,7 +51,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
         spellTower: {
             title: 'Test de ortografía: la torre de la ortografía | Jueletrado',
             description:
-                'Elige la palabra bien escrita entre varias opciones y haz crecer tu torre en 30 segundos. Un test de ortografía rápido con b/v, g/j, h y tildes.',
+                'Elige la palabra bien escrita entre varias opciones y haz crecer tu torre contra el reloj. Un test de ortografía rápido con b/v, g/j, h y tildes.',
             h1: 'La torre de la ortografía',
         },
         spellingBee: {
@@ -69,7 +69,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
         wordFinder: {
             title: 'Adivina la palabra: Buscador de palabras | Jueletrado',
             description:
-                'Adivina palabras secretas letra a letra con pistas verdes, amarillas y rojas. Hasta 10 palabras en 3 minutos. Gratis y por niveles.',
+                'Adivina palabras secretas letra a letra con pistas verdes, amarillas y rojas. Hasta 10 palabras contra el reloj. Gratis y por niveles.',
             h1: 'Buscador de palabras: adivina la palabra',
         },
         crossWordPuzzle: {
@@ -156,7 +156,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
         spellTower: {
             title: 'Spelling Test Game: The Spelling Tower | Jueletrado',
             description:
-                'Pick the correctly spelled word and build your tower in 30 seconds. A quick spelling test with commonly misspelled words.',
+                'Pick the correctly spelled word and build your tower against the clock. A quick spelling test with commonly misspelled words.',
             h1: 'The Spelling Tower',
         },
         wordsRain: {
@@ -174,7 +174,7 @@ const SeoPages: Record<string, Record<string, SeoEntry>> = {
         wordFinder: {
             title: 'Guess the Word: Word Finder | Jueletrado',
             description:
-                'Guess secret words letter by letter with green, yellow and red clues. Up to 10 words in 3 minutes. Free and by level.',
+                'Guess secret words letter by letter with green, yellow and red clues. Up to 10 words against the clock. Free and by level.',
             h1: 'Word Finder: guess the word',
         },
         definitionMaster: {

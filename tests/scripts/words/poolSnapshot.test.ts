@@ -30,6 +30,10 @@ import { LEVELS, LOCALES } from '../../../scripts/words/wordAudit';
 // every word-list pool (beginner grows, es intermediate shrinks), and the 7,061 en D10 words left the
 // lists (en advanced shrinks). The lists re-filed by level move one D9 sense order (yoyo: es beginner
 // spellingBee y +1); no other definition-game pool changes, none newly below its minimum.
+// JUE-0019 refreshed it: the definition games count only the level's frequency band (`wordLevel`) and skip
+// the level's generated LETTERS_WITHOUT_DEFINITIONS (en j/k/l/z counted again, es k/w/y/z dropped below
+// advanced), so the definition-game and crossword pools shrink; wordBuilder is cumulative (intermediate and
+// advanced grow). None newly below its minimum.
 const BASELINE = path.join(__dirname, '../../fixtures/pools/phase2-baseline.json');
 
 type Snapshot = Record<string, { count: number; min: number | null; hash?: string }>;

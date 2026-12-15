@@ -320,7 +320,7 @@ describe('useAccentFixer', () => {
         expect(result.current.gameStarted).toBe(true);
 
         // Advance one second at a time so each tick's effect can schedule the next timeout.
-        for (let i = 0; i < 60; i++) {
+        for (let i = 0; i < 90; i++) {
             act(() => {
                 jest.advanceTimersByTime(1000);
             });
@@ -328,6 +328,55 @@ describe('useAccentFixer', () => {
 
         expect(result.current.gameStarted).toBe(false);
         expect(result.current.showButton).toBe(true);
+    });
+});
+
+describe('useAccentFixer timer', () => {
+    let randomSpy: jest.SpyInstance;
+
+    beforeEach(() => {
+        randomSpy = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+        mockGetFullWordSet.mockResolvedValue(new Set<string>());
+    });
+
+    afterEach(() => {
+        randomSpy.mockRestore();
+        jest.clearAllMocks();
+        jest.useRealTimers();
+    });
+
+    const startGame = async (gameLevel: string) => {
+        jest.useFakeTimers();
+        mockUseWordsContext.mockReturnValue(makeContext({ gameLevel }));
+        mockGetSessionWords.mockResolvedValue(MIXED_POOL);
+        const { result } = renderHook(() => useAccentFixer());
+        await act(async () => {
+            await result.current.handleGameStartClick();
+        });
+        return result;
+    };
+
+    test.each([
+        ['beginner', 90],
+        ['intermediate', 60],
+        ['advanced', 45],
+    ])('a %s game starts the countdown at %i s', async (gameLevel, seconds) => {
+        const result = await startGame(gameLevel);
+
+        expect(result.current.countdown).toBe(seconds);
+    });
+
+    test('the feedback pause after an answer neither consumes time nor gives it back', async () => {
+        const result = await startGame('intermediate');
+        act(() => { jest.advanceTimersByTime(500); });
+
+        act(() => { result.current.handleNoAccentClick(); });
+        act(() => { jest.advanceTimersByTime(800); });
+
+        expect(result.current.pendingResult).toBeNull();
+        expect(result.current.countdown).toBe(60);
+        act(() => { jest.advanceTimersByTime(500); }); // the rest of the second the answer interrupted
+        expect(result.current.countdown).toBe(59);
     });
 });
 
