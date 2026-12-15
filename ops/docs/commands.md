@@ -269,8 +269,8 @@ Re-classifies words across all 3 levels using a frequency corpus
 
 | Option | Description |
 |---|---|
-| `--beginner-limit <n>` | Rank cutoff for beginner (default `3000`) |
-| `--intermediate-limit <n>` | Rank cutoff for intermediate (default `10000`) |
+| `--beginner-limit <n>` | Rank cutoff for beginner (default: the locale's `LEVEL_BANDS` in `config/LevelConfig.ts`, `5000`) |
+| `--intermediate-limit <n>` | Rank cutoff for intermediate (default: the locale's `LEVEL_BANDS`, `30000`) |
 | `--move-unknown` | Move words not found in the corpus to `advanced` (default: leave at current level) |
 | `--dry-run` | Print counts without writing files |
 
