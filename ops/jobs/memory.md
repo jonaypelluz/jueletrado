@@ -495,6 +495,7 @@ PR: https://github.com/jonaypelluz/jueletrado/pull/87
   spellTower/wordsRain, wordFinder, accentFixer, syllableSplitter y letterMatcher (tabla en el PR). Palabras por
   nivel: es 4755 / 20.177 / 666.677, en 4811 / 22.504 / 329.857. Ningún pool por debajo de su mínimo.
 - Residual: `words:import-wiktionary` refresca las entradas de Wiktionary desde el volcado y deshace arreglos
-  manuales (revirtió `mamba` `Reptil` → `Reptile` de JUE-0015; restaurado a mano). `words:sort-by-frequency` sigue
-  con 3000 / 10.000 por defecto (doc: pasar `--beginner-limit 5000 --intermediate-limit 30000 --move-unknown` y
-  `wordfreq_<locale>.txt` como fichero de frecuencia; los ejemplos de commands.md usan `crea_es.txt`/`subtlex_en.tsv`).
+  manuales. Resuelto después para `mamba`: el volcado trae la errata `{{csem|reptile}}` (única, frente a 382
+  `reptiles`); el importador la mapea a `Reptiles`, así que import + audit + build ya no cambian nada.
+  `words:sort-by-frequency` toma ahora por defecto `LEVEL_BANDS` del locale (5000 / 30.000); con
+  `wordfreq_<locale>.txt --move-unknown` reproduce las listas sin mover ninguna palabra (es y en).

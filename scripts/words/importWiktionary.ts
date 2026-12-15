@@ -290,8 +290,8 @@ const OFFENSIVE_LABELS = ['vulgar', 'malsonante', 'obsceno', 'ofensivo', 'despec
 const OFFENSIVE_DOMAINS = new Set(['sexualidad', 'sexo']);
 /** csem domain of wiki jargon (`bibliotecario` → "Administrador."), not general Spanish. */
 const WIKI_DOMAIN = 'wiki';
-/** csem domains written as acronyms rather than upperFirst. */
-const CSEM_LABELS: Record<string, string> = { lgbt: 'LGBT' };
+/** csem domains written as acronyms rather than upperFirst, and misspelt codes (`reptile`, once, on `mamba`). */
+const CSEM_LABELS: Record<string, string> = { lgbt: 'LGBT', reptile: 'Reptiles' };
 /**
  * `{{uso|…}}` codes and aliases (es.wiktionary Módulo:contexto/uso) in RAE-style wording. Disused labels become
  * `desusado` so audit D9 moves them last; `vulg`/`soez`/`grosero` map to labels the offensive guard drops.

@@ -17,19 +17,20 @@
  *   tsx scripts/words/sortByFrequency.ts <locale> <frequencyFile> [options]
  *
  *   Options:
- *     --beginner-limit <n>      default: 3000
- *     --intermediate-limit <n>  default: 10000
+ *     --beginner-limit <n>      default: LEVEL_BANDS[locale].beginner (5000)
+ *     --intermediate-limit <n>  default: LEVEL_BANDS[locale].intermediate (30000)
  *     --move-unknown            move words not in corpus to advanced
  *     --dry-run                 print counts without writing files
  *
  * Example:
- *   tsx scripts/words/sortByFrequency.ts es ops/scripts/frequency/crea_es.txt
- *   tsx scripts/words/sortByFrequency.ts en ops/scripts/frequency/subtlex_en.tsv --beginner-limit 2000
+ *   tsx scripts/words/sortByFrequency.ts es ops/scripts/frequency/wordfreq_es.txt --move-unknown
+ *   tsx scripts/words/sortByFrequency.ts en ops/scripts/frequency/wordfreq_en.txt --move-unknown --dry-run
  */
 
 import { readFile, writeFile } from 'fs/promises';
 import { existsSync } from 'fs';
 import * as path from 'path';
+import { LEVEL_BANDS } from '../../config/LevelConfig';
 
 const ROOT = process.cwd();
 const WORDS_SOURCE = path.join(ROOT, 'ops/scripts/words');
@@ -64,8 +65,8 @@ function parseArgs(): {
     return {
         locale,
         freqFile,
-        beginnerLimit: numArg('--beginner-limit', 3000),
-        intermediateLimit: numArg('--intermediate-limit', 10000),
+        beginnerLimit: numArg('--beginner-limit', LEVEL_BANDS[locale]?.beginner ?? 3000),
+        intermediateLimit: numArg('--intermediate-limit', LEVEL_BANDS[locale]?.intermediate ?? 10000),
         moveUnknown: args.includes('--move-unknown'),
         dryRun: args.includes('--dry-run'),
     };
