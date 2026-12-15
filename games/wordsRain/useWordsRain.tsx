@@ -21,6 +21,8 @@ const MIN_ANIMATION_DURATION = 2;
 const LEVEL_UP_INTERVAL = 10;
 const BASE_SPAWN_INTERVAL = 5;
 const MINIMUM_TIMER_SPEED = 1;
+// Speed a game starts at, per level; it still gains 1 every LEVEL_UP_INTERVAL seconds.
+const START_SPEED: Record<string, number> = { beginner: 1, intermediate: 6, advanced: 11 };
 const GAME_OVER_FREEZE_MS = 600;
 // Words drawn from the WORDS_RAIN queue per game; the queue is refetched in the background below this.
 const RAIN_SESSION_SIZE = 50;
@@ -29,6 +31,7 @@ const RAIN_REFETCH_THRESHOLD = 50;
 const useWordsRain = () => {
     const { locale, gameLevel, error, setError, setLoading, setLoadingProgress } = useWordsContext();
     const [isLoadingWords, setIsLoadingWords] = useState(false);
+    const startSpeed = START_SPEED[gameLevel ?? ''] ?? MINIMUM_TIMER_SPEED;
 
     const [timer, setTimer] = useState(0);
     const [gameStarted, setGameStarted] = useState<boolean>(false);
@@ -102,12 +105,12 @@ const useWordsRain = () => {
         setIsFreezing(false);
         setFallingWords([]);
         setHearts(HEARTS);
-        setSpeed(1);
+        setSpeed(startSpeed);
         setTimer(0);
         timerRef.current = 0;
         keyCountRef.current = 0;
-        prevSpeedRef.current = 1;
-    }, []);
+        prevSpeedRef.current = startSpeed;
+    }, [startSpeed]);
 
     const triggerGameOver = useCallback(() => {
         setGameStarted(false);
@@ -166,6 +169,9 @@ const useWordsRain = () => {
         setGameEnded(false);
         setLastClick(null);
         timerRef.current = 0;
+        // The level's starting speed, with no level-up flash on the first tick.
+        setSpeed(startSpeed);
+        prevSpeedRef.current = startSpeed;
         clickedKeysRef.current = new Set();
     };
 
@@ -206,7 +212,7 @@ const useWordsRain = () => {
     };
 
     const calculateGameSpeed = (currentTimer: number): number => {
-        const gameSpeed = Math.floor(currentTimer / LEVEL_UP_INTERVAL) + 1;
+        const gameSpeed = Math.floor(currentTimer / LEVEL_UP_INTERVAL) + startSpeed;
         setSpeed(gameSpeed);
         return gameSpeed;
     };

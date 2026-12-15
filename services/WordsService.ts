@@ -379,7 +379,8 @@ const getWordRecordsImpl = async (words: string[], locale: string): Promise<Word
 };
 
 /**
- * One letter's definition file, filtered by sense count / word length / level; null when it cannot be fetched.
+ * One letter's definition file, filtered by sense count / word length / level (a known level keeps only the
+ * entries of its frequency band, see filterDefinitions); null when it cannot be fetched.
  * Only level advanced also fetches the letter's advanced file (an unset level does not) and merges it after the main one
  * (a word in both keeps the main copy).
  */

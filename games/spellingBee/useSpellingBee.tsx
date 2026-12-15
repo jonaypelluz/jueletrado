@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { DEFINITION_LETTERS, LETTERS_WITHOUT_DEFINITIONS } from '@config/DefinitionConfig';
+import { DEFINITION_LETTERS, lettersWithoutDefinitions } from '@config/DefinitionConfig';
 import { MIN_WORD_LENGTH, TOTAL_ROUNDS } from '@games/spellingBee/config';
 import { WordEntry } from '@models/types';
 import { getDefinitions } from '@services/WordsService';
@@ -46,7 +46,8 @@ const buildRound = (
 
 /** Loads up to TOTAL_ROUNDS rounds, one per letter; null when a load fails or no round can be built. */
 const loadRounds = async (locale: string, gameLevel: string | null): Promise<SpellingClue[] | null> => {
-    const letters = shuffle(DEFINITION_LETTERS.filter((letter) => !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter)));
+    const disabled = lettersWithoutDefinitions(locale, gameLevel);
+    const letters = shuffle(DEFINITION_LETTERS.filter((letter) => !disabled.has(letter)));
     const rounds: SpellingClue[] = [];
 
     const addRound = (words: Record<string, WordEntry>) => {

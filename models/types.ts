@@ -31,6 +31,8 @@ export type Definition = {
 
 export type WordEntry = {
     level?: string;
+    /** Frequency band of the word (`computeLevel` of its rank), written by `words:build`; the games serve a level's band only. */
+    wordLevel?: Level;
     /** Absent = RAE for es; `wiktionary` = imported by `words:import-wiktionary`. */
     source?: 'wiktionary';
     definitions: Definition[];

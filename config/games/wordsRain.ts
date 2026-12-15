@@ -16,6 +16,7 @@ const WordsRainCopy: GameCopy = {
                 'A correctly spelled word that reaches the ground also costs a life. Misspelled words can fall safely.',
             ],
             additionalRules: [
+                'You start at speed level 1 in beginner, 6 in intermediate and 11 in advanced.',
                 'Every 10 seconds the level goes up and words fall faster. Every 5 levels they also appear more often.',
                 'The game ends when you lose all 15 lives. You then see the words you tapped wrongly or let fall.',
             ],
@@ -33,6 +34,7 @@ const WordsRainCopy: GameCopy = {
                 'Si una palabra bien escrita llega al suelo, también pierdes una vida. Las mal escritas pueden caer sin problema.',
             ],
             additionalRules: [
+                'Empiezas en el nivel de velocidad 1 en principiante, 6 en intermedio y 11 en avanzado.',
                 'Cada 10 segundos subes de nivel y las palabras caen más rápido. Cada 5 niveles, además, aparecen más a menudo.',
                 'La partida termina al perder las 15 vidas. Después verás qué palabras pulsaste mal o dejaste caer.',
             ],

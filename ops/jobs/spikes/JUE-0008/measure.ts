@@ -26,12 +26,13 @@ import {
     getDefinitionForLevel,
     mergeCrosswordClues,
 } from '@utils/DefinitionPicker';
-import { filterDefinitions } from '@utils/WordQuery';
+import { filterDefinitions, isWithinLevel } from '@utils/WordQuery';
+import { computeLevel } from '@utils/WordRecord';
 import { isUsableClue, revealsWord } from '@utils/SpellingComparer';
 import createChangeRules from '@config/ChangeRules';
 import { AccentedVowels } from '@config/AccentRules';
 import { consonants, vowels } from '@config/translations/Letters';
-import { ADVANCED_DEFINITION_LOCALES, LETTERS_WITHOUT_DEFINITIONS } from '@config/DefinitionConfig';
+import { ADVANCED_DEFINITION_LOCALES, lettersWithoutDefinitions } from '@config/DefinitionConfig';
 import type { Definition, DefinitionWords, WordEntry } from '@models/types';
 import { MIN_DEFINITIONS_BY_LEVEL, TOTAL_QUIZ_DEFINITIONS } from '../../../../games/definitionMaster/config';
 
@@ -91,7 +92,7 @@ const loadDefinitions = (locale: Locale): Record<string, Record<string, DefEntry
 /**
  * One letter file per letter as the games load it for `level` (sync copy of `getDefinitions`,
  * services/WordsService.ts:377-386): level advanced also merges `<letter>_definitions_advanced.json`
- * after the main file (a word in both keeps the main copy); then the level filter.
+ * after the main file (a word in both keeps the main copy); then the level filter (its frequency band only).
  */
 const loadDefinitionsForLevel = (locale: Locale, level: Level): Record<string, Record<string, WordEntry>> => {
     const dir = path.join(ROOT, 'public/definitions', locale);
@@ -595,8 +596,6 @@ for (const locale of LOCALES) {
         if (revealSamples.length) out(`- Shown definition contains the word: ${revealSamples.map((s) => `\`${s}\``).join('; ')}`);
         if (enTypeSamples.length) out(`- English labels in ES: ${enTypeSamples.map((s) => `\`${s}\``).join('; ')}`);
         out();
-        const empty = Object.entries(LETTERS_WITHOUT_DEFINITIONS[locale] ? { x: 1 } : {}).length;
-        void empty;
     }
 
     // definitionMaster
@@ -622,11 +621,12 @@ for (const locale of LOCALES) {
         const dmSets: Record<Level, string[]> = { beginner: [], intermediate: [], advanced: [] };
         for (const level of LEVELS) {
             const levelDefs = loadDefinitionsForLevel(locale, level);
-            const perLetter = letters.map((l) => Object.keys(playablePool(levelDefs[l] ?? {}, level)));
+            const disabled = lettersWithoutDefinitions(locale, level);
+            const perLetter = letters.map((l) => (disabled.has(l) ? [] : Object.keys(playablePool(levelDefs[l] ?? {}, level))));
             dmSets[level] = perLetter.flat();
-            const lt5 = letters.filter((_, i) => perLetter[i].length < 5 && !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]));
-            const lt10 = letters.filter((_, i) => perLetter[i].length < 10 && !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]));
-            const sess = perLetter.filter((_, i) => !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letters[i]) && perLetter[i].length > 0).map((p) => p.length / 10);
+            const lt5 = letters.filter((_, i) => perLetter[i].length < 5 && !disabled.has(letters[i]));
+            const lt10 = letters.filter((_, i) => perLetter[i].length < 10 && !disabled.has(letters[i]));
+            const sess = perLetter.filter((_, i) => !disabled.has(letters[i]) && perLetter[i].length > 0).map((p) => p.length / 10);
             out(`| ${level} | ${fmt(dmSets[level].length)} | ${lt5.join(' ') || '—'} | ${lt10.join(' ') || '—'} | ${Math.min(...sess).toFixed(1)}–${median(sess).toFixed(1)} |`);
         }
         out();
@@ -662,8 +662,9 @@ for (const locale of LOCALES) {
         const identicalSamples: string[] = [];
         for (const level of LEVELS) {
             const levelDefs = loadDefinitionsForLevel(locale, level);
+            const disabled = lettersWithoutDefinitions(locale, level);
             for (const [letter, file] of Object.entries(levelDefs)) {
-                if (LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter)) continue;
+                if (disabled.has(letter)) continue;
                 const pool = playablePool(file, level);
                 const sample = Object.keys(pool).sort(() => Math.random() - 0.5).slice(0, 100);
                 for (const w of sample) {
@@ -683,21 +684,23 @@ for (const locale of LOCALES) {
             const inLevel = dmSets[level].filter((w) => levelSets.beginner.has(w)).length;
             return `${level}: ${pct(inLevel, dmSets[level].length)} are beginner-list words`;
         });
-        out(`- The level does not pick the words, only how many definitions they need: ${lvlMix.join('; ')}.`);
+        out(`- The level picks the words by frequency band (\`wordLevel\`) and how many definitions they need: ${lvlMix.join('; ')}.`);
         out();
         gameBlock('definitionMaster', dmSets, 10);
     }
 
     // spellingBee
     {
-        out('### spellingBee — words ≥4 letters with a usable clue for the level');
+        out('### spellingBee — words ≥4 letters of the level\'s band with a usable clue for the level (the level\'s disabled letters skipped)');
         out();
         const sbSets: Record<Level, string[]> = { beginner: [], intermediate: [], advanced: [] };
         out('| level | words ≥4 | with ≥1 usable clue among the level\'s definitions | share |');
         out('|---|---:|---:|---:|');
         for (const level of LEVELS) {
             let n4 = 0;
-            for (const d of Object.values(defs)) {
+            const disabled = lettersWithoutDefinitions(locale, level);
+            for (const [letter, d] of Object.entries(loadDefinitionsForLevel(locale, level))) {
+                if (disabled.has(letter)) continue;
                 for (const [w, e] of Object.entries(d)) {
                     if (Array.from(w).length < 4 || !e.definitions?.length) continue;
                     n4++;
@@ -717,7 +720,7 @@ for (const locale of LOCALES) {
 
     // crossWordPuzzle
     {
-        out('### crossWordPuzzle — definitions words (accents stripped), 6 random letters per batch, 3 batches');
+        out('### crossWordPuzzle — definitions words of the level\'s band (accents stripped), 6 random letters per batch, 3 batches');
         out();
         const stripped = allDefWords.map(crosswordKey);
         const notLetters = stripped.filter((w) => !/^[a-zñü]+$/.test(w));
@@ -741,9 +744,13 @@ for (const locale of LOCALES) {
         const targets: Record<Level, number> = { beginner: 4, intermediate: 6, advanced: 8 };
         const placedWords: Record<Level, string[]> = { beginner: [], intermediate: [], advanced: [] };
         out();
-        out('| level | target words | trials | full layout | failed after 3 batches | median placed-word length | words ≥ 10 letters placed |');
-        out('|---|---:|---:|---:|---:|---:|---:|');
+        out('| level | target words | trials | full layout | failed after 3 batches | median placed-word length | median placed-word freq rank | words ≥ 10 letters placed |');
+        out('|---|---:|---:|---:|---:|---:|---:|---:|');
         for (const level of LEVELS) {
+            const levelDefs = loadDefinitionsForLevel(locale, level);
+            // The word a placed key comes from, for its frequency rank (the key has its accents stripped).
+            const wordOfKey = new Map<string, string>();
+            for (const file of Object.values(levelDefs)) for (const w of Object.keys(file)) if (!wordOfKey.has(crosswordKey(w))) wordOfKey.set(crosswordKey(w), w);
             let ok = 0;
             const lens: number[] = [];
             let long = 0;
@@ -753,19 +760,20 @@ for (const locale of LOCALES) {
                 for (let b = 0; b < 3 && !placed; b++) {
                     const ls = [...lettersAll].sort(() => 0.5 - Math.random()).slice(0, 6);
                     const keys = new Set<string>();
-                    for (const l of ls) for (const w of Object.keys(defs[l] ?? {})) keys.add(crosswordKey(w));
+                    for (const l of ls) for (const w of Object.keys(levelDefs[l] ?? {})) keys.add(crosswordKey(w));
                     placed = generateCrossword([...keys], targets[level], 15);
                 }
                 if (placed) {
                     ok++;
                     for (const p of placed) {
                         lens.push(p.word.length);
-                        placedWords[level].push(p.word);
+                        placedWords[level].push(wordOfKey.get(p.word) ?? p.word);
                         if (p.word.length >= 10) long++;
                     }
                 }
             }
-            out(`| ${level} | ${targets[level]} | ${trials} | ${ok} | ${trials - ok} | ${median(lens)} | ${long} |`);
+            const placedRank = profile(placedWords[level], freq, locale).freqMedian;
+            out(`| ${level} | ${targets[level]} | ${trials} | ${ok} | ${trials - ok} | ${median(lens)} | ${typeof placedRank === 'number' ? fmt(placedRank) : placedRank} | ${long} |`);
         }
         out();
         // Length and letter distributions: the pool (same for every level) and the words placed per level.
@@ -777,12 +785,16 @@ for (const locale of LOCALES) {
         out();
         letterTable(cwProfs, locale);
         out();
-        json[`${locale}.crossWordPuzzle`] = Object.fromEntries(cwProfs);
+        // Keyed by level for the placed words, as the other games' profiles.
+        json[`${locale}.crossWordPuzzle`] = {
+            pool: cwProfs[0][1],
+            ...Object.fromEntries(LEVELS.map((l, i) => [l, cwProfs[i + 1][1]])),
+        };
     }
 
     // wordBuilder
     {
-        out('### wordBuilder — 4 random consonants + 2 random vowels, words from all three levels');
+        out('### wordBuilder — 4 random consonants + 2 random vowels; words to find: the level\'s cumulative dictionary (bands ≤ level), letters drawn again while fewer than 5 (at most 10 draws)');
         out();
         const alphabet = locale === 'es' ? 'abcdefghijklmnñopqrstuvwxyz' : 'abcdefghijklmnopqrstuvwxyz';
         const bit = (c: string) => {
@@ -790,7 +802,8 @@ for (const locale of LOCALES) {
             const i = alphabet.indexOf(base);
             return i === -1 ? -1 : i;
         };
-        const masks = new Map<number, { all: number; beginner: number; words: string[] }>();
+        // Words by the set of letters they use (accents folded), with their frequency band (computeLevel, as words:build).
+        const masks = new Map<number, { word: string; band: Level }[]>();
         let impossible = 0;
         for (const w of fullWordSet) {
             if (w.length <= 1) continue;
@@ -808,63 +821,67 @@ for (const locale of LOCALES) {
                 impossible++;
                 continue;
             }
-            const e = masks.get(m) ?? { all: 0, beginner: 0, words: [] };
-            e.all++;
-            e.words.push(w);
-            if (levelSets.beginner.has(w)) e.beginner++;
+            const e = masks.get(m) ?? [];
+            e.push({ word: w, band: computeLevel(freq.get(w) ?? null, locale) });
             masks.set(m, e);
         }
-        const trials = 1000;
-        const totals: number[] = [];
-        const begTotals: number[] = [];
-        let zero = 0;
-        let zeroBeg = 0;
-        const zeroSamples: string[] = [];
-        const found = new Set<string>();
-        for (let t = 0; t < trials; t++) {
+        // Every word the drawn letters build: the words of each subset of the draw's letter mask.
+        const drawCandidates = () => {
             const cons = [...consonants[locale]].sort(() => Math.random() - 0.5).slice(0, 4);
             const vows = [...vowels].sort(() => Math.random() - 0.5).slice(0, 2);
             let m = 0;
             for (const c of [...cons, ...vows]) m |= 1 << alphabet.indexOf(c);
-            let n = 0;
-            let nb = 0;
-            for (const [k, v] of masks) {
-                if ((k & m) === k) {
-                    n += v.all;
-                    nb += v.beginner;
-                    for (const w of v.words) found.add(w);
+            const words: { word: string; band: Level }[] = [];
+            for (let sub = m; sub > 0; sub = (sub - 1) & m) words.push(...(masks.get(sub) ?? []));
+            return words;
+        };
+        const trials = 1000;
+        const MIN_TO_FIND = 5;
+        const MAX_DRAWS = 10;
+        const toFindProfiles: [string, Profile][] = [];
+        out(`| level (${trials} games) | words to find p10 / median / p90 | games still under ${MIN_TO_FIND} after ${MAX_DRAWS} draws | draws per game, median | other valid words per game, median |`);
+        out('|---|---:|---:|---:|---:|');
+        for (const level of LEVELS) {
+            const totals: number[] = [];
+            const others: number[] = [];
+            const draws: number[] = [];
+            let short = 0;
+            const found = new Set<string>();
+            for (let t = 0; t < trials; t++) {
+                let best: { toFind: string[]; candidates: number } = { toFind: [], candidates: 0 };
+                let d = 0;
+                while (d < MAX_DRAWS && (d === 0 || best.toFind.length < MIN_TO_FIND)) {
+                    d++;
+                    const candidates = drawCandidates();
+                    const toFind = candidates.filter((c) => isWithinLevel(c.band, level)).map((c) => c.word);
+                    if (d === 1 || toFind.length > best.toFind.length) best = { toFind, candidates: candidates.length };
                 }
+                totals.push(best.toFind.length);
+                others.push(best.candidates - best.toFind.length);
+                draws.push(d);
+                if (best.toFind.length < MIN_TO_FIND) short++;
+                for (const w of best.toFind) found.add(w);
             }
-            totals.push(n);
-            begTotals.push(nb);
-            if (n === 0) {
-                zero++;
-                if (zeroSamples.length < 5) zeroSamples.push([...cons, ...vows].join(''));
-            }
-            if (nb === 0) zeroBeg++;
+            const q = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.floor(p * (xs.length - 1))];
+            out(`| ${level} | ${q(totals, 0.1)} / ${median(totals)} / ${q(totals, 0.9)} | ${short} (${pct(short, trials)}) | ${median(draws)} | ${median(others)} |`);
+            toFindProfiles.push([level, profile([...found], freq, locale)]);
+            summary.push({ game: 'wordBuilder', locale, level, eligible: median(totals), shown: 0, repeat: '—', note: 'median words to find per game (cumulative dictionary, redraw under 5)' });
         }
-        const q = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.floor(p * (xs.length - 1))];
-        out(`| metric (${trials} random letter sets) | value |`);
-        out('|---|---:|');
-        out(`| findable words p10 / median / p90 | ${q(totals, 0.1)} / ${median(totals)} / ${q(totals, 0.9)} |`);
-        out(`| … of which beginner-list words, median | ${median(begTotals)} |`);
-        out(`| sets with 0 findable words | ${zero} (${pct(zero, trials)})${zeroSamples.length ? ` e.g. ${zeroSamples.map((s) => `\`${s}\``).join(', ')}` : ''} |`);
-        out(`| sets with 0 beginner-list words | ${zeroBeg} (${pct(zeroBeg, trials)}) |`);
-        out(`| dictionary words never findable (letters outside the set, e.g. ü) | ${fmt(impossible)} |`);
         out();
-        out('- The level is not used by wordBuilder (same letters rule and same dictionary on every level).');
+        out(`- dictionary words never findable (letters outside the set, e.g. ü): ${fmt(impossible)}`);
         out();
-        // Length and letter distributions: the findable dictionary and the words found across the trials.
+        // Difficulty, length and letter distributions of the words to find across the games (union), per level.
         const wbProfs: [string, Profile][] = [
-            ['findable dictionary (all levels)', profile([...masks.values()].flatMap((v) => v.words), freq, locale)],
-            [`found in ${trials} letter sets (union)`, profile([...found], freq, locale)],
+            ['findable dictionary (all levels)', profile([...masks.values()].flatMap((v) => v.map((c) => c.word)), freq, locale)],
+            ...toFindProfiles.map(([l, p]): [string, Profile] => [`to find, ${l} (union over ${trials} games)`, p]),
         ];
+        difficultyTable(wbProfs, locale);
+        out();
         lengthTable(wbProfs);
         out();
         letterTable(wbProfs, locale);
         out();
-        json[`${locale}.wordBuilder`] = Object.fromEntries(wbProfs);
-        summary.push({ game: 'wordBuilder', locale, level: 'all (level ignored)', eligible: median(totals), shown: 0, repeat: '—', note: 'median words findable per letter set' });
+        json[`${locale}.wordBuilder`] = { dictionary: wbProfs[0][1], ...Object.fromEntries(toFindProfiles) };
     }
 }
 

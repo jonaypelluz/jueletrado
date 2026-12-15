@@ -18,7 +18,7 @@ const DefinitionMasterCopy: GameCopy = {
             ],
             additionalRules: [
                 'Wrong answers do not subtract points.',
-                'To keep playing, press Choose another letter. The letters J, K, L, X and Z are not available.',
+                'To keep playing, press Choose another letter. Letters with too few words at your level are not available.',
             ],
             tips: [
                 'The wrong options are definitions of the other words in the round, so they can help you later.',
@@ -35,7 +35,7 @@ const DefinitionMasterCopy: GameCopy = {
             ],
             additionalRules: [
                 'Fallar no resta puntos.',
-                'Para seguir jugando, pulsa Elegir otra letra. La letra X no está disponible.',
+                'Para seguir jugando, pulsa Elegir otra letra. Las letras con pocas palabras en tu nivel no están disponibles.',
             ],
             tips: [
                 'Las opciones incorrectas son definiciones de las otras palabras de la partida: te servirán más adelante.',

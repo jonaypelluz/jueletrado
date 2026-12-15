@@ -5,7 +5,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { buildLocale, runCli } from '../../../scripts/words/buildWordData';
-import { WORD_FLAGS } from '../../../utils/WordRecord';
+import { WORD_FLAGS, computeLevel } from '../../../utils/WordRecord';
+import { loadFrequencyRanks } from '../../../scripts/words/wordAudit';
 
 // Fixture tree: the audit fixture lists + definitions, plus wordfreq_<locale>.txt ranking
 // casa (1), mesa (2), acción (3). mesa is only in the advanced list, so its rank makes it a
@@ -45,6 +46,13 @@ const dropBlocklistedWords = (locale: string) => {
         fs.writeFileSync(file, sourceList(level, locale).filter((word) => !blocked.has(word)).join('\n') + '\n');
     }
 };
+const definitionsDir = (locale: string) => path.join(root, 'public/definitions', locale);
+type DefinitionEntry = { wordLevel?: string; [field: string]: unknown };
+/** Every definition file of the locale (main and advanced), parsed. */
+const readDefinitionFiles = (locale: string): Record<string, Record<string, DefinitionEntry>> =>
+    Object.fromEntries(
+        fs.readdirSync(definitionsDir(locale)).sort().map((name) => [name, JSON.parse(fs.readFileSync(path.join(definitionsDir(locale), name), 'utf-8'))]),
+    );
 const snapshotDir = (dir: string): Record<string, string> =>
     Object.fromEntries(fs.readdirSync(dir).sort().map((name) => [name, fs.readFileSync(path.join(dir, name), 'utf-8')]));
 
@@ -184,13 +192,34 @@ describe('buildLocale', () => {
         await expect(buildLocale(root, 'es')).resolves.toEqual(expect.objectContaining({ locale: 'es' }));
     });
 
+    test('writes on every definition entry the frequency band of its word and changes nothing else', async () => {
+        // An advanced-only Wiktionary entry lives in the letter's advanced file and must stay there.
+        const xilema = { level: 'advanced', source: 'wiktionary', definitions: [{ number: 1, type: 'nombre', definition: 'Tejido leñoso de las plantas' }] };
+        fs.writeFileSync(path.join(definitionsDir('es'), 'x_definitions_advanced.json'), JSON.stringify({ xilema }, null, 4) + '\n');
+        const before = readDefinitionFiles('es');
+        const ranks = await loadFrequencyRanks(root, 'es');
+
+        await buildLocale(root, 'es');
+
+        const after = readDefinitionFiles('es');
+        const levels = Object.values(after).flatMap((file) => Object.entries(file).map(([word, entry]) => [word, entry.wordLevel]));
+        expect(levels).toEqual(levels.map(([word]) => [word, computeLevel(ranks.get(word as string) ?? null, 'es')]));
+        expect(levels.map(([, level]) => level)).toEqual(expect.arrayContaining(['beginner', 'advanced']));
+        const withoutBand = Object.fromEntries(
+            Object.entries(after).map(([name, file]) => [name, Object.fromEntries(Object.entries(file).map(([word, { wordLevel: _, ...entry }]) => [word, entry]))]),
+        );
+        expect(withoutBand).toEqual(before);
+        expect(after['x_definitions_advanced.json'].xilema).toEqual({ ...xilema, wordLevel: 'advanced' });
+        expect(after['x_definitions.json']).not.toHaveProperty('xilema');
+    });
+
     test('a rebuild is byte-identical', async () => {
         await buildLocale(root, 'es');
-        const first = { words: snapshotDir(wordsDir('es')), config: levelConfig() };
+        const first = { words: snapshotDir(wordsDir('es')), definitions: snapshotDir(definitionsDir('es')), config: levelConfig() };
 
         await buildLocale(root, 'es');
 
-        expect({ words: snapshotDir(wordsDir('es')), config: levelConfig() }).toEqual(first);
+        expect({ words: snapshotDir(wordsDir('es')), definitions: snapshotDir(definitionsDir('es')), config: levelConfig() }).toEqual(first);
     });
 });
 

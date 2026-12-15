@@ -8,11 +8,12 @@ import Logger from '@services/Logger';
 import { fetchConfig } from '@config/WordGroupConfig';
 import { getFullWordSet, getSessionWords } from '@services/WordsService';
 import StorageService from '@store/StorageService';
+import { usePausableCountdown } from '@hooks/usePausableCountdown';
 import { useWordsContext } from '@store/WordsContext';
 
 type PendingResult = { clickedIndex: number; correctIndex: number };
 
-const GAME_TIME = 60;
+const GAME_TIME: Record<string, number> = { beginner: 90, intermediate: 60, advanced: 45 };
 const ACCENTED_RATIO = 0.8;
 
 /** Picks up to `count` challenges, aiming for an 80/20 split of accented / non-accented words. */
@@ -118,13 +119,11 @@ const useAccentFixer = () => {
     }, [gameLevel, isLevelLoading]);
 
     useEffect(() => {
-        if (countdown <= 0) {
-            if (gameStarted) endGame();
-            return;
-        }
-        const timer = setTimeout(() => setCountdown((prev) => prev - 1), 1000);
-        return () => clearTimeout(timer);
+        if (countdown <= 0 && gameStarted) endGame();
     }, [countdown, gameStarted]);
+
+    // The feedback pause after an answer is outside the clock.
+    usePausableCountdown(countdown, setCountdown, Boolean(pendingResult));
 
     const handleGameStartClick = async () => {
         setHasBeenPlayed(true);
@@ -173,7 +172,7 @@ const useAccentFixer = () => {
             setIncorrectAnswers([]);
             setPendingResult(null);
             pendingRef.current = false;
-            setCountdown(GAME_TIME);
+            setCountdown(GAME_TIME[gameLevel ?? ''] ?? GAME_TIME.intermediate);
             setGameStarted(true);
         } else {
             Logger.error('No eligible challenges found for accent fixer');

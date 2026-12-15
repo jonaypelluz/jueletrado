@@ -298,6 +298,15 @@ Builds the served word data (`scripts/words/buildWordData.ts`). Inputs:
 - Updates `totalChunks` and `minimumPopulatedCount` (rows served per level) in `config/LevelConfig.ts`.
 - Writes `config/WordsDataVersion.ts`: the hash of every served chunk. Browsers with another stamp drop their
   stored words and load the levels again, so commit it with the chunks (`wordDataSync.test.ts` checks it).
+- Writes `wordLevel` on every entry of `public/definitions/{locale}/*` (main and advanced file, split
+  unchanged): the frequency band of the word (`computeLevel` of its rank, advanced when unranked). The
+  definition games serve a level's band only. Any other writer of the definitions (`words:import-wiktionary`,
+  `words:audit --fix`, `scripts/crawlers/mergeDefinitions.ts`) must be followed by `yarn words:build`, or
+  `wordDataSync.test.ts` fails.
+- Regenerates `config/LettersWithoutDefinitions.ts` from `public/definitions` of every locale (also with
+  `--locale`): per locale and level, the letters with fewer than 5 words definitionMaster can play
+  (`scripts/words/definitionLetters.ts`). Commit it with the definitions (`wordDataSync.test.ts` checks it);
+  if it is broken, restore it from git before running scripts (`wordAudit` imports it through `DefinitionConfig`).
 - Prints a report per locale: words and chunks per level, flag counts, overrides (ranked word whose list
   disagrees with its frequency band; served only in its band), definition keys in no list (not served),
   syllabify failures. Overrides and failures are reported, never fatal.
@@ -443,9 +452,10 @@ words; the `words:audit --fix` after the merge removes them again.
 Counts, per locale, level and game, the words each game can draw from the served
 data (the v2 chunks in `public/words` and `public/definitions`), building every
 pool through `matchesQuery` with the games' own exported queries and filters
-(length windows, prefetch groups, the wordChain seed, `LETTERS_WITHOUT_DEFINITIONS`,
-clue rules: definitionMaster and crossWordPuzzle count only words left with a sense
-that does not contain the headword, `clueDefinitionsForLevel`). Writes a flat JSON map
+(length windows, prefetch groups, the wordChain seed, the level's `LETTERS_WITHOUT_DEFINITIONS`,
+the level's frequency band for the definition games, clue rules: definitionMaster and crossWordPuzzle
+count only words left with a sense that does not contain the headword, `clueDefinitionsForLevel`).
+The wordBuilder pool is cumulative (words served at the level or below), as the game serves it. Writes a flat JSON map
 `"<locale>/<level>/<game>[/<part>]": { count, min, hash }` (default
 `ops/crawl-output/audit/level-counts.json`); `hash` is the first 16 hex characters
 of the sha256 of the sorted pool.
@@ -462,8 +472,8 @@ data before the v2 data layer; `tests/scripts/words/poolSnapshot.test.ts` assert
 the current pools still match it.
 
 Use it around a data clean-up: save a baseline first, clean, build, then
-compare. If a definitions letter ends with 0 usable words, add it to
-`LETTERS_WITHOUT_DEFINITIONS` in `config/DefinitionConfig.ts`.
+compare. `LETTERS_WITHOUT_DEFINITIONS` is not edited by hand: `yarn words:build` regenerates
+`config/LettersWithoutDefinitions.ts` from the definitions.
 
 ### `yarn words:import-wiktionary [--dump <path>] [--letter <l>] [--dry-run] [--root <dir>]`
 

@@ -9,6 +9,9 @@
  * games' own exported query objects and filters (no copies). The spellingBee
  * count is an upper bound: the game picks one random eligible sense per word,
  * and only words whose eligible senses include a usable clue are counted.
+ * The definition games count each level's frequency band only (filterDefinitions) and skip
+ * that level's LETTERS_WITHOUT_DEFINITIONS; the wordBuilder pool is cumulative (levels ≤ the
+ * game level), as the game serves it.
  *
  * Usage:
  *   yarn words:level-counts [--out <json>] [--baseline <json>] [--strict]
@@ -26,12 +29,12 @@ import { existsSync } from 'fs';
 import * as path from 'path';
 import { AccentedVowels } from '../../config/AccentRules';
 import createChangeRules from '../../config/ChangeRules';
-import { DEFINITION_LETTERS, LETTERS_WITHOUT_DEFINITIONS } from '../../config/DefinitionConfig';
+import { DEFINITION_LETTERS, lettersWithoutDefinitions } from '../../config/DefinitionConfig';
 import { WORD_GROUP_KEYS, fetchConfig } from '../../config/WordGroupConfig';
 import { isGameAvailable } from '../../config/gamesRoutes';
 import { CHALLENGE_COUNT as ACCENT_CHALLENGE_COUNT, LEVEL_FETCH_OPTIONS as ACCENT_OPTIONS } from '../../games/accentFixer/config';
 import { GRID_SIZE, WORDS_PER_LEVEL } from '../../games/crossWordPuzzle/config';
-import { MIN_DEFINITIONS_BY_LEVEL, TOTAL_QUIZ_DEFINITIONS } from '../../games/definitionMaster/config';
+import { TOTAL_QUIZ_DEFINITIONS } from '../../games/definitionMaster/config';
 import { CHALLENGE_COUNT as MATCHER_CHALLENGE_COUNT, LEVEL_FETCH_OPTIONS as MATCHER_OPTIONS } from '../../games/letterMatcher/config';
 import { MIN_WORD_LENGTH as SPELLING_MIN_LENGTH, TOTAL_ROUNDS } from '../../games/spellingBee/config';
 import {
@@ -46,11 +49,12 @@ import { WordChunk, WordEntry, WordFilter, WordRecord } from '../../models/types
 import StorageService from '../../store/StorageService';
 import { buildChallenge } from '../../utils/AccentGameProcessor';
 import { MIN_WORD_LENGTH as CROSSWORD_MIN_LENGTH } from '../../utils/CrosswordGenerator';
-import { clueDefinitionsForLevel, eligibleDefinitionsForLevel, formatDefinition } from '../../utils/DefinitionPicker';
+import { eligibleDefinitionsForLevel, formatDefinition } from '../../utils/DefinitionPicker';
 import { buildLetterChallenge } from '../../utils/LetterMatchProcessor';
 import { isUsableClue } from '../../utils/SpellingComparer';
-import { filterDefinitions, matchesQuery } from '../../utils/WordQuery';
+import { filterDefinitions, isWithinLevel, matchesQuery } from '../../utils/WordQuery';
 import { hydrateChunk } from '../../utils/WordRecord';
+import { definitionMasterPool, withClues } from './definitionLetters';
 import { LEVELS, LOCALES, Locale, readLetterDefinitions } from './wordAudit';
 
 const ROOT = process.cwd();
@@ -82,10 +86,6 @@ const loadDefinitions = async (root: string, locale: Locale): Promise<Definition
 
 const stripAccents = (word: string): string => Array.from(word).map((c) => AccentedVowels[c] ?? c).join('');
 
-/** Keys of a filtered definition file left with a sense that does not reveal the headword (definitionMaster, crossword). */
-const withClues = (file: Record<string, WordEntry>, level: string): string[] =>
-    Object.entries(file).filter(([word, entry]) => clueDefinitionsForLevel(word, entry.definitions, level).length > 0).map(([word]) => word);
-
 const hasUsableClue = (word: string, entry: WordEntry, level: string, locale: string): boolean =>
     eligibleDefinitionsForLevel(entry.definitions, level).some((d) =>
         isUsableClue({ word, definition: formatDefinition(d.definition), type: d.type, typeExtra: d.type_extra }, locale),
@@ -105,7 +105,6 @@ const countLocale = async (locale: Locale, root: string = ROOT): Promise<Counts>
     const pool = (filter: WordFilter): string[] => records.filter((record) => matchesQuery(record, filter)).map((record) => record.word);
     const fullWordSet = new Set(records.map((record) => record.word));
     const definitions = await loadDefinitions(root, locale);
-    const definitionLetters = DEFINITION_LETTERS.filter((letter) => !LETTERS_WITHOUT_DEFINITIONS[locale]?.has(letter));
     const rules = createChangeRules(locale);
 
     const finder = fetchConfig(StorageService.WORDS_FINDER);
@@ -117,7 +116,8 @@ const countLocale = async (locale: Locale, root: string = ROOT): Promise<Counts>
     const syllable = fetchConfig(StorageService.WORDS_SYLLABLE);
 
     for (const level of LEVELS) {
-        put(`${level}/wordBuilder`, pool({ level }), null);
+        const definitionLetters = DEFINITION_LETTERS.filter((letter) => !lettersWithoutDefinitions(locale, level).has(letter));
+        put(`${level}/wordBuilder`, records.filter((record) => isWithinLevel(record.level, level)).map((record) => record.word), null);
         if (isGameAvailable('wordFinder', locale)) put(`${level}/wordFinder`, pool({ level, ...WORD_LENGTH_BY_LEVEL[level] }), finder.count);
         if (isGameAvailable('spellTower', locale)) put(`${level}/spellTower`, pool({ level, ...tower.query[level] }), tower.count);
         if (isGameAvailable('wordsRain', locale)) put(`${level}/wordsRain`, pool({ level, ...rain.query[level] }), rain.count);
@@ -142,8 +142,7 @@ const countLocale = async (locale: Locale, root: string = ROOT): Promise<Counts>
 
         if (isGameAvailable('definitionMaster', locale)) {
             for (const letter of definitionLetters) {
-                const offered = withClues(filterDefinitions(definitions[letter], { minSenses: MIN_DEFINITIONS_BY_LEVEL[level], level }), level);
-                put(`${level}/definitionMaster/${letter}`, offered, TOTAL_QUIZ_DEFINITIONS);
+                put(`${level}/definitionMaster/${letter}`, definitionMasterPool(definitions[letter], level), TOTAL_QUIZ_DEFINITIONS);
             }
         }
         if (isGameAvailable('spellingBee', locale)) {
@@ -247,7 +246,7 @@ export async function runCli(argv: string[], countAll: () => Promise<Counts> = c
     console.log(`Level counts written to ${outPath}`);
 
     const emptyLetters = Object.entries(counts).filter(([key, c]) => key.includes('/spellingBee/') && !key.endsWith('total-letters') && c.count === 0);
-    if (emptyLetters.length) console.log(`\nLetters with 0 usable words (consider LETTERS_WITHOUT_DEFINITIONS):\n  ${emptyLetters.map(([key]) => key).join('\n  ')}`);
+    if (emptyLetters.length) console.log(`\nLetters with 0 usable words (LETTERS_WITHOUT_DEFINITIONS is regenerated by yarn words:build, scripts/words/definitionLetters.ts):\n  ${emptyLetters.map(([key]) => key).join('\n  ')}`);
 
     if (options.baseline) {
         const baselinePath = path.resolve(ROOT, options.baseline);

@@ -9,6 +9,14 @@ jest.mock('@services/WordsService', () => ({
     getDefinitions: jest.fn(),
 }));
 
+// Hand-written letter sets: one disabled letter per level, so each level's set is told apart.
+jest.mock('@config/LettersWithoutDefinitions', () => ({
+    LETTERS_WITHOUT_DEFINITIONS: {
+        es: { beginner: new Set(['a']), intermediate: new Set(['b']), advanced: new Set(['c']) },
+        en: { beginner: new Set(), intermediate: new Set(), advanced: new Set() },
+    },
+}));
+
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetDefinitions = getDefinitions as jest.Mock;
 
@@ -153,31 +161,17 @@ describe('useDefinitionMaster', () => {
         expect(result.current.letters).toContain('z');
     });
 
-    test('isLetterDisabled returns true for missing ES letters', () => {
-        mockUseWordsContext.mockReturnValue(makeContext({ locale: 'es' }));
+    test.each([
+        ['beginner', 'a'],
+        ['intermediate', 'b'],
+        ['advanced', 'c'],
+        [null, 'c'],
+    ])('at level %s, disables exactly the letters of that level set (%s)', (gameLevel, disabled) => {
+        mockUseWordsContext.mockReturnValue(makeContext({ locale: 'es', gameLevel }));
 
         const { result } = renderHook(() => useDefinitionMaster());
 
-        expect(result.current.isLetterDisabled('x')).toBe(true);
-        expect(result.current.isLetterDisabled('a')).toBe(false);
-        expect(result.current.isLetterDisabled('j')).toBe(false);
-        expect(result.current.isLetterDisabled('k')).toBe(false);
-        expect(result.current.isLetterDisabled('l')).toBe(false);
-        expect(result.current.isLetterDisabled('z')).toBe(false);
-    });
-
-    test('isLetterDisabled returns true for missing EN letters', () => {
-        mockUseWordsContext.mockReturnValue(makeContext({ locale: 'en' }));
-
-        const { result } = renderHook(() => useDefinitionMaster());
-
-        expect(result.current.isLetterDisabled('j')).toBe(true);
-        expect(result.current.isLetterDisabled('k')).toBe(true);
-        expect(result.current.isLetterDisabled('l')).toBe(true);
-        expect(result.current.isLetterDisabled('x')).toBe(true);
-        expect(result.current.isLetterDisabled('z')).toBe(true);
-        expect(result.current.isLetterDisabled('a')).toBe(false);
-        expect(result.current.isLetterDisabled('w')).toBe(false);
+        expect(['a', 'b', 'c', 'z'].filter(result.current.isLetterDisabled)).toEqual([disabled]);
     });
 
     test('loadError is false initially', () => {

@@ -13,7 +13,7 @@ const WordBuilderCopy: GameCopy = {
                 'Press Start to get six letters in a circle. The number in the middle shows how many words are left to find.',
                 'Tap letters to build a word. You can use each letter as many times as you like.',
                 'Delete removes the last letter, Clear empties the word and Check word tests it.',
-                'Each word you find is added to the list and the number goes down.',
+                'Any valid word you find is added to the list; the number only goes down for words of your level.',
             ],
             additionalRules: [
                 'Words must have at least two letters.',
@@ -30,7 +30,7 @@ const WordBuilderCopy: GameCopy = {
                 'Pulsa Jugar para recibir seis letras en círculo. El número del centro indica cuántas palabras quedan por encontrar.',
                 'Pulsa letras para formar una palabra. Puedes usar cada letra tantas veces como quieras.',
                 'Borrar quita la última letra, Limpiar vacía la palabra y Comprobar palabra la valida.',
-                'Cada palabra encontrada se añade a la lista y el número baja.',
+                'Cualquier palabra válida que encuentres se añade a la lista; el número solo baja con las de tu nivel.',
             ],
             additionalRules: [
                 'Las palabras deben tener al menos dos letras.',

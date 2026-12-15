@@ -8,9 +8,9 @@ const AccentFixerCopy: GameCopy = {
     },
     gameRules: {
         en: {
-            gameGoal: 'Find where the accent mark goes in as many words as you can in 60 seconds.',
+            gameGoal: 'Find where the accent mark goes in as many words as you can.',
             howToPlay: [
-                'Press Start: you have 60 seconds and up to 10 words.',
+                'Press Start: you have 90 seconds in beginner, 60 in intermediate and 45 in advanced, for up to 10 words.',
                 'A word appears without its accent mark.',
                 'Tap the vowel that should carry it, or "No accent mark" if it has none.',
                 'Each correct answer adds a point and each mistake subtracts one. Your score never goes below zero.',
@@ -26,9 +26,9 @@ const AccentFixerCopy: GameCopy = {
             ],
         },
         es: {
-            gameGoal: 'Acierta dónde va la tilde en el mayor número de palabras en 60 segundos.',
+            gameGoal: 'Acierta dónde va la tilde en el mayor número de palabras que puedas.',
             howToPlay: [
-                'Pulsa Jugar: tienes 60 segundos y hasta 10 palabras.',
+                'Pulsa Jugar: tienes 90 segundos en principiante, 60 en intermedio y 45 en avanzado, para hasta 10 palabras.',
                 'Aparece una palabra sin tilde.',
                 'Pulsa la vocal que debería llevarla, o «No lleva tilde» si no lleva.',
                 'Cada acierto suma un punto y cada fallo resta uno. La puntuación nunca baja de cero.',

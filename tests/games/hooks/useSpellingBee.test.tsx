@@ -10,6 +10,17 @@ jest.mock('@services/WordsService', () => ({
     getDefinitions: jest.fn(),
 }));
 
+const ALL_LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
+// Letter sets per locale and level (built in the factory: it runs when the hook is imported); a test may replace
+// one level's set, restored after each test.
+jest.mock('@config/LettersWithoutDefinitions', () => {
+    const sets = () => ({ beginner: new Set(['x']), intermediate: new Set(['x']), advanced: new Set(['x']) });
+    return { LETTERS_WITHOUT_DEFINITIONS: { es: sets(), en: sets() } };
+});
+const letterSets = (jest.requireMock('@config/LettersWithoutDefinitions') as {
+    LETTERS_WITHOUT_DEFINITIONS: Record<string, Record<string, ReadonlySet<string>>>;
+}).LETTERS_WITHOUT_DEFINITIONS;
+
 const mockUseWordsContext = useWordsContext as jest.Mock;
 const mockGetDefinitions = getDefinitions as jest.Mock;
 
@@ -73,6 +84,7 @@ describe('useSpellingBee', () => {
     });
 
     afterEach(() => {
+        for (const locale of Object.keys(letterSets)) letterSets[locale] = { beginner: new Set(['x']), intermediate: new Set(['x']), advanced: new Set(['x']) };
         jest.clearAllMocks();
     });
 
@@ -84,22 +96,18 @@ describe('useSpellingBee', () => {
         });
 
         test.each([
-            ['es', ['x']],
-            ['en', ['j', 'k', 'l', 'x', 'z']],
-        ])('start loads 5 distinct eligible letters in locale %s', async (locale, excluded) => {
-            mockUseWordsContext.mockReturnValue(makeContext({ locale }));
+            ['es', 'beginner', ['a', 'b', 'c', 'd', 'e']],
+            ['es', 'advanced', ['v', 'w', 'x', 'y', 'z']],
+            ['en', 'beginner', ['f', 'g', 'h', 'i', 'j']],
+        ])('start loads the 5 letters outside the %s %s letter set', async (locale, gameLevel, enabled) => {
+            mockUseWordsContext.mockReturnValue(makeContext({ locale, gameLevel }));
+            letterSets[locale][gameLevel] = new Set(ALL_LETTERS.filter((letter) => !enabled.includes(letter)));
             const { result } = renderHook(() => useSpellingBee());
 
             await startGame(result);
 
-            const letters = calledLetters();
-            expect(letters).toHaveLength(5);
-            expect(new Set(letters).size).toBe(5);
-            letters.forEach((letter) => {
-                expect(letter).toMatch(/^[a-z]$/);
-                expect(excluded).not.toContain(letter);
-            });
-            mockGetDefinitions.mock.calls.forEach(([options]: [DefinitionOptions]) => expect(options).toEqual({ locale, firstLetter: options.firstLetter, minLen: 4, level: 'beginner' }));
+            expect([...calledLetters()].sort()).toEqual(enabled);
+            mockGetDefinitions.mock.calls.forEach(([options]: [DefinitionOptions]) => expect(options).toEqual({ locale, firstLetter: options.firstLetter, minLen: 4, level: gameLevel }));
         });
 
         test('isLoadingLetter is true while definitions load and false once rounds are built', async () => {
@@ -210,7 +218,7 @@ describe('useSpellingBee', () => {
 
         test.each([
             ['es', ['x']],
-            ['en', ['j', 'k', 'l', 'x', 'z']],
+            ['en', ['x']],
         ])('in locale %s tries every eligible letter once and sets loadError when none yields a round', async (locale, excluded) => {
             mockUseWordsContext.mockReturnValue(makeContext({ locale }));
 
