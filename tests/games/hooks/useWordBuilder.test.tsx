@@ -126,6 +126,15 @@ describe('useWordBuilder words to find by level', () => {
         expect([...result.current.words].sort()).toEqual(['col', 'mar', 'pez', 'sal', 'sol']);
     });
 
+    test('without word records (none stored yet), every candidate is to find', async () => {
+        mockGetWordRecords.mockResolvedValue([]);
+        serveDraws(['sol', 'luz', 'ola', 'pez', 'col']);
+
+        const result = await startGame('beginner');
+
+        expect([...result.current.words].sort()).toEqual(['col', 'luz', 'ola', 'pez', 'sol']);
+    });
+
     test('draws the letters again when fewer than 5 words are to find', async () => {
         serveDraws(['sol', 'sal', 'luz', 'ola'], ['sol', 'sal', 'mar', 'pan', 'paz', 'pez']);
 
